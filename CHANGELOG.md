@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.4] - Unreleased
+
+- Follow active PDF cross-reference entries, support indirect boxes, clip original visible page bounds, and reject unsupported structures.
+- Bound output size and image memory, preserve locked source aspect ratios, improve calibrated previews and assembly maps, read JPEG EXIF density, and clarify SVG/annotation limits.
+
 ## 1.0.3 - 2026-10-27
 
 - Keep the header version badge visible at narrow widths by truncating only the app title.

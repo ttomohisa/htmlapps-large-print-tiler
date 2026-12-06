@@ -4,7 +4,7 @@
 
 - **Name:** Large Print Tiler
 - **Japanese name:** 大判分割印刷
-- **Version:** 1.0.3
+- **Version:** 1.0.4
 - **Repository:** `ttomohisa/htmlapps-large-print-tiler`
 - **Purpose:** Split large PDF/image/SVG content across ordinary paper while keeping intended physical size, printer margin, overlap, and image resolution explicit.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`.
@@ -90,7 +90,7 @@ Overlap is an intended final physical distance. Its PDF-coordinate representatio
 - Range application never changes the active preview page. Subsequent checkbox, Select all, and Clear all actions continue to operate on the same authoritative selection.
 - Selecting a page name changes only the active preview page; it does not implicitly include/exclude that page.
 - Original-size mode calculates each selected page from its own physical dimensions.
-- Finished-size and sheet-count modes apply the chosen global settings to every selected page.
+- Finished-size mode uses a common finished width and per-page source aspect ratio when locked, or common explicit width and height when unlocked. Sheet-count mode applies the chosen grid to every selected page.
 
 ## 7. Output ordering and IDs
 
@@ -226,3 +226,11 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 
 - Hide only the informational page footer at the existing mobile-workflow breakpoint (930px, including tablet widths where the existing Preview/Save bar is shown); preserve functional bottom navigation/actions and Help controls.
 - The existing build-information disclosure is the final item inside the scrollable Help body, retaining its metadata IDs, population, and desktop/mobile availability.
+
+
+### Output safety (v1.0.4)
+
+- Output is limited to 2,000 pages including assembly maps. Reduce overlap or finished size, or select fewer source pages if the limit is reached.
+- PDF input is limited to 100 MiB and 2,000 source pages. The reader follows active xref entries and rejects unsupported structures rather than recovering from obsolete objects. Both the printable rectangle and the original page's visible area are clipped. Annotations, filled form appearances and stamps are not carried over; flatten these into the source page content first if needed.
+- With aspect lock enabled, each page uses the specified finished width and its own source aspect ratio. With the lock off, the specified width and height are applied directly.
+- JPEG density can be read from JFIF or EXIF; EXIF orientation is considered. Raster images are limited to 24 megapixels and 16,384 pixels per side; device memory can impose a lower limit. SVG is rasterized at a target of 150 PPI, limited to 8,192 pixels per side and 24 megapixels; the estimated output PPI is shown.

@@ -744,7 +744,7 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true"><img id="appBrandIcon" src="__APP_ICON_DATA_URI__" alt=""></div>
         <div class="brand-copy">
-          <p class="brand-name"><span id="brandName">Large Print Tiler</span><span class="version-badge" id="versionBadge">v1.0.3</span></p>
+          <p class="brand-name"><span id="brandName">Large Print Tiler</span><span class="version-badge" id="versionBadge">v1.0.4</span></p>
           <p class="brand-meta" data-i18n="brandMeta">実寸分割・完全ローカル処理</p>
         </div>
       </div>
@@ -1008,6 +1008,7 @@
       <h3 data-i18n="helpNotesTitle">注意事項</h3>
       <ul><li data-i18n="helpNotePrint">校正時も本番印刷時も「100% / 実際のサイズ」で印刷し、「ページに合わせる」等の自動拡大縮小をOFFにしてください。</li><li data-i18n="helpNoteBrowser">大きなファイル処理はブラウザーや端末のメモリ制限を受けます。ファイルの内容や端末の空きメモリによっては処理できない場合があります。</li></ul>
       <p class="dialog-note" data-i18n="helpOffline">配布用HTMLは単体で開ける構成を維持し、実行時の外部通信を行いません。</p>
+      <p data-i18n="helpOutputLimits">出力は組み立て図を含め最大2,000ページです。PDFの注釈・フォーム・スタンプなどの表示内容は引き継ぎません。必要なら元PDFをフラット化してください。</p>
       <!-- APP:HELP:END -->
     <section class="build-section">
       <details>
@@ -1113,7 +1114,7 @@
           previewKicker: 'LIVE PREVIEW', previewTitle: '分割プレビュー', previewLead: '余白と重なりを含めて、用紙がどこをカバーするか確認できます。タイルを選ぶと1枚ずつ確認できます。', previewReady: '計算済み', previewInvalid: '設定を確認', previewAria: '分割プレビュー', assemblyMapTitle: '組み立て図', assemblyMapNote: 'ページIDと配置を一覧で確認できます。出力PDFの最後にも追加できます。', includeAssemblyMap: 'PDFに追加', assemblyMapAria: '組み立て図', tilePreviewKicker: 'SHEET PREVIEW', tilePreviewAria: '個別用紙プレビュー', tilePreviewImageNote: '実際の画像位置、余白、重なり、切り取り線を確認できます。', tilePreviewPdfNote: 'PDF出力はベクターを保ったままです。このプレビューには、実際に生成される分割PDFの該当ページを表示しています。', openTilePdf: '実際の出力ページを確認', fit: '全体', zoomOut: '縮小', zoomIn: '拡大',
           summaryFinished: '完成サイズ', summaryPaper: '用紙', summaryGrid: '分割', summarySheets: '必要枚数', summarySheetsSub: '余白・重なりを考慮', summarySheetsMulti: '{page} · 選択 {selected} / {total}ページ · タイル合計 {count}枚', printable: '印刷可能', printableCalibrated: '補正後の実効範囲', rowsCols: '{cols}列 × {rows}行', sheetsCount: '{count}枚', overlapValue: '重なり {value} mm', legendTile: '用紙範囲', legendOverlap: '重なり', legendTrim: '切り取り位置',
           modeSummaryOriginal: '元サイズ', modeSummaryFinished: '指定サイズ', modeSummarySheets: '枚数から算出', calcNote: '分割数は「印刷可能範囲 − 重なり」を次の用紙へ進む幅として計算します。', exportBody: 'PDFはベクターを保ったまま、画像は元ピクセルを保ったまま分割PDFを生成します。複数ページPDFではチェックしたページだけを順番に出力します。', exportFilename: '保存ファイル名', exportPdf: '分割PDFを保存', exportReady: '分割して保存できます。', exportNeedPdf: '対応ファイルを選ぶと分割PDFを保存できます。', exportNeedPages: '出力するPDFページを1ページ以上選択してください。', exportWorking: '分割PDFを生成しています…', exportProgress: '{done} / {total} ページを準備', cancelExport: '生成をキャンセル', exportCancelling: '生成をキャンセルしています…', exportCancelled: 'PDF生成をキャンセルしました。', exportDone: '{count}ページの分割PDFを保存しました。', imageReading: '画像を読み取っています…', imageReadDone: '画像情報を読み取りました。', imageReadError: 'この画像を読み取れませんでした。別のファイルで試してください。', imageNoPhysical: 'この画像には印刷サイズの情報がありません。完成サイズを指定してください。', imagePhysicalMetadata: '埋め込み解像度から算出', imagePhysicalCss: 'CSS 96 px/in 基準', imagePhysicalUnknown: '情報なし', imageOutputRaster: '元ピクセルを維持', imageOutputSvgRaster: 'SVGを画像化', ppiHigh: '高精細', ppiPrint: '印刷向け', ppiPoster: '大型掲示向け', ppiLow: '粗く見える可能性', ppiVector: 'ベクター入力', pdfReading: 'PDFを読み取っています…', pdfReadDone: 'PDFの{count}ページを読み取りました。', pdfReadError: 'このPDFは現在の読み取り方式では解析できませんでした。別のPDFで試してください。', pdfEncrypted: '暗号化・パスワード保護されたPDFにはこのバージョンでは対応していません。', pdfUnsupportedContents: 'このPDFのページ内容は現在の分割出力方式では扱えません。', pdfExportError: '分割PDFを生成できませんでした。',
-          errorPositiveSize: '幅と高さは0より大きい値にしてください。', errorMargin: 'プリンター余白が大きすぎて印刷可能範囲がなくなっています。', errorOverlap: '重なりは印刷可能な幅・高さより小さくしてください。', errorSheets: '用紙枚数は1以上の整数にしてください。', warningManySheets: 'この設定では{count}枚必要です。入力値を確認してください。',
+          errorSheetLimit: '出力は組み立て図を含め最大2,000ページです。完成サイズや重なりを減らしてください。', pdfTooLarge: '100 MiBを超えるPDFは分割してから読み込んでください。', imageTooLarge: '画像が大きすぎます。24メガピクセル以下・最大辺16,384px以下に縮小してください。', canvasError: '画像を描画できませんでした。画像を縮小するか、別のブラウザーで試してください。', pdfAnnotationWarning: 'PDFの注釈・入力済みフォーム・スタンプなどは印刷結果に含まれない場合があります。必要なら元のPDFをフラット化してください。', ppiSvg: '出力予定：約{ppi} PPI', helpOutputLimits: '出力は組み立て図を含め最大2,000ページです。PDFの注釈・フォーム・スタンプなどの表示内容は引き継ぎません。必要なら元PDFをフラット化してください。SVGは画像化され、解像度は完成寸法に応じて制限されます。', errorPositiveSize: '幅と高さは0より大きい値にしてください。', errorMargin: 'プリンター余白が大きすぎて印刷可能範囲がなくなっています。', errorOverlap: '重なりは印刷可能な幅・高さより小さくしてください。', errorSheets: '用紙枚数は1以上の整数にしてください。', warningManySheets: 'この設定では{count}枚必要です。入力値を確認してください。',
           helpDialogs: "個別プレビューのズームはキーボードでも操作できます。背景をクリックするとプレビューを閉じられます。", helpPageRange: 'ページ範囲（例: 1-3, 5）を入力し「適用」またはEnterで出力ページの選択を置き換えます。重複はまとめ、元のページ順に出力します。入力だけでは選択は変わらず、不正な範囲も選択を変更しません。適用後、ファイル変更、リセット、元に戻す操作で入力欄を空にします。', helpBasicsTitle: '基本操作', helpStep1: 'PDFは各ページのCropBox / MediaBoxと回転を読み取り、出力するページを選択できます。画像はピクセル数と解像度情報、SVGはwidth / height / viewBoxを読み取ります。', helpStep2: '完成サイズの指定方法、用紙、向き、プリンター余白、重なりを設定します。', helpStep3: '右側のプレビューでページごとの分割位置・必要枚数を確認し、進捗を見ながら分割PDFを保存できます。', helpSourceLifecycle: '生成中はファイルの選択・削除とページの選択・切り替えを一時停止します。読み込み中に削除したファイルも「元に戻す」で再読み込みできます。', helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '選択したファイルと設定はブラウザー内で扱われ、このアプリから外部サーバーへ送信されません。設定値だけを端末内へ保存する場合があります。', helpNotesTitle: "注意事項",  helpNotePrint: '校正時も本番印刷時も、プリンタードライバーやPDFビューアー側の「ページに合わせる」等をOFFにし、100% / 実際のサイズで印刷してください。', helpNoteBrowser: '大きなファイル処理はブラウザーや端末のメモリ制限を受けます。ファイルの内容や端末の空きメモリによっては処理できない場合があります。', helpOffline: '配布用HTMLは単体で開ける構成を維持し、実行時の外部通信を行いません。',
           buildInfo: 'ビルド情報', appVersion: 'アプリバージョン', builtAt: '生成日時', dependencies: '内包依存数', footer: '大きな印刷はブラウザー内で完結', fileFallback: 'ファイルから選択', confirmTitle: '確認', confirmAction: '実行する', cancel: 'キャンセル', resetTitle: '初期設定に戻しますか？', resetMessage: '選択したファイルを外し、寸法と用紙設定を初期状態へ戻します。', resetConfirm: '初期設定に戻す', resetDone: '初期設定に戻しました', fileSelected: 'ファイルを選択しました。', unsupportedFile: 'この形式は選択できません。PDF / PNG / JPEG / WebP / SVGを選んでください。', fileRemoved: 'ファイルを外しました', undo: '元に戻す', fileRestored: 'ファイルを戻しました', mobilePreview: 'プレビューを見る', mobileSave: 'PDF保存', mobileCancel: 'キャンセル', mobileSummary: '{count}枚 · {paper}', mobileProgress: '{done}/{total}ページ生成中'
         },
@@ -1126,7 +1127,7 @@
           previewKicker: 'LIVE PREVIEW', previewTitle: 'Tiling preview', previewLead: 'See how each printable sheet covers the finished document, including overlap. Select a tile to inspect one sheet.', previewReady: 'Calculated', previewInvalid: 'Check settings', previewAria: 'Tiling preview', assemblyMapTitle: 'Assembly map', assemblyMapNote: 'Review page IDs and placement at a glance, and optionally append the map to the output PDF.', includeAssemblyMap: 'Append to PDF', assemblyMapAria: 'Assembly map', tilePreviewKicker: 'SHEET PREVIEW', tilePreviewAria: 'Individual sheet preview', tilePreviewImageNote: 'Review the actual image placement, margins, overlap, and trim guides.', tilePreviewPdfNote: 'PDF export keeps vector content intact. This preview renders the corresponding page from the actual generated tiled PDF.', openTilePdf: 'Inspect actual output page', fit: 'Fit', zoomOut: 'Zoom out', zoomIn: 'Zoom in',
           summaryFinished: 'Finished size', summaryPaper: 'Paper', summaryGrid: 'Grid', summarySheets: 'Sheets needed', summarySheetsSub: 'Includes margins & overlap', summarySheetsMulti: '{page} · {selected} / {total} pages selected · {count} tile sheets total', printable: 'Printable', printableCalibrated: 'Effective after correction', rowsCols: '{cols} cols × {rows} rows', sheetsCount: '{count} sheets', overlapValue: '{value} mm overlap', legendTile: 'Sheet coverage', legendOverlap: 'Overlap', legendTrim: 'Trim position',
           modeSummaryOriginal: 'Source size', modeSummaryFinished: 'Explicit size', modeSummarySheets: 'Derived from sheets', calcNote: 'Tile count advances each next sheet by “printable area − overlap”.', exportBody: 'PDFs keep vector content, while raster images keep their source pixels. For multi-page PDFs, only checked source pages are exported in order.', exportFilename: 'Save filename', exportPdf: 'Save tiled PDF', exportReady: 'Ready to split and save.', exportNeedPdf: 'Choose a supported file to enable tiled PDF export.', exportNeedPages: 'Select at least one PDF page to export.', exportWorking: 'Generating tiled PDF…', exportProgress: 'Preparing page {done} / {total}', cancelExport: 'Cancel generation', exportCancelling: 'Cancelling generation…', exportCancelled: 'PDF generation cancelled.', exportDone: 'Saved a {count}-page tiled PDF.', imageReading: 'Reading image…', imageReadDone: 'Read image information.', imageReadError: 'This image could not be read. Try another file.', imageNoPhysical: 'This image has no physical-size metadata. Set the finished size explicitly.', imagePhysicalMetadata: 'From embedded resolution', imagePhysicalCss: 'CSS 96 px/in basis', imagePhysicalUnknown: 'Not available', imageOutputRaster: 'Source pixels preserved', imageOutputSvgRaster: 'SVG rasterized', ppiHigh: 'High detail', ppiPrint: 'Print-ready', ppiPoster: 'Large-display range', ppiLow: 'May look coarse', ppiVector: 'Vector source', pdfReading: 'Reading PDF…', pdfReadDone: 'Read {count} PDF pages.', pdfReadError: 'This PDF could not be parsed by the current reader. Try another PDF.', pdfEncrypted: 'Encrypted or password-protected PDFs are not supported in this version.', pdfUnsupportedContents: 'This page content cannot be handled by the current tile-export method.', pdfExportError: 'Could not generate the tiled PDF.',
-          errorPositiveSize: 'Width and height must be greater than zero.', errorMargin: 'The printer margin leaves no printable area.', errorOverlap: 'Overlap must be smaller than both printable dimensions.', errorSheets: 'Sheet counts must be integers of 1 or more.', warningManySheets: 'This setup needs {count} sheets. Check the input values.',
+          errorSheetLimit: 'Output is limited to 2,000 pages including assembly maps. Reduce the finished size or overlap.', pdfTooLarge: 'Split PDFs over 100 MiB before opening them.', imageTooLarge: 'Resize the image to at most 24 megapixels and 16,384 pixels per side.', canvasError: 'The image could not be drawn. Reduce its size or try another browser.', pdfAnnotationWarning: 'PDF annotations, filled forms and stamps may be missing from the printed output. Flatten the source PDF first if needed.', ppiSvg: 'Estimated output: about {ppi} PPI', helpOutputLimits: 'Output is limited to 2,000 pages including assembly maps. PDF annotation, form and stamp appearances are not carried over; flatten the source PDF first if needed. SVG is rasterized at a resolution limited by the finished size.', errorPositiveSize: 'Width and height must be greater than zero.', errorMargin: 'The printer margin leaves no printable area.', errorOverlap: 'Overlap must be smaller than both printable dimensions.', errorSheets: 'Sheet counts must be integers of 1 or more.', warningManySheets: 'This setup needs {count} sheets. Check the input values.',
           helpDialogs: "Use the keyboard to adjust sheet-preview zoom. Click outside the preview to close it.", helpPageRange: 'Enter a page range (for example, 1-3, 5) and choose Apply or press Enter to replace the output selection. Duplicates export once in source order. Typing or an invalid range leaves the selection unchanged. Applying a range, changing the source, Reset, and Undo clear the draft.', helpBasicsTitle: 'Basics', helpStep1: 'PDF reads CropBox / MediaBox and rotation for each page, and lets you choose which pages to export. Images read pixel/resolution metadata; SVG reads width / height / viewBox.', helpStep2: 'Choose the sizing mode, paper, orientation, printer margin, and overlap.', helpStep3: 'Use the preview to check per-page tile positions and sheet counts, then save the tiled PDF while following export progress.', helpSourceLifecycle: 'File selection/removal and page selection/preview controls pause during export. Undo re-reads a file that was removed before loading finished.', helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'Selected files and settings are handled in the browser and are not sent to an external server by this app. Only setting values may be stored locally.', helpNotesTitle: "Notes",  helpNotePrint: 'For both calibration and final printing, disable “Fit to page” or similar scaling and print at 100% / Actual size.', helpNoteBrowser: 'Large-file processing is subject to browser/device memory limits. Some files may not complete depending on their contents and the memory available on the device.', helpOffline: 'The distributed HTML remains directly openable and performs no runtime external network request.',
           buildInfo: 'Build information', appVersion: 'App version', builtAt: 'Built at', dependencies: 'Embedded dependencies', footer: 'Large prints stay in the browser', fileFallback: 'Choose from files', confirmTitle: 'Confirm', confirmAction: 'Continue', cancel: 'Cancel', resetTitle: 'Reset settings?', resetMessage: 'Remove the selected file and restore the default document, paper, margin, and overlap values.', resetConfirm: 'Reset', resetDone: 'Settings reset', fileSelected: 'File selected.', unsupportedFile: 'Unsupported file type. Choose PDF, PNG, JPEG, WebP, or SVG.', fileRemoved: 'File removed', undo: 'Undo', fileRestored: 'File restored', mobilePreview: 'View preview', mobileSave: 'Save PDF', mobileCancel: 'Cancel', mobileSummary: '{count} sheets · {paper}', mobileProgress: 'Generating {done}/{total}'
         }
@@ -1228,9 +1229,10 @@
           canvas.height = Math.max(1, Math.round(canvasCssHeight * pixelRatio));
           const context = canvas.getContext('2d', { alpha: true });
           context.clearRect(0, 0, canvas.width, canvas.height);
+          const fitX = targetRect ? targetRect.width / viewport.width : 1, fitY = targetRect ? targetRect.height / viewport.height : 1;
           const translateX = targetRect ? targetRect.x : Math.max(0, (canvasCssWidth - viewport.width) / 2);
           const translateY = targetRect ? targetRect.y : Math.max(0, (canvasCssHeight - viewport.height) / 2);
-          await page.render({ canvasContext: context, viewport, transform: [pixelRatio, 0, 0, pixelRatio, translateX * pixelRatio, translateY * pixelRatio], background: options.background || 'rgba(255,255,255,0)' }).promise;
+          await page.render({ canvasContext: context, viewport, transform: [pixelRatio * fitX, 0, 0, pixelRatio * fitY, translateX * pixelRatio, translateY * pixelRatio], background: options.background || 'rgba(255,255,255,0)' }).promise;
           canvas.dataset.renderState = 'ready';
           canvas.dataset.renderedPage = String(pageNumber);
           return { width: viewport.width, height: viewport.height };
@@ -1398,13 +1400,14 @@
         const stepHeight = printableHeight - overlap;
         let targetWidth = sourceWidth;
         let targetHeight = sourceHeight;
-        if (state.sizeMode === 'finished') { targetWidth = state.finishedWidth; targetHeight = state.finishedHeight; }
+        if (state.sizeMode === 'finished') { targetWidth = state.finishedWidth; targetHeight = state.lockAspect ? targetWidth * sourceHeight / sourceWidth : state.finishedHeight; }
         if (state.sizeMode === 'sheets') { targetWidth = printableWidth + ((state.sheetCols - 1) * stepWidth); targetHeight = printableHeight + ((state.sheetRows - 1) * stepHeight); }
-        if (!(targetWidth > 0 && targetHeight > 0)) return { valid: false, errorKey: 'errorPositiveSize', pageIndex, pageCount };
+        if (!(Number.isFinite(targetWidth) && Number.isFinite(targetHeight) && targetWidth > 0 && targetHeight > 0)) return { valid: false, errorKey: 'errorPositiveSize', pageIndex, pageCount };
         const epsilon = 1e-7;
         const countFor = (target, printable, step) => target <= printable + epsilon ? 1 : Math.ceil(Math.max(0, target - printable - epsilon) / step) + 1;
         const cols = state.sizeMode === 'sheets' ? state.sheetCols : countFor(targetWidth, printableWidth, stepWidth);
         const rows = state.sizeMode === 'sheets' ? state.sheetRows : countFor(targetHeight, printableHeight, stepHeight);
+        if (!Number.isSafeInteger(cols * rows) || cols * rows > 2000) return { valid: false, errorKey: 'errorSheetLimit', pageIndex, pageCount };
         return { valid: true, paper, margin, overlap, nominalPrintableWidth, nominalPrintableHeight, printableWidth, printableHeight, stepWidth, stepHeight, targetWidth, targetHeight, cols, rows, count: cols * rows, sourceWidth, sourceHeight, pageIndex, pageCount, correctionX: calibration.x, correctionY: calibration.y };
       }
       function calculateLayout() {
@@ -1421,10 +1424,11 @@
         if (!pdfSource?.pages?.length) return null;
         const indexes = getSelectedPdfPageIndexes();
         const pages = indexes.map(index => ({ index, page: pdfSource.pages[index], layout: calculateLayoutForPdfPage(pdfSource.pages[index], index) }));
-        const valid = pages.length > 0 && pages.every(item => item.layout.valid);
+        const validLayouts = pages.length > 0 && pages.every(item => item.layout.valid);
         const tileCount = pages.reduce((sum,item) => sum + (item.layout.valid ? item.layout.count : 0), 0);
         const mapCount = state.includeAssemblyMap ? pages.length : 0;
-        return { indexes, pages, valid, tileCount, mapCount, totalOutputPages: tileCount + mapCount };
+        const totalOutputPages = tileCount + mapCount;
+        return { indexes, pages, valid: validLayouts && totalOutputPages <= 2000, errorKey: !validLayouts ? pages.find(item => !item.layout.valid)?.layout.errorKey : totalOutputPages > 2000 ? 'errorSheetLimit' : null, tileCount, mapCount, totalOutputPages };
       }
 
       function svgElement(name, attrs = {}, text = '') {
@@ -1581,6 +1585,10 @@
             }
           }
         }
+        if (layout.count > 144) {
+          for(let col=1;col<layout.cols;col+=1) { const x=ox+col*layout.stepWidth*scale; svg.append(svgElement('line',{x1:x,y1:oy,x2:x,y2:oy+h,stroke:'#16624f','stroke-width':.7})); }
+          for(let row=1;row<layout.rows;row+=1) { const y=oy+row*layout.stepHeight*scale; svg.append(svgElement('line',{x1:ox,y1:y,x2:ox+w,y2:y,stroke:'#16624f','stroke-width':.7})); }
+        }
         svg.append(svgElement('path',{d:`M${ox+w/2} ${oy-12} l-6 9 h12 z`,fill:'#16624f'}));
       }
 
@@ -1717,14 +1725,15 @@
         activeTile={row,col};
         const id=tileId(row,col,layout), coverage=tileCoverage(row,col,layout), svg=$('#tileDetailSvg'), pdfCanvas=$('#tilePdfCanvas');
         tilePreviewRenderGeneration += 1; clearCanvas(pdfCanvas); pdfCanvas.hidden = true; svg.removeAttribute('hidden');
-        const paper=layout.paper, margin=layout.margin, pw=layout.printableWidth, ph=layout.printableHeight;
+        const paper=layout.paper, margin=layout.margin, pw=layout.nominalPrintableWidth, ph=layout.nominalPrintableHeight;
+        const overlapX=layout.overlap*layout.correctionX, overlapY=layout.overlap*layout.correctionY;
         svg.setAttribute('viewBox',`0 0 ${paper.width} ${paper.height}`); svg.replaceChildren();
         const defs=svgElement('defs'); const clip=svgElement('clipPath',{id:'tilePrintableClip'}); clip.append(svgElement('rect',{x:margin,y:margin,width:pw,height:ph})); defs.append(clip); svg.append(defs);
         svg.append(svgElement('rect',{x:0,y:0,width:paper.width,height:paper.height,fill:'#fff'}));
         svg.append(svgElement('rect',{x:margin,y:margin,width:pw,height:ph,fill:'#fbfcfa',stroke:'#dadbd6','stroke-width':.45}));
         const content=svgElement('g',{'clip-path':'url(#tilePrintableClip)'});
         if(imageSource && sourcePreviewUrl){
-          content.append(svgElement('image',{href:sourcePreviewUrl,x:margin-coverage.startX,y:margin-coverage.startY,width:layout.targetWidth,height:layout.targetHeight,preserveAspectRatio:'none'}));
+          content.append(svgElement('image',{href:sourcePreviewUrl,x:margin-coverage.startX*layout.correctionX,y:margin-coverage.startY*layout.correctionY,width:layout.targetWidth*layout.correctionX,height:layout.targetHeight*layout.correctionY,preserveAspectRatio:'none'}));
         }else if(!pdfSource){
           content.append(svgElement('rect',{x:margin-coverage.startX,y:margin-coverage.startY,width:layout.targetWidth,height:layout.targetHeight,fill:'#f7f9f8'}));
           content.append(svgElement('path',{d:`M${margin+pw*.12} ${margin+ph*.22} L${margin+pw*.82} ${margin+ph*.72}`,stroke:'#cbd8d3','stroke-width':1.2,fill:'none'}));
@@ -1732,17 +1741,17 @@
         }
         svg.append(content);
         if(layout.overlap>0){
-          if(col<layout.cols-1) svg.append(svgElement('rect',{x:margin+pw-layout.overlap,y:margin,width:layout.overlap,height:ph,fill:'#16624f','fill-opacity':.10}));
-          if(row<layout.rows-1) svg.append(svgElement('rect',{x:margin,y:margin+ph-layout.overlap,width:pw,height:layout.overlap,fill:'#16624f','fill-opacity':.10}));
+          if(col<layout.cols-1) svg.append(svgElement('rect',{x:margin+pw-overlapX,y:margin,width:overlapX,height:ph,fill:'#16624f','fill-opacity':.10}));
+          if(row<layout.rows-1) svg.append(svgElement('rect',{x:margin,y:margin+ph-overlapY,width:pw,height:overlapY,fill:'#16624f','fill-opacity':.10}));
         }
         if(state.showTrimLines && layout.overlap>0){
-          if(col<layout.cols-1) svg.append(svgElement('line',{x1:margin+pw-layout.overlap,y1:margin,x2:margin+pw-layout.overlap,y2:margin+ph,stroke:'#16624f','stroke-width':.65,'stroke-dasharray':'2.3 1.6'}));
-          if(row<layout.rows-1) svg.append(svgElement('line',{x1:margin,y1:margin+ph-layout.overlap,x2:margin+pw,y2:margin+ph-layout.overlap,stroke:'#16624f','stroke-width':.65,'stroke-dasharray':'2.3 1.6'}));
+          if(col<layout.cols-1) svg.append(svgElement('line',{x1:margin+pw-overlapX,y1:margin,x2:margin+pw-overlapX,y2:margin+ph,stroke:'#16624f','stroke-width':.65,'stroke-dasharray':'2.3 1.6'}));
+          if(row<layout.rows-1) svg.append(svgElement('line',{x1:margin,y1:margin+ph-overlapY,x2:margin+pw,y2:margin+ph-overlapY,stroke:'#16624f','stroke-width':.65,'stroke-dasharray':'2.3 1.6'}));
         }
         if(state.showRegistrationMarks && layout.overlap>0){
           const arm=2.2;
-          if(col<layout.cols-1){ const x=margin+pw-layout.overlap; for(const y of [margin+7,margin+ph-7]){svg.append(svgElement('line',{x1:x-arm,y1:y,x2:x+arm,y2:y,stroke:'#16624f','stroke-width':.55}));svg.append(svgElement('line',{x1:x,y1:y-arm,x2:x,y2:y+arm,stroke:'#16624f','stroke-width':.55}));}}
-          if(row<layout.rows-1){ const y=margin+ph-layout.overlap; for(const x of [margin+7,margin+pw-7]){svg.append(svgElement('line',{x1:x-arm,y1:y,x2:x+arm,y2:y,stroke:'#16624f','stroke-width':.55}));svg.append(svgElement('line',{x1:x,y1:y-arm,x2:x,y2:y+arm,stroke:'#16624f','stroke-width':.55}));}}
+          if(col<layout.cols-1){ const x=margin+pw-overlapX; for(const y of [margin+7,margin+ph-7]){svg.append(svgElement('line',{x1:x-arm,y1:y,x2:x+arm,y2:y,stroke:'#16624f','stroke-width':.55}));svg.append(svgElement('line',{x1:x,y1:y-arm,x2:x,y2:y+arm,stroke:'#16624f','stroke-width':.55}));}}
+          if(row<layout.rows-1){ const y=margin+ph-overlapY; for(const x of [margin+7,margin+pw-7]){svg.append(svgElement('line',{x1:x-arm,y1:y,x2:x+arm,y2:y,stroke:'#16624f','stroke-width':.55}));svg.append(svgElement('line',{x1:x,y1:y-arm,x2:x,y2:y+arm,stroke:'#16624f','stroke-width':.55}));}}
         }
         if(state.showTileLabels){
           svg.append(svgElement('rect',{x:margin+2,y:margin+2,width:Math.max(25,id.length*2.8+6),height:8,rx:1.4,fill:'#fff','fill-opacity':.94,stroke:'#16624f','stroke-opacity':.25,'stroke-width':.3}));
@@ -1787,7 +1796,8 @@
           $('#summarySheetsSub').textContent = translate('summarySheetsMulti', { page: pdfPageId(activePdfPageIndex, pdfSource.pages.length), selected: pdfPlan.pages.length, total: pdfSource.pages.length, count: new Intl.NumberFormat(language).format(pdfPlan.tileCount) });
         } else $('#summarySheetsSub').textContent = translate('summarySheetsSub');
         const warningCount = pdfPlan ? pdfPlan.tileCount : layout.count;
-        if (warningCount > 100) { $('#previewMessage').hidden = false; $('#previewMessage').textContent = translate('warningManySheets', { count: new Intl.NumberFormat(language).format(warningCount) }); }
+        if (pdfPlan?.errorKey) { $('#previewMessage').hidden = false; $('#previewMessage').textContent = translate(pdfPlan.errorKey); }
+        else if (warningCount > 100) { $('#previewMessage').hidden = false; $('#previewMessage').textContent = translate('warningManySheets', { count: new Intl.NumberFormat(language).format(warningCount) }); }
         renderPreview(layout);
         renderAssemblyMap(layout);
         updateImageMeta(layout);
@@ -1795,7 +1805,7 @@
 
       function syncControlsFromState() {
         const dims = currentSourceDimensions();
-        $('#sourceWidth').value = Number(dims.width.toFixed ? dims.width.toFixed(4) : dims.width); $('#sourceHeight').value = Number(dims.height.toFixed ? dims.height.toFixed(4) : dims.height); $('#finishedWidth').value = state.finishedWidth; $('#finishedHeight').value = state.finishedHeight; $('#lockAspect').checked = state.lockAspect; $('#sheetCols').value = state.sheetCols; $('#sheetRows').value = state.sheetRows; $('#paperPreset').value = state.paperPreset; $('#margin').value = state.margin; $('#overlap').value = state.overlap; $('#calibrationEnabled').checked = state.calibrationEnabled; $('#calibrationMeasuredX').value = state.calibrationMeasuredX; $('#calibrationMeasuredY').value = state.calibrationMeasuredY; $('#showTrimLines').checked = state.showTrimLines; $('#showRegistrationMarks').checked = state.showRegistrationMarks; $('#showTileLabels').checked = state.showTileLabels; $('#includeAssemblyMap').checked = state.includeAssemblyMap;
+        $('#sourceWidth').value = Number(dims.width.toFixed ? dims.width.toFixed(4) : dims.width); $('#sourceHeight').value = Number(dims.height.toFixed ? dims.height.toFixed(4) : dims.height); $('#finishedWidth').value = state.finishedWidth; $('#finishedHeight').value = state.lockAspect ? state.finishedWidth * dims.height / dims.width : state.finishedHeight; $('#lockAspect').checked = state.lockAspect; $('#sheetCols').value = state.sheetCols; $('#sheetRows').value = state.sheetRows; $('#paperPreset').value = state.paperPreset; $('#margin').value = state.margin; $('#overlap').value = state.overlap; $('#calibrationEnabled').checked = state.calibrationEnabled; $('#calibrationMeasuredX').value = state.calibrationMeasuredX; $('#calibrationMeasuredY').value = state.calibrationMeasuredY; $('#showTrimLines').checked = state.showTrimLines; $('#showRegistrationMarks').checked = state.showRegistrationMarks; $('#showTileLabels').checked = state.showTileLabels; $('#includeAssemblyMap').checked = state.includeAssemblyMap;
         const correction = getCalibrationFactors(); $('#printerCalibration').dataset.enabled = state.calibrationEnabled ? 'true' : 'false'; if (state.calibrationEnabled) $('#printerCalibration').open = true; $('#calibrationScaleValue').textContent = translate('calibrationScale', { x: (correction.x * 100).toFixed(2), y: (correction.y * 100).toFixed(2) });
         $$('input[name="sizeMode"]').forEach(input => { input.checked = input.value === state.sizeMode; });
         $$('input[name="orientation"]').forEach(input => { input.checked = input.value === state.orientation; });
@@ -1835,7 +1845,23 @@
       }
       function parseJpegMetadata(bytes) {
         if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return null;
-        let width = 0, height = 0, dpiX = null, dpiY = null, i = 2;
+        let width = 0, height = 0, dpiX = null, dpiY = null, orientation = 1, exifX = null, exifY = null, i = 2;
+        const readExif = (start,end) => {
+          try {
+            if (end-start<14 || String.fromCharCode(...bytes.subarray(start,start+6))!=='Exif\0\0') return;
+            const base=start+6, view=new DataView(bytes.buffer,bytes.byteOffset+base,end-base);
+            const order=view.getUint16(0), le=order===0x4949; if(!le&&order!==0x4d4d) return;
+            if(view.getUint16(2,le)!==42) return;
+            const ifd=view.getUint32(4,le), count=view.getUint16(ifd,le); let x=null,y=null,unit=2;
+            if(count>4096||ifd+2+count*12>view.byteLength) return;
+            for(let j=0;j<count;j++) {
+              const p=ifd+2+j*12, tag=view.getUint16(p,le), type=view.getUint16(p+2,le), n=view.getUint32(p+4,le); if(n!==1) continue;
+              if(type===3&&(tag===0x112||tag===0x128)){const v=view.getUint16(p+8,le); if(tag===0x112&&v>=1&&v<=8) orientation=v; else if(tag===0x128) unit=v;}
+              if(type===5&&(tag===0x11a||tag===0x11b)){const q=view.getUint32(p+8,le), a=view.getUint32(q,le), b=view.getUint32(q+4,le); if(b&&a){if(tag===0x11a)x=a/b;else y=a/b;}}
+            }
+            if(x>0&&y>0&&(unit===2||unit===3)){exifX=x*(unit===3?2.54:1);exifY=y*(unit===3?2.54:1);}
+          } catch { /* Truncated EXIF is not usable metadata. */ }
+        };
         while (i + 4 <= bytes.length) {
           if (bytes[i] !== 0xff) { i += 1; continue; }
           let marker = bytes[i+1]; i += 2;
@@ -1852,12 +1878,13 @@
               if (xd > 0 && yd > 0) { if (units === 1) { dpiX = xd; dpiY = yd; } else if (units === 2) { dpiX = xd * 2.54; dpiY = yd * 2.54; } }
             }
           }
+          if (marker===0xe1) readExif(i+2,i+len);
           if ([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker) && len >= 7) {
             height = (bytes[i+3]<<8)|bytes[i+4]; width = (bytes[i+5]<<8)|bytes[i+6];
           }
           i += len;
         }
-        return width && height ? { width, height, dpiX, dpiY } : null;
+        return width && height ? { width, height, dpiX:exifX||dpiX, dpiY:exifY||dpiY, orientation } : null;
       }
       function parseCssLengthMm(value) {
         const text = String(value || '').trim();
@@ -1877,6 +1904,7 @@
         } finally { URL.revokeObjectURL(url); }
       }
       async function parseImageSource(file, generation) {
+        if (file.size>100*1024*1024) throw new Error('image-too-large');
         const bytes = new Uint8Array(await file.arrayBuffer());
         if (generation !== sourceGeneration) return null;
         if (isSvgFile(file)) {
@@ -1899,20 +1927,23 @@
           const pixelHeight = Math.max(1, Math.round((vbH || heightMm / CSS_MM_PER_PX)));
           return { kind:'svg', mime:'image/svg+xml', bytes, text, pixelWidth, pixelHeight, widthMm, heightMm, physicalKnown:true, physicalKind:kind };
         }
+        let meta = null;
+        if (/png/i.test(file.type) || /\.png$/i.test(file.name)) meta = parsePngMetadata(bytes);
+        else if (/jpe?g/i.test(file.type) || /\.jpe?g$/i.test(file.name)) meta = parseJpegMetadata(bytes);
+        if (meta && (meta.width*meta.height>24_000_000 || Math.max(meta.width,meta.height)>16384)) throw new Error('image-too-large');
         const bitmap = await decodeImageBitmap(file);
         if (generation !== sourceGeneration) { if (bitmap?.close) bitmap.close(); return null; }
         const pixelWidth = bitmap.naturalWidth || bitmap.width, pixelHeight = bitmap.naturalHeight || bitmap.height;
         if (bitmap?.close) bitmap.close();
-        let meta = null;
-        if (/png/i.test(file.type) || /\.png$/i.test(file.name)) meta = parsePngMetadata(bytes);
-        else if (/jpe?g/i.test(file.type) || /\.jpe?g$/i.test(file.name)) meta = parseJpegMetadata(bytes);
-        const dpiX = meta?.dpiX || null, dpiY = meta?.dpiY || null;
+        if (!(pixelWidth>0&&pixelHeight>0) || pixelWidth*pixelHeight>24_000_000 || Math.max(pixelWidth,pixelHeight)>16384) throw new Error('image-too-large');
+        const swap = meta?.orientation>=5 && meta?.orientation<=8;
+        const dpiX = (swap?meta?.dpiY:meta?.dpiX) || null, dpiY = (swap?meta?.dpiX:meta?.dpiY) || null;
         const physicalKnown = Boolean(dpiX > 0 && dpiY > 0);
         return { kind:'raster', mime:file.type || 'image/*', bytes, pixelWidth, pixelHeight, dpiX, dpiY, physicalKnown, physicalKind: physicalKnown ? 'metadata' : null, widthMm: physicalKnown ? pixelWidth / dpiX * 25.4 : null, heightMm: physicalKnown ? pixelHeight / dpiY * 25.4 : null };
       }
       function ppiInfo(layout) {
         if (!imageSource || !layout?.valid) return null;
-        if (imageSource.kind === 'svg') return { label: translate('ppiVector'), tone:'good', x:null, y:null };
+        if (imageSource.kind === 'svg') { const w=Math.ceil(layout.targetWidth/25.4*150), h=Math.ceil(layout.targetHeight/25.4*150), scale=Math.min(1,8192/Math.max(w,h),Math.sqrt(24_000_000/(w*h))); const x=Math.max(1,Math.round(w*scale))/(layout.targetWidth/25.4),y=Math.max(1,Math.round(h*scale))/(layout.targetHeight/25.4); return {label:translate('ppiSvg',{ppi:Math.floor(Math.min(x,y))}),tone:Math.min(x,y)>=150?'good':'warn',x,y}; }
         const x = imageSource.pixelWidth / (layout.targetWidth / 25.4);
         const y = imageSource.pixelHeight / (layout.targetHeight / 25.4);
         const low = Math.min(x,y);
@@ -1926,7 +1957,7 @@
         $('#imagePixelsValue').textContent = imageSource.kind === 'svg' ? `${formatMm(imageSource.pixelWidth)} × ${formatMm(imageSource.pixelHeight)} SVG units` : `${new Intl.NumberFormat(language).format(imageSource.pixelWidth)} × ${new Intl.NumberFormat(language).format(imageSource.pixelHeight)} px`;
         $('#imagePhysicalValue').textContent = imageSource.physicalKnown ? `${formatMm(imageSource.widthMm)} × ${formatMm(imageSource.heightMm)} mm · ${translate(imageSource.physicalKind === 'metadata' ? 'imagePhysicalMetadata' : 'imagePhysicalCss')}` : translate('imagePhysicalUnknown');
         const ppi = ppiInfo(layout); const ppiEl = $('#imagePpiValue'); ppiEl.className='';
-        if (!ppi) ppiEl.textContent='—'; else if (imageSource.kind === 'svg') { ppiEl.textContent=ppi.label; ppiEl.classList.add('ppi-good'); } else { ppiEl.textContent = `${Math.round(ppi.x)} × ${Math.round(ppi.y)} ppi · ${ppi.label}`; ppiEl.classList.add(ppi.tone==='good'?'ppi-good':ppi.tone==='warn'?'ppi-warn':'ppi-low'); }
+        if (!ppi) ppiEl.textContent='—'; else if (imageSource.kind === 'svg') { ppiEl.textContent=ppi.label; ppiEl.classList.add(ppi.tone==='good'?'ppi-good':'ppi-warn'); } else { ppiEl.textContent = `${Math.round(ppi.x)} × ${Math.round(ppi.y)} ppi · ${ppi.label}`; ppiEl.classList.add(ppi.tone==='good'?'ppi-good':ppi.tone==='warn'?'ppi-warn':'ppi-low'); }
         $('#imageOutputValue').textContent = translate(imageSource.kind === 'svg' ? 'imageOutputSvgRaster' : 'imageOutputRaster');
       }
       async function deflateBytes(bytes) {
@@ -1936,21 +1967,33 @@
       }
       async function rasterizeSource(source, file, layout, options = {}) {
         ensureExportActive(options);
-        const bitmap = await decodeImageBitmap(file);
+        let bitmap;
+        if (source.kind === 'svg') {
+          const doc=new DOMParser().parseFromString(source.text,'image/svg+xml'), root=doc.documentElement;
+          const w=Math.ceil(layout.targetWidth/25.4*150), h=Math.ceil(layout.targetHeight/25.4*150), scale=Math.min(1,8192/Math.max(w,h),Math.sqrt(24_000_000/(w*h)));
+          const baseW=source.widthMm/CSS_MM_PER_PX, baseH=source.heightMm/CSS_MM_PER_PX;
+          if(!root.hasAttribute('viewBox')) root.setAttribute('viewBox',`0 0 ${baseW} ${baseH}`);
+          root.setAttribute('width',String(Math.max(1,Math.round(w*scale)))); root.setAttribute('height',String(Math.max(1,Math.round(h*scale))));
+          root.setAttribute('preserveAspectRatio','none');
+          const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(doc)],{type:'image/svg+xml'}));
+          try { bitmap=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('image'));img.src=url;}); }
+          finally { URL.revokeObjectURL(url); }
+        } else bitmap = await decodeImageBitmap(file);
         try { ensureExportActive(options); } catch (error) { if (bitmap?.close) bitmap.close(); throw error; }
         let width = bitmap.naturalWidth || bitmap.width, height = bitmap.naturalHeight || bitmap.height;
         if (source.kind === 'svg') {
           const targetPpi = 150;
           const desiredW = Math.ceil(layout.targetWidth / 25.4 * targetPpi);
           const desiredH = Math.ceil(layout.targetHeight / 25.4 * targetPpi);
-          const scale = Math.min(1, 8192/Math.max(desiredW,desiredH));
+          const scale = Math.min(1, 8192/Math.max(desiredW,desiredH), Math.sqrt(24_000_000/(desiredW*desiredH)));
           width = Math.max(1, Math.round(desiredW*scale)); height = Math.max(1, Math.round(desiredH*scale));
         }
-        if (width * height > 55_000_000) { if (bitmap?.close) bitmap.close(); throw new Error('image-too-large'); }
+        if (width * height > 24_000_000 || Math.max(width,height)>16384) { if (bitmap?.close) bitmap.close(); throw new Error('image-too-large'); }
         const canvas = document.createElement('canvas'); canvas.width=width; canvas.height=height;
-        const ctx = canvas.getContext('2d', { alpha:true, willReadFrequently:true }); if (!ctx) throw new Error('canvas');
-        ctx.clearRect(0,0,width,height); ctx.drawImage(bitmap,0,0,width,height); if (bitmap?.close) bitmap.close();
-        const rgba = ctx.getImageData(0,0,width,height).data;
+        const ctx = canvas.getContext('2d', { alpha:true, willReadFrequently:true }); if (!ctx) { if (bitmap?.close) bitmap.close(); throw new Error('canvas'); }
+        try { ctx.clearRect(0,0,width,height); ctx.drawImage(bitmap,0,0,width,height); } finally { if (bitmap?.close) bitmap.close(); }
+        let rgba;
+        try { rgba = ctx.getImageData(0,0,width,height).data; } finally { canvas.width=0; canvas.height=0; }
         const rgb = new Uint8Array(width*height*3); let alpha = null, hasAlpha=false;
         for (let i=0,j=0,pixels=0;i<rgba.length;i+=4,pixels+=1) {
           rgb[j++]=rgba[i]; rgb[j++]=rgba[i+1]; rgb[j++]=rgba[i+2]; if (rgba[i+3]!==255) hasAlpha=true;
@@ -2074,7 +2117,9 @@ stream
       async function buildTiledImagePdf(source, file, layout, options = {}) {
         const includeAssemblyMap = options.includeAssemblyMap ?? state.includeAssemblyMap;
         const totalUnits = layout.count + (includeAssemblyMap ? 1 : 0);
+        if (!layout.valid || totalUnits > 2000) throw new Error('sheet-limit');
         const raster = await rasterizeSource(source,file,layout,options);
+        if (totalUnits > 2000) throw new Error('sheet-limit');
         ensureExportActive(options);
         const paper = getPaperSize(); const paperW=paper.width*PDF_POINTS_PER_MM, paperH=paper.height*PDF_POINTS_PER_MM;
         const marginPt=state.margin*PDF_POINTS_PER_MM, printableW=layout.nominalPrintableWidth*PDF_POINTS_PER_MM, printableH=layout.nominalPrintableHeight*PDF_POINTS_PER_MM;
@@ -2156,79 +2201,88 @@ ${xrefOffset}
         for (let i = 0; i < bytes.length; i += chunk) out += String.fromCharCode(...bytes.subarray(i, Math.min(bytes.length, i + chunk)));
         return out;
       }
-      function findBalanced(text, start, open, close) {
-        let depth = 0, i = start, inString = false, escape = false;
-        const tokenPair = open.length > 1;
-        const literalString = open === '(' && close === ')';
-        while (i < text.length) {
-          const ch = text[i];
-          if (literalString) {
-            if (escape) { escape = false; i += 1; continue; }
-            if (ch === '\\') { escape = true; i += 1; continue; }
-            if (ch === '(') depth += 1;
-            else if (ch === ')') { depth -= 1; if (depth === 0) return i + 1; }
-            i += 1; continue;
-          }
-          if (inString) {
-            if (escape) escape = false;
-            else if (ch === '\\') escape = true;
-            else if (ch === ')') inString = false;
-            i += 1; continue;
-          }
-          if (ch === '(') { inString = true; i += 1; continue; }
-          if (ch === '%') { const nl = text.indexOf('\n', i + 1); i = nl < 0 ? text.length : nl + 1; continue; }
-          if (tokenPair) {
-            if (text.startsWith(open, i)) { depth += 1; i += open.length; continue; }
-            if (text.startsWith(close, i)) { depth -= 1; i += close.length; if (depth === 0) return i; continue; }
-            i += 1;
-          } else {
-            if (ch === open) depth += 1;
-            else if (ch === close) { depth -= 1; if (depth === 0) return i + 1; }
-            i += 1;
-          }
-        }
-        return -1;
-      }
-      function firstDictionary(text) {
-        const start = text.indexOf('<<');
-        if (start < 0) return '';
-        const end = findBalanced(text, start, '<<', '>>');
-        return end > start ? text.slice(start, end) : '';
-      }
       function skipPdfSpace(text, i) {
         while (i < text.length) {
-          if (/\s/.test(text[i])) { i += 1; continue; }
-          if (text[i] === '%') { const nl = text.indexOf('\n', i + 1); i = nl < 0 ? text.length : nl + 1; continue; }
+          if (/[\x00\t\n\f\r ]/.test(text[i])) { i++; continue; }
+          if (text[i] === '%') { while (i < text.length && !/[\r\n]/.test(text[i])) i++; continue; }
           break;
         }
         return i;
       }
-      function extractPdfValue(dict, key) {
-        const re = new RegExp(`/${key}(?![A-Za-z0-9])`, 'g');
-        const match = re.exec(dict);
-        if (!match) return '';
-        let i = skipPdfSpace(dict, match.index + match[0].length);
-        if (dict.startsWith('<<', i)) { const end = findBalanced(dict, i, '<<', '>>'); return end > i ? dict.slice(i, end) : ''; }
-        if (dict[i] === '[') { const end = findBalanced(dict, i, '[', ']'); return end > i ? dict.slice(i, end) : ''; }
-        if (dict[i] === '(') { const end = findBalanced(dict, i, '(', ')'); return end > i ? dict.slice(i, end) : ''; }
-        const rest = dict.slice(i);
-        const ref = rest.match(/^([+-]?\d+)\s+(\d+)\s+R\b/); if (ref) return ref[0];
-        const name = rest.match(/^\/[A-Za-z0-9#_.+\-]+/); if (name) return name[0];
-        const number = rest.match(/^[+-]?(?:\d+\.?\d*|\.\d+)/); if (number) return number[0];
-        return '';
+      function pdfToken(text, start, depth = 0) {
+        if (depth > 100) throw new Error('pdf-structure');
+        const i = skipPdfSpace(text, start);
+        if (i >= text.length) throw new Error('pdf-structure');
+        const ch = text[i];
+        if (ch === '(') {
+          let n=1, j=i+1;
+          while (j<text.length && n) { const c=text[j++]; if(c==='\\') j++; else if(c==='(') n++; else if(c===')') n--; }
+          if(n) throw new Error('pdf-structure');
+          return {start:i,end:j};
+        }
+        if(ch==='<' && text[i+1]!=='<') {
+          const end=text.indexOf('>',i+1); if(end<0) throw new Error('pdf-structure'); return {start:i,end:end+1};
+        }
+        if(ch==='[' || text.startsWith('<<',i)) {
+          const dict=ch==='<', close=dict?'>>':']'; let j=i+(dict?2:1);
+          while(true) { j=skipPdfSpace(text,j); if(text.startsWith(close,j)) return {start:i,end:j+close.length}; j=pdfToken(text,j,depth+1).end; }
+        }
+        if(ch==='/' || !/[\x00\t\n\f\r ()<>\[\]{}/%]/.test(ch)) {
+          let j=i+1; while(j<text.length && !/[\x00\t\n\f\r ()<>\[\]{}/%]/.test(text[j])) j++;
+          const atom=text.slice(i,j);
+          if(/^\d+$/.test(atom)) {
+            const k=skipPdfSpace(text,j), ref=/^(\d+)[\x00\t\n\f\r ]+R(?=$|[\x00\t\n\f\r ()<>\[\]{}/%])/.exec(text.slice(k,k+100));
+            if(ref) return {start:i,end:k+ref[0].length};
+          }
+          return {start:i,end:j};
+        }
+        throw new Error('pdf-structure');
+      }
+      function firstDictionary(text) {
+        const start=skipPdfSpace(text,0);
+        if(!text.startsWith('<<',start)) return '';
+        return text.slice(start,pdfToken(text,start).end);
+      }
+      function extractPdfValue(dict,key) {
+        if(!dict || !dict.startsWith('<<')) return '';
+        let i=2, result='';
+        while(true) {
+          i=skipPdfSpace(dict,i); if(dict.startsWith('>>',i)) return result;
+          const k=pdfToken(dict,i); const name=dict.slice(k.start,k.end);
+          if(!name.startsWith('/')) throw new Error('pdf-structure');
+          const v=pdfToken(dict,k.end); i=v.end;
+          if(name.slice(1).replace(/#([0-9a-f]{2})/gi,(_,h)=>String.fromCharCode(parseInt(h,16)))===key) result=dict.slice(v.start,v.end);
+        }
       }
       function parseRef(value) {
-        const match = String(value || '').match(/(\d+)\s+(\d+)\s+R/);
-        return match ? { num: Number(match[1]), gen: Number(match[2]) } : null;
+        const match=/^\s*(\d+)\s+(\d+)\s+R\s*$/.exec(String(value||''));
+        return match ? {num:Number(match[1]),gen:Number(match[2])} : null;
       }
       function parseRefs(value) {
-        return [...String(value || '').matchAll(/(\d+)\s+(\d+)\s+R/g)].map(m => ({ num: Number(m[1]), gen: Number(m[2]) }));
+        const text=String(value||''), refs=[];
+        function visit(start,end,depth=0) {
+          if(depth>100) throw new Error('pdf-structure');
+          let i=start;
+          while((i=skipPdfSpace(text,i))<end) {
+            const tok=pdfToken(text,i,depth), raw=text.slice(tok.start,tok.end);
+            const ref=parseRef(raw); if(ref) refs.push(ref);
+            else if(raw.startsWith('<<')) visit(tok.start+2,tok.end-2,depth+1);
+            else if(raw.startsWith('[')) visit(tok.start+1,tok.end-1,depth+1);
+            i=tok.end;
+          }
+        }
+        if(text.trim()) visit(0,text.length);
+        return refs;
       }
       function parseBox(value) {
-        const numbers = String(value || '').match(/[+-]?(?:\d+\.?\d*|\.\d+)/g)?.map(Number) || [];
-        if (numbers.length < 4 || numbers.slice(0, 4).some(n => !Number.isFinite(n))) return null;
-        const [x0, y0, x1, y1] = numbers;
-        return { x0, y0, x1, y1, width: Math.abs(x1 - x0), height: Math.abs(y1 - y0) };
+        const raw=String(value||'').trim();
+        if(!raw.startsWith('[')||!raw.endsWith(']')) return null;
+        const parts=raw.slice(1,-1).trim().split(/\s+/);
+        if(parts.length!==4 || parts.some(n=>!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(n))) return null;
+        const [a,b,c,d]=parts.map(Number);
+        if(![a,b,c,d].every(Number.isFinite)) return null;
+        const x0=Math.min(a,c), x1=Math.max(a,c), y0=Math.min(b,d), y1=Math.max(b,d);
+        return {x0,y0,x1,y1,width:x1-x0,height:y1-y0};
       }
       function normalizeRotation(value) {
         const raw = Number.parseInt(value || '0', 10);
@@ -2236,144 +2290,257 @@ ${xrefOffset}
         const normalized = ((raw % 360) + 360) % 360;
         return [0, 90, 180, 270].includes(normalized) ? normalized : 0;
       }
-      function resolveContentRefs(objects, contentsToken) {
-        const refs = parseRefs(contentsToken);
-        if (refs.length !== 1) return refs;
-        const object = objects.get(refs[0].num);
-        const body = object?.bodyText?.trim?.() || '';
-        if (!body.startsWith('[')) return refs;
-        const nested = parseRefs(body);
-        return nested.length ? nested : refs;
+      function resolvePdfValue(objects, value) {
+        const seen=new Set();
+        for(let i=0;i<64;i++) {
+          const ref=parseRef(value); if(!ref) return value;
+          if(seen.has(ref.num)) throw new Error('pdf-structure');
+          seen.add(ref.num);
+          const obj=objects.get(ref.num);
+          if(!obj || obj.gen!==ref.gen || obj.streamBytes) throw new Error('pdf-structure');
+          value=obj.bodyText.trim();
+        }
+        throw new Error('pdf-structure');
+      }
+      function resolveContentRefs(objects, token) {
+        if(!token || token==='null') return [];
+        const ref=parseRef(token);
+        if(ref) {
+          const obj=objects.get(ref.num);
+          if(!obj || obj.gen!==ref.gen) throw new Error('contents');
+          if(obj.streamBytes) return [ref];
+          token=resolvePdfValue(objects,token);
+        }
+        if(!token.startsWith('[')) throw new Error('contents');
+        const refs=parseRefs(token);
+        const raw=token.slice(1,-1).trim();
+        let i=0;
+        while((i=skipPdfSpace(raw,i))<raw.length) {
+          const t=pdfToken(raw,i), r=parseRef(raw.slice(t.start,t.end));
+          if(!r) throw new Error('contents');
+          const obj=objects.get(r.num); if(!obj || obj.gen!==r.gen || !obj.streamBytes) throw new Error('contents');
+          i=t.end;
+        }
+        return refs;
       }
       function latin1Bytes(value) {
-        const text = String(value || '');
-        const out = new Uint8Array(text.length);
-        for (let i = 0; i < text.length; i += 1) out[i] = text.charCodeAt(i) & 0xff;
+        const text=String(value||''), out=new Uint8Array(text.length);
+        for(let i=0;i<text.length;i++) out[i]=text.charCodeAt(i)&255;
         return out;
       }
-      function scanObjects(bytes, text) {
-        const starts = [...text.matchAll(/(?:^|[\r\n])\s*(\d+)\s+(\d+)\s+obj\b/g)];
-        const objects = new Map();
-        for (let i = 0; i < starts.length; i += 1) {
-          const m = starts[i];
-          const num = Number(m[1]), gen = Number(m[2]);
-          const contentStart = m.index + m[0].length;
-          const contentEnd = i + 1 < starts.length ? starts[i + 1].index : text.length;
-          const chunk = text.slice(contentStart, contentEnd);
-          const endObj = chunk.lastIndexOf('endobj');
-          if (endObj < 0) continue;
-          const bodyText = chunk.slice(0, endObj);
-          const bodyBytes = bytes.slice(contentStart, contentStart + endObj);
-          const dict = firstDictionary(bodyText) || '';
-          objects.set(num, { num, gen, dict, bodyText, bodyBytes, compressed: false });
+      function readPdfObject(bytes,text,offset,resolveLength) {
+        const header=/^(\d+)\s+(\d+)\s+obj(?=$|[\x00\t\n\f\r ()<>\[\]{}/%])/.exec(text.slice(offset,offset+100));
+        if(!header) throw new Error('pdf-structure');
+        const start=offset+header[0].length, token=pdfToken(text,start);
+        const raw=text.slice(token.start,token.end), dict=firstDictionary(raw);
+        let end=token.end, i=skipPdfSpace(text,end), streamBytes=null;
+        if(dict && text.startsWith('stream',i)) {
+          let p=i+6;
+          if(text.startsWith('\r\n',p)) p+=2; else if(text[p]==='\n'||text[p]==='\r') p++; else throw new Error('pdf-structure');
+          const lengthToken=extractPdfValue(dict,'Length');
+          const length=Number(parseRef(lengthToken) ? resolveLength?.(lengthToken) : lengthToken);
+          if(!Number.isSafeInteger(length)||length<0||p+length>bytes.length||!lengthToken) throw new Error('pdf-structure');
+          const streamEnd=p+length; i=skipPdfSpace(text,streamEnd);
+          if(!text.startsWith('endstream',i)) throw new Error('pdf-structure');
+          streamBytes=bytes.subarray(p,streamEnd); end=i+9; i=skipPdfSpace(text,end);
+        }
+        if(!/^endobj(?=$|[\x00\t\n\f\r ()<>\[\]{}/%])/.test(text.slice(i,i+20))) throw new Error('pdf-structure');
+        return {num:Number(header[1]),gen:Number(header[2]),dict,bodyText:text.slice(token.start,end),bodyBytes:bytes.subarray(token.start,end),streamBytes};
+      }
+      async function decodePdfStructureStream(obj) {
+        let data=obj.streamBytes;
+        if(!data) throw new Error('pdf-structure');
+        const filter=extractPdfValue(obj.dict,'Filter');
+        if(filter && filter!=='null') {
+          if(!/^\/FlateDecode$|^\[\s*\/FlateDecode\s*\]$/.test(filter) || typeof DecompressionStream!=='function') throw new Error('pdf-structure');
+          const reader=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+          const chunks=[]; let size=0;
+          try { while(true) { const {done,value}=await reader.read(); if(done) break; size+=value.length; if(size>64*1024*1024) throw new Error('pdf-structure'); chunks.push(value); } }
+          finally { await reader.cancel().catch(()=>{}); reader.releaseLock(); }
+          data=concatBytes(chunks);
+        }
+        let parms=extractPdfValue(obj.dict,'DecodeParms');
+        if(parms.startsWith('[')) parms=parms.slice(1,-1).trim();
+        if(!parms||parms==='null') return data;
+        if(!parms.startsWith('<<')) throw new Error('pdf-structure');
+        const predictor=Number(extractPdfValue(parms,'Predictor')||1);
+        if(predictor===1) return data;
+        const columns=Number(extractPdfValue(parms,'Columns')||1), colors=Number(extractPdfValue(parms,'Colors')||1), bits=Number(extractPdfValue(parms,'BitsPerComponent')||8);
+        if(!Number.isSafeInteger(columns)||columns<1||colors!==1||bits!==8||predictor<10||predictor>15||data.length%(columns+1)) throw new Error('pdf-structure');
+        const out=new Uint8Array(data.length/(columns+1)*columns);
+        for(let p=0,q=0;p<data.length;) {
+          const type=data[p++]; if(type>4) throw new Error('pdf-structure');
+          for(let c=0;c<columns;c++,q++,p++) {
+            const a=c?out[q-1]:0,b=q>=columns?out[q-columns]:0,ul=c&&q>=columns?out[q-columns-1]:0;
+            const z=a+b-ul,pa=Math.abs(z-a),pb=Math.abs(z-b),pc=Math.abs(z-ul);
+            out[q]=(data[p]+(type===1?a:type===2?b:type===3?Math.floor((a+b)/2):type===4?(pa<=pb&&pa<=pc?a:pb<=pc?b:ul):0))&255;
+          }
+        }
+        return out;
+      }
+      async function readPdfXref(bytes,text,start) {
+        const entries=new Map(), visited=new Set(); let root=null, encrypted=false;
+        const uints=(token)=>{if(!/^\[\s*(?:\d+\s*)+\]$/.test(token)) throw new Error('pdf-structure'); return token.slice(1,-1).trim().split(/\s+/).map(Number);};
+        const integer=(value)=>{const n=Number(value); if(!/^\d+$/.test(String(value))||!Number.isSafeInteger(n)) throw new Error('pdf-structure'); return n;};
+        const readSection=async(offset)=>{
+          if(!Number.isSafeInteger(offset)||offset<0||offset>=text.length) throw new Error('pdf-structure');
+          offset=skipPdfSpace(text,offset);
+          if(visited.has(offset)||visited.size>=128) throw new Error('pdf-structure'); visited.add(offset);
+          const local=new Map(); let dict;
+          if(/^xref\b/.test(text.slice(offset,offset+10))) {
+            let i=offset+4;
+            while(true) {
+              i=skipPdfSpace(text,i);
+              if(/^trailer\b/.test(text.slice(i,i+10))) { const t=pdfToken(text,i+7); dict=text.slice(t.start,t.end); break; }
+              const m=/^(\d+)\s+(\d+)\s*/.exec(text.slice(i,i+100));
+              if(!m) throw new Error('pdf-structure');
+              const first=integer(m[1]), count=integer(m[2]); i+=m[0].length;
+              if(count>100000||first+count>10000000||local.size+count>100000) throw new Error('pdf-structure');
+              for(let j=0;j<count;j++) {
+                const e=/^(\d+)\s+(\d+)\s+([nf])(?=\s|$)\s*/.exec(text.slice(i,i+100));
+                if(!e) throw new Error('pdf-structure'); i+=e[0].length;
+                local.set(first+j,{type:e[3]==='n'?1:0,a:integer(e[1]),b:integer(e[2])});
+              }
+            }
+            const hybrid=extractPdfValue(dict,'XRefStm');
+            if(hybrid) { const supplement=await readSection(integer(hybrid)); for(const [num,e] of supplement.local) local.set(num,e); }
+          } else {
+            const obj=readPdfObject(bytes,text,offset);
+            dict=obj.dict; if(extractPdfValue(dict,'Type')!=='/XRef') throw new Error('pdf-structure');
+            const w=uints(extractPdfValue(dict,'W')), size=integer(extractPdfValue(dict,'Size'));
+            if(w.length!==3||w.some(n=>n>6)||!w.reduce((a,b)=>a+b,0)) throw new Error('pdf-structure');
+            const index=extractPdfValue(dict,'Index')?uints(extractPdfValue(dict,'Index')):[0,size];
+            if(index.length%2) throw new Error('pdf-structure');
+            const data=await decodePdfStructureStream(obj); let p=0;
+            const read=n=>{let value=0; for(let j=0;j<n;j++){if(p>=data.length) throw new Error('pdf-structure'); value=value*256+data[p++];} return value;};
+            for(let j=0;j<index.length;j+=2) {
+              const first=index[j], count=index[j+1]; if(!Number.isSafeInteger(first)||!Number.isSafeInteger(count)||count>100000||first+count>10000000||local.size+count>100000) throw new Error('pdf-structure');
+              for(let k=0;k<count;k++){const type=w[0]?read(w[0]):1,a=read(w[1]),b=read(w[2]);if(type>2) throw new Error('pdf-structure'); local.set(first+k,{type,a,b});}
+            }
+            if(p!==data.length) throw new Error('pdf-structure');
+          }
+          return {local,dict};
+        };
+        let offset=start;
+        while(offset!==null) {
+          const {local,dict}=await readSection(offset);
+          if(!root) root=parseRef(extractPdfValue(dict,'Root'));
+          const enc=extractPdfValue(dict,'Encrypt'); if(enc&&enc!=='null') encrypted=true;
+          for(const [num,e] of local) if(!entries.has(num)) entries.set(num,e);
+          if(entries.size>100000) throw new Error('pdf-structure');
+          const prev=extractPdfValue(dict,'Prev'); offset=prev?integer(prev):null;
+        }
+        if(encrypted) throw new Error('encrypted');
+        if(!root) throw new Error('pdf-structure');
+        return {entries,root};
+      }
+      async function readActivePdfObjects(bytes,text,xref) {
+        const objects=new Map(), loading=new Set(), streams=new Map();
+        // Read direct objects at the authoritative offsets; stream lengths can reference direct objects.
+        const loadDirect=num=>{
+          if(objects.has(num)) return objects.get(num);
+          const e=xref.entries.get(num); if(!e||e.type!==1||loading.has(num)) throw new Error('pdf-structure');
+          loading.add(num);
+          try {
+            const obj=readPdfObject(bytes,text,e.a,token=>{
+              const r=parseRef(token), length=loadDirect(r.num);
+              if(length.gen!==r.gen||length.streamBytes) throw new Error('pdf-structure');
+              return length.bodyText.trim();
+            });
+            if(obj.num!==num||obj.gen!==e.b) throw new Error('pdf-structure');
+            objects.set(num,obj); return obj;
+          } finally { loading.delete(num); }
+        };
+        for(const [num,e] of xref.entries) if(num&&e.type===1) loadDirect(num);
+        for(const [num,e] of xref.entries) {
+          if(e.type!==2) continue;
+          let stream=streams.get(e.a);
+          if(!stream) {
+            const obj=loadDirect(e.a); if(extractPdfValue(obj.dict,'Type')!=='/ObjStm') throw new Error('pdf-structure');
+            const n=Number(extractPdfValue(obj.dict,'N')), first=Number(extractPdfValue(obj.dict,'First'));
+            const decoded=await decodePdfStructureStream(obj), body=latin1(decoded);
+            if(!Number.isSafeInteger(n)||n<1||n>100000||!Number.isSafeInteger(first)||first<0||first>body.length) throw new Error('pdf-structure');
+            const header=body.slice(0,first).trim().split(/\s+/).map(Number);
+            if(header.length!==n*2||header.some(v=>!Number.isSafeInteger(v)||v<0)) throw new Error('pdf-structure');
+            stream={n,first,body,header}; streams.set(e.a,stream);
+          }
+          const {n,first,body,header}=stream;
+          if(e.b>=n||header[e.b*2]!==num) throw new Error('pdf-structure');
+          const start=first+header[e.b*2+1],end=e.b+1<n?first+header[e.b*2+3]:body.length;
+          if(start<first||end>body.length||end<=start) throw new Error('pdf-structure');
+          const raw=body.slice(start,end).trim(); const token=pdfToken(raw,0);
+          if(skipPdfSpace(raw,token.end)!==raw.length) throw new Error('pdf-structure');
+          objects.set(num,{num,gen:0,dict:firstDictionary(raw),bodyText:raw,bodyBytes:latin1Bytes(raw),streamBytes:null});
         }
         return objects;
       }
-      async function expandObjectStreams(bytes, text, objects) {
-        const candidates = [...objects.values()].filter(obj => /\/Type\s*\/ObjStm\b/.test(obj.dict));
-        for (const obj of candidates) {
-          try {
-            const n = Number(extractPdfValue(obj.dict, 'N'));
-            const first = Number(extractPdfValue(obj.dict, 'First'));
-            const length = Number(extractPdfValue(obj.dict, 'Length'));
-            if (!(n > 0 && first >= 0 && length > 0)) continue;
-            const objectHeader = new RegExp(`(?:^|[\\r\\n])\\s*${obj.num}\\s+${obj.gen}\\s+obj\\b`).exec(text);
-            if (!objectHeader) continue;
-            const dictStart = text.indexOf('<<', objectHeader.index);
-            const dictEnd = findBalanced(text, dictStart, '<<', '>>');
-            let streamStart = text.indexOf('stream', dictEnd);
-            if (streamStart < 0) continue;
-            streamStart += 6;
-            if (text.startsWith('\r\n', streamStart)) streamStart += 2; else if (text[streamStart] === '\n' || text[streamStart] === '\r') streamStart += 1;
-            const stored = bytes.subarray(streamStart, streamStart + length);
-            let decoded = stored;
-            const filter = extractPdfValue(obj.dict, 'Filter');
-            if (/FlateDecode/.test(filter)) {
-              if (typeof DecompressionStream !== 'function') continue;
-              decoded = new Uint8Array(await new Response(new Blob([stored]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
-            } else if (filter) continue;
-            const body = latin1(decoded);
-            const header = body.slice(0, first);
-            const pairs = header.trim().split(/\s+/).map(Number);
-            if (pairs.length < n * 2) continue;
-            for (let index = 0; index < n; index += 1) {
-              const num = pairs[index * 2], offset = pairs[index * 2 + 1];
-              const nextOffset = index + 1 < n ? pairs[(index + 1) * 2 + 1] : body.length - first;
-              const chunk = body.slice(first + offset, first + nextOffset).trim();
-              const dict = firstDictionary(chunk) || '';
-              if (chunk) objects.set(num, { num, gen: 0, dict, bodyText: chunk, bodyBytes: latin1Bytes(chunk), compressed: true });
-            }
-          } catch (_) {}
-        }
-      }
-      function objectType(dict) {
-        return extractPdfValue(dict, 'Type');
-      }
-      function collectPageNumbers(objects) {
-        const catalog = [...objects.values()].reverse().find(obj => objectType(obj.dict) === '/Catalog');
-        const pages = [];
-        const visited = new Set();
-        const walk = ref => {
-          if (!ref || visited.has(ref.num)) return;
+      function objectType(dict) { return extractPdfValue(dict,'Type'); }
+      function collectPageNumbers(objects,root) {
+        const catalog=objects.get(root.num);
+        if(!catalog||catalog.gen!==root.gen||objectType(catalog.dict)!=='/Catalog') throw new Error('pdf-structure');
+        const pages=[], visited=new Set();
+        const walk=(ref,depth=0)=>{
+          if(!ref||depth>64||visited.has(ref.num)) throw new Error('pdf-structure');
           visited.add(ref.num);
-          const obj = objects.get(ref.num); if (!obj) return;
-          const type = objectType(obj.dict);
-          if (type === '/Page') { pages.push(ref.num); return; }
-          if (type === '/Pages') parseRefs(extractPdfValue(obj.dict, 'Kids')).forEach(walk);
+          const obj=objects.get(ref.num); if(!obj||obj.gen!==ref.gen) throw new Error('pdf-structure');
+          const type=objectType(obj.dict);
+          if(type==='/Page') { pages.push(ref.num); return; }
+          if(type!=='/Pages') throw new Error('pdf-structure');
+          const kids=resolvePdfValue(objects,extractPdfValue(obj.dict,'Kids'));
+          if(!kids.startsWith('[')) throw new Error('pdf-structure');
+          parseRefs(kids).forEach(r=>walk(r,depth+1));
         };
-        if (catalog) walk(parseRef(extractPdfValue(catalog.dict, 'Pages')));
-        if (!pages.length) [...objects.values()].filter(obj => objectType(obj.dict) === '/Page').sort((a,b) => a.num-b.num).forEach(obj => pages.push(obj.num));
+        walk(parseRef(extractPdfValue(catalog.dict,'Pages')));
         return pages;
       }
-      function inheritedValue(objects, pageNum, key) {
-        let current = objects.get(pageNum), guard = 0;
-        while (current && guard < 64) {
-          const value = extractPdfValue(current.dict, key);
-          if (value) return value;
-          const parent = parseRef(extractPdfValue(current.dict, 'Parent'));
-          current = parent ? objects.get(parent.num) : null;
-          guard += 1;
+      function inheritedValue(objects,pageNum,key) {
+        let current=objects.get(pageNum), guard=0;
+        while(current&&guard++<64) {
+          const value=extractPdfValue(current.dict,key); if(value&&value!=='null') return value;
+          const parent=parseRef(extractPdfValue(current.dict,'Parent'));
+          if(!parent) return '';
+          current=objects.get(parent.num); if(!current||current.gen!==parent.gen) throw new Error('pdf-structure');
         }
-        return '';
+        throw new Error('pdf-structure');
       }
-      function parsePdfPageInfo(objects, pageNum, index) {
-        const page = objects.get(pageNum);
-        if (!page) throw new Error('no-page');
-        const mediaBox = parseBox(inheritedValue(objects, pageNum, 'MediaBox'));
-        const cropValue = inheritedValue(objects, pageNum, 'CropBox');
-        const cropBox = parseBox(cropValue) || mediaBox;
-        if (!mediaBox || !cropBox || !(cropBox.width > 0 && cropBox.height > 0)) throw new Error('box');
-        const rotate = normalizeRotation(inheritedValue(objects, pageNum, 'Rotate'));
-        const userUnitRaw = Number(inheritedValue(objects, pageNum, 'UserUnit') || 1);
-        const userUnit = Number.isFinite(userUnitRaw) && userUnitRaw > 0 ? userUnitRaw : 1;
-        const visualWidth = rotate === 90 || rotate === 270 ? cropBox.height : cropBox.width;
-        const visualHeight = rotate === 90 || rotate === 270 ? cropBox.width : cropBox.height;
-        const widthMm = visualWidth * userUnit * PDF_MM_PER_POINT;
-        const heightMm = visualHeight * userUnit * PDF_MM_PER_POINT;
-        const contentsToken = extractPdfValue(page.dict, 'Contents');
-        const contentRefs = resolveContentRefs(objects, contentsToken);
-        if (contentsToken && !contentRefs.length) throw new Error('contents');
-        const resources = inheritedValue(objects, pageNum, 'Resources') || '<< >>';
-        const group = extractPdfValue(page.dict, 'Group');
-        return { index, pageNum, page, mediaBox, cropBox, boxKind: cropValue ? 'CropBox' : 'MediaBox', rotate, userUnit, visualWidth, visualHeight, widthMm, heightMm, contentRefs, resources, group };
+      function parsePdfPageInfo(objects,pageNum,index) {
+        const page=objects.get(pageNum);
+        const mediaBox=parseBox(resolvePdfValue(objects,inheritedValue(objects,pageNum,'MediaBox')));
+        const cropValue=inheritedValue(objects,pageNum,'CropBox');
+        let cropBox=cropValue?parseBox(resolvePdfValue(objects,cropValue)):mediaBox;
+        if(!mediaBox||!cropBox) throw new Error('box');
+        const x0=Math.max(mediaBox.x0,cropBox.x0),y0=Math.max(mediaBox.y0,cropBox.y0),x1=Math.min(mediaBox.x1,cropBox.x1),y1=Math.min(mediaBox.y1,cropBox.y1);
+        cropBox={x0,y0,x1,y1,width:x1-x0,height:y1-y0};
+        if(!(cropBox.width>0&&cropBox.height>0)) throw new Error('box');
+        const rotate=normalizeRotation(resolvePdfValue(objects,inheritedValue(objects,pageNum,'Rotate')));
+        const userUnitRaw=Number(resolvePdfValue(objects,extractPdfValue(page.dict,'UserUnit'))||1);
+        if(!Number.isFinite(userUnitRaw)||userUnitRaw<=0) throw new Error('box');
+        const userUnit=userUnitRaw,visualWidth=rotate===90||rotate===270?cropBox.height:cropBox.width,visualHeight=rotate===90||rotate===270?cropBox.width:cropBox.height;
+        const widthMm=visualWidth*userUnit*PDF_MM_PER_POINT,heightMm=visualHeight*userUnit*PDF_MM_PER_POINT;
+        const contentRefs=resolveContentRefs(objects,extractPdfValue(page.dict,'Contents'));
+        const resources=inheritedValue(objects,pageNum,'Resources')||'<< >>';
+        if(!resolvePdfValue(objects,resources).startsWith('<<')) throw new Error('pdf-structure');
+        const group=extractPdfValue(page.dict,'Group');
+        const annots=extractPdfValue(page.dict,'Annots');
+        return {index,pageNum,page,mediaBox,cropBox,boxKind:cropValue?'CropBox':'MediaBox',rotate,userUnit,visualWidth,visualHeight,widthMm,heightMm,contentRefs,resources,group,hasAnnotations:Boolean(annots&&annots!=='null'&&annots!=='[]')};
       }
-      async function parsePdfSource(file, generation) {
-        const bytes = new Uint8Array(await file.arrayBuffer());
-        if (generation !== sourceGeneration) return null;
-        const text = latin1(bytes);
-        if (!text.startsWith('%PDF-')) throw new Error('not-pdf');
-        if (/\/Encrypt\s+(?:\d+\s+\d+\s+R|<<)/.test(text)) throw new Error('encrypted');
-        const objects = scanObjects(bytes, text);
-        await expandObjectStreams(bytes, text, objects);
-        if (generation !== sourceGeneration) return null;
-        const pageNumbers = collectPageNumbers(objects);
-        if (!pageNumbers.length) throw new Error('no-page');
-        const pages = pageNumbers.map((pageNum,index) => parsePdfPageInfo(objects,pageNum,index));
-        const lastStartXref = [...text.matchAll(/startxref\s+(\d+)/g)].at(-1);
-        if (!lastStartXref) throw new Error('xref');
-        const maxObject = Math.max(0, ...objects.keys());
-        const maxSize = Math.max(0, ...[...text.matchAll(/\/Size\s+(\d+)/g)].map(m => Number(m[1]) || 0));
-        return { bytes, text, objects, pageNumbers, pages, startXref: Number(lastStartXref[1]), nextObject: Math.max(maxObject + 1, maxSize || 1) };
+      async function parsePdfSource(file,generation) {
+        if(file.size>100*1024*1024) throw new Error('pdf-too-large');
+        const bytes=new Uint8Array(await file.arrayBuffer());
+        if(generation!==sourceGeneration) return null;
+        const text=latin1(bytes);
+        if(!text.startsWith('%PDF-')) throw new Error('not-pdf');
+        const match=/startxref\s+(\d+)\s+%%EOF\s*$/.exec(text);
+        if(!match) throw new Error('pdf-structure');
+        const startXref=Number(match[1]);
+        const xref=await readPdfXref(bytes,text,startXref);
+        const objects=await readActivePdfObjects(bytes,text,xref);
+        if(generation!==sourceGeneration) return null;
+        const pageNumbers=collectPageNumbers(objects,xref.root);
+        if(!pageNumbers.length||pageNumbers.length>2000) throw new Error('pdf-structure');
+        const pages=pageNumbers.map((num,index)=>parsePdfPageInfo(objects,num,index));
+        const maxObject=[...xref.entries.keys()].reduce((m,n)=>Math.max(m,n),0);
+        return {bytes,text,objects,pageNumbers,pages,startXref,nextObject:maxObject+1};
       }
       function normalizeMatrix(source) {
         const b = source.cropBox;
@@ -2407,11 +2574,12 @@ ${xrefOffset}
         const queued = new Set();
         const queue = [];
         const queueRef = ref => {
-          if (!ref || queued.has(ref.num)) return;
+          if (!ref) return;
           const object = source.objects.get(ref.num);
-          if (!object) return;
+          if (!object || object.gen !== ref.gen) throw new Error('pdf-structure');
           const type = objectType(object.dict || '');
-          if (type === '/Page' || type === '/Pages' || type === '/Catalog') return;
+          if (type === '/Page' || type === '/Pages' || type === '/Catalog') throw new Error('pdf-structure');
+          if (queued.has(ref.num)) return;
           queued.add(ref.num); queue.push(ref.num);
         };
         const queueToken = token => parseRefs(token).forEach(queueRef);
@@ -2421,7 +2589,7 @@ ${xrefOffset}
           queueToken(page.group);
         }
         while (queue.length) {
-          const num = queue.shift();
+          const num = queue.pop();
           const object = source.objects.get(num);
           if (!object) continue;
           needed.set(num, object);
@@ -2509,7 +2677,8 @@ ${xrefOffset}
               const tx = marginPt - startXmm * layout.correctionX * PDF_POINTS_PER_MM;
               const ty = marginPt - nominalBottomMm * layout.correctionY * PDF_POINTS_PER_MM;
               const [a,b,c,d,e,f] = [sx*n[0], sy*n[1], sx*n[2], sy*n[3], sx*n[4]+tx, sy*n[5]+ty];
-              const pre = `q\n${pdfNumber(marginPt)} ${pdfNumber(marginPt)} ${pdfNumber(printableW)} ${pdfNumber(printableH)} re W n\n${[a,b,c,d,e,f].map(pdfNumber).join(' ')} cm\n`;
+              const crop=sourcePage.cropBox;
+              const pre = `q\n${pdfNumber(marginPt)} ${pdfNumber(marginPt)} ${pdfNumber(printableW)} ${pdfNumber(printableH)} re W n\n${[a,b,c,d,e,f].map(pdfNumber).join(' ')} cm\n${[crop.x0,crop.y0,crop.width,crop.height].map(pdfNumber).join(' ')} re W n\n`;
               const post = `Q\n${tileOverlayCommands(row, col, layout, marginPt, printableW, printableH)}`;
               objects.push({ num: preNum, body: `<< /Length ${asciiBytes(pre).length} >>\nstream\n${pre}endstream` });
               objects.push({ num: postNum, body: `<< /Length ${asciiBytes(post).length} >>\nstream\n${post}endstream` });
@@ -2588,6 +2757,7 @@ Q
           $('#pdfBoxValue').textContent = page ? `${page.boxKind} · ${formatMm(page.widthMm)} × ${formatMm(page.heightMm)} mm` : '—';
           $('#pdfRotationValue').textContent = page ? `${page.rotate}°` : '—';
           $('#pdfUserUnitValue').textContent = page ? pdfNumber(page.userUnit) : '—';
+          if (pdfSource.pages.some(p=>p.hasAnnotations)) $('#sourceNote').textContent=translate('pdfAnnotationWarning');
         }
         updateImageMeta();
       }
@@ -2646,7 +2816,7 @@ Q
         const layout = calculateLayout();
         const sourceReady = Boolean(selectedFile && (pdfSource || imageSource));
         const selectedPagesReady = !pdfSource || getSelectedPdfPageIndexes().length > 0;
-        const planValid = pdfSource ? Boolean(buildPdfExportPlan()?.valid) : layout.valid;
+        const planValid = pdfSource ? Boolean(buildPdfExportPlan()?.valid) : layout.valid && layout.count + (state.includeAssemblyMap ? 1 : 0) <= 2000;
         const ready = Boolean(sourceReady && selectedPagesReady && planValid && !exportInProgress);
         $('#exportPdfButton').disabled = !ready;
         $('#exportFilename').disabled = exportInProgress;
@@ -2661,6 +2831,7 @@ Q
         if (exportInProgress || preserveStatus) return;
         if (!sourceReady) $('#exportStatus').textContent = translate('exportNeedPdf');
         else if (!selectedPagesReady) $('#exportStatus').textContent = translate('exportNeedPages');
+        else if (!planValid) $('#exportStatus').textContent = translate(pdfSource ? buildPdfExportPlan()?.errorKey || 'errorSheetLimit' : layout.errorKey);
         else if (ready) $('#exportStatus').textContent = translate('exportReady');
       }
 
@@ -2714,10 +2885,10 @@ Q
             state.sourceWidth=Number(first.widthMm.toFixed(4)); state.sourceHeight=Number(first.heightMm.toFixed(4));
             if (state.sizeMode==='original') { state.finishedWidth=state.sourceWidth; state.finishedHeight=state.sourceHeight; }
             else if (state.sizeMode==='finished' && state.lockAspect) state.finishedHeight=state.finishedWidth/(state.sourceWidth/state.sourceHeight);
-            update(); renderSelectedFile(); $('#sourceNote').textContent=translate('sourceNote'); showToast(translate('pdfReadDone',{count:parsed.pages.length}),{tone:'success'});
+            update(); renderSelectedFile(); $('#sourceNote').textContent=translate(parsed.pages.some(p=>p.hasAnnotations)?'pdfAnnotationWarning':'sourceNote'); showToast(translate(parsed.pages.some(p=>p.hasAnnotations)?'pdfAnnotationWarning':'pdfReadDone',{count:parsed.pages.length}),{tone:parsed.pages.some(p=>p.hasAnnotations)?'warning':'success',duration:6000});
           } catch(error) {
             if (generation!==sourceGeneration) return; pdfSource=null; selectedPdfPages=new Set(); activePdfPageIndex=0; renderSelectedFile(); $('#sourceNote').textContent=translate('sourceNote');
-            const key=error?.message==='encrypted'?'pdfEncrypted':error?.message==='contents'?'pdfUnsupportedContents':'pdfReadError'; $('#exportStatus').textContent=translate(key); showToast(translate(key),{tone:'warning',duration:6000});
+            const key=error?.message==='encrypted'?'pdfEncrypted':error?.message==='pdf-too-large'?'pdfTooLarge':error?.message==='contents'||error?.message==='pdf-structure'?'pdfUnsupportedContents':'pdfReadError'; $('#exportStatus').textContent=translate(key); showToast(translate(key),{tone:'warning',duration:6000});
           }
           return;
         }
@@ -2726,7 +2897,7 @@ Q
           const parsed=await parseImageSource(file,generation); if (!parsed || generation!==sourceGeneration) return; imageSource=parsed; sourcePreviewUrl=URL.createObjectURL(file); applyParsedSourceSize(parsed);
           update(); renderSelectedFile(); $('#sourceNote').textContent=parsed.physicalKnown?translate('sourceNote'):translate('imageNoPhysical'); showToast(translate('imageReadDone'),{tone:'success'});
         } catch(error) {
-          if (generation!==sourceGeneration) return; console.error(error); imageSource=null; clearSourcePreview(); renderSelectedFile(); $('#sourceNote').textContent=translate('sourceNote'); $('#exportStatus').textContent=translate('imageReadError'); showToast(translate('imageReadError'),{tone:'warning',duration:6000});
+          if (generation!==sourceGeneration) return; console.error(error); imageSource=null; clearSourcePreview(); renderSelectedFile(); $('#sourceNote').textContent=translate('sourceNote'); const key=error?.message==='image-too-large'?'imageTooLarge':'imageReadError'; $('#exportStatus').textContent=translate(key); showToast(translate(key),{tone:'warning',duration:6000});
         }
       }
 
@@ -2837,9 +3008,9 @@ Q
       $('#sourceWidth').addEventListener('change', event => setNumericState('sourceWidth', event.target, { min: 1 }));
       $('#sourceHeight').addEventListener('change', event => setNumericState('sourceHeight', event.target, { min: 1 }));
       $$('input[name="sizeMode"]').forEach(input => input.addEventListener('change', () => { if (!input.checked || exportInProgress) return; state.sizeMode = input.value; if (state.sizeMode === 'finished' && state.lockAspect) { const dims=currentSourceDimensions(); const ratio = dims.width / dims.height; state.finishedHeight = state.finishedWidth / ratio; } update(); }));
-      $('#finishedWidth').addEventListener('change', event => { if (exportInProgress) return; const previousRatio = state.finishedWidth / state.finishedHeight; state.finishedWidth = clamp(safeNumber(event.target.value, state.finishedWidth), 1, 100000); if (state.lockAspect && previousRatio > 0) state.finishedHeight = state.finishedWidth / previousRatio; update(); });
-      $('#finishedHeight').addEventListener('change', event => { if (exportInProgress) return; const previousRatio = state.finishedWidth / state.finishedHeight; state.finishedHeight = clamp(safeNumber(event.target.value, state.finishedHeight), 1, 100000); if (state.lockAspect && previousRatio > 0) state.finishedWidth = state.finishedHeight * previousRatio; update(); });
-      $('#lockAspect').addEventListener('change', event => { if (exportInProgress) return; state.lockAspect = event.target.checked; update(); });
+      $('#finishedWidth').addEventListener('change', event => { if (exportInProgress) return; const dims = currentSourceDimensions(); const previousRatio = dims.width / dims.height; state.finishedWidth = clamp(safeNumber(event.target.value, state.finishedWidth), 1, 100000); if (state.lockAspect && previousRatio > 0) state.finishedHeight = state.finishedWidth / previousRatio; update(); });
+      $('#finishedHeight').addEventListener('change', event => { if (exportInProgress) return; const dims = currentSourceDimensions(); const previousRatio = dims.width / dims.height; state.finishedHeight = clamp(safeNumber(event.target.value, state.finishedHeight), 1, 100000); if (state.lockAspect && previousRatio > 0) state.finishedWidth = state.finishedHeight * previousRatio; update(); });
+      $('#lockAspect').addEventListener('change', event => { if (exportInProgress) return; state.lockAspect = event.target.checked; if (state.lockAspect && state.sizeMode === 'finished') { const dims = currentSourceDimensions(); state.finishedHeight = state.finishedWidth * dims.height / dims.width; } update(); });
       $('#sheetCols').addEventListener('change', event => setNumericState('sheetCols', event.target, { integer: true, min: 1, max: 100 }));
       $('#sheetRows').addEventListener('change', event => setNumericState('sheetRows', event.target, { integer: true, min: 1, max: 100 }));
       $('#paperPreset').addEventListener('change', event => { if (exportInProgress) return; state.paperPreset = paperPresets[event.target.value] ? event.target.value : 'A4'; update(); });
@@ -2888,7 +3059,7 @@ Q
         if (exportInProgress) return;
         const layout = calculateLayout();
         const pdfPlan = pdfSource ? buildPdfExportPlan() : null;
-        if (!selectedFile || (!pdfSource && !imageSource) || !layout.valid || (pdfSource && !pdfPlan?.valid)) return;
+        if (!selectedFile || (!pdfSource && !imageSource) || (pdfSource ? !pdfPlan?.valid : !layout.valid || layout.count + (state.includeAssemblyMap ? 1 : 0) > 2000)) return;
         const job = {
           generation: sourceGeneration, file: selectedFile, pdf: pdfSource, image: imageSource,
           filename: sanitizeFilenameBase($('#exportFilename').value || exportFilenameBase),
@@ -2922,7 +3093,7 @@ Q
           if (error?.message === 'export-cancelled') {
             resetExportProgress(); $('#exportStatus').textContent = translate('exportCancelled'); showToast(translate('exportCancelled'));
           } else {
-            console.error(error); resetExportProgress(); $('#exportStatus').textContent = translate('pdfExportError'); showToast(translate('pdfExportError'), { tone: 'warning' });
+            console.error(error); resetExportProgress(); const key=error?.message==='image-too-large'?'imageTooLarge':error?.message==='canvas'?'canvasError':error?.message==='sheet-limit'?'errorSheetLimit':error?.message==='pdf-structure'?'pdfUnsupportedContents':'pdfExportError'; $('#exportStatus').textContent = translate(key); showToast(translate(key), { tone: 'warning' });
           }
         } finally {
           if (ownsExport(job)) {

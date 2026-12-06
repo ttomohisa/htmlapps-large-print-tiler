@@ -166,7 +166,7 @@ The GitHub Pages version requires the initial HTML request. For operation with t
 ## Limitations
 
 - Encrypted or password-protected PDFs are not supported.
-- PDF annotations, forms, and links are not preserved as interactive objects in the tiled output.
+- PDF annotation, form and stamp appearances are not copied into the tiled output. Links and other interactive features are not preserved.
 - SVG input is rasterized when exported to the tiled PDF.
 - Raster images without supported physical-size metadata require an explicit finished size.
 - Very large PDFs or high-resolution images can exceed browser/device memory or canvas limits.
@@ -191,3 +191,11 @@ Bug reports and feature proposals are welcome through GitHub Issues. See [CONTRI
 Copyright © 2026 ttomohisa
 
 Licensed under the [MIT License](LICENSE).
+
+
+### Output safety (v1.0.4)
+
+- Output is limited to 2,000 pages including assembly maps. Reduce overlap or finished size, or select fewer source pages if the limit is reached.
+- PDF input is limited to 100 MiB and 2,000 source pages. The reader follows active xref entries and rejects unsupported structures rather than recovering from obsolete objects. Both the printable rectangle and the original page's visible area are clipped. Annotations, filled form appearances and stamps are not carried over; flatten these into the source page content first if needed.
+- With aspect lock enabled, each page uses the specified finished width and its own source aspect ratio. With the lock off, the specified width and height are applied directly.
+- JPEG density can be read from JFIF or EXIF; EXIF orientation is considered. Raster images are limited to 24 megapixels and 16,384 pixels per side; device memory can impose a lower limit. SVG is rasterized at a target of 150 PPI, limited to 8,192 pixels per side and 24 megapixels; the estimated output PPI is shown.

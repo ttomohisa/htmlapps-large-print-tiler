@@ -461,3 +461,30 @@ test('repeated overlapping ranges expand each selected page only once',()=>{
   assert.equal(h.run("parsePdfPageRange('1-1000,1-1000,250-900,2',1000).length"),1000);
   assert(h.run('addCount')<=1000,'duplicate ranges must not multiply expansion work');
 });
+
+test('excessive calibrated tile counts are rejected before preview or export', () => {
+  const h=harness();
+  h.run('state.sizeMode="finished";state.lockAspect=false;state.finishedWidth=1000;state.finishedHeight=1000;state.margin=30;state.overlap=100;state.calibrationEnabled=true;state.calibrationMeasuredX=66.7;');
+  assert.equal(h.run('calculateLayout().valid'),false);
+  assert.equal(h.run('calculateLayout().errorKey'),'errorSheetLimit');
+});
+test('PDF dictionary keys are scoped and boxes may be indirect', () => {
+  const h=harness();
+  assert.equal(h.run('extractPdfValue("<< /Resources << /Type /Font >> /Type /Page >>","Type")'),'/Page');
+  assert.equal(h.run('resolvePdfValue(new Map([[7,{gen:0,bodyText:"[0 0 600 800]"}]]),"7 0 R")'),'[0 0 600 800]');
+});
+test('tiled PDF clips original crop box as well as the printable rectangle', async () => {
+  const h=harness();await h.select(pdfFile());
+  h.run('pdfSource.pages[0].cropBox={x0:10,y0:20,x1:80,y1:100,width:70,height:80};pdfSource.pages[0].visualWidth=70;pdfSource.pages[0].visualHeight=80;');
+  await h.export();assert.equal(h.errors.length,0);assert.match(h.downloads[0].bytes.toString(),/10 20 70 80 re W n/);
+});
+test('finished-size aspect lock preserves each source page aspect', () => {
+  const h=harness();h.run('state.sizeMode="finished";state.lockAspect=true;state.finishedWidth=300;state.finishedHeight=100;');
+  assert.equal(h.run('calculateLayoutForDimensions(200,400).targetHeight'),600);
+});
+test('authoritative classic xref rejects missing or altered object offsets', async () => {
+  const h=harness(), input=pdfFile(), bytes=Buffer.from(await input.arrayBuffer());
+  const broken=Buffer.from(bytes.toString().replace(/(\d{10}) 00000 n /,'0000000000 00000 n '));
+  await h.select({...input,arrayBuffer:async()=>Uint8Array.from(broken).buffer});
+  assert.equal(h.run('pdfSource'),null);assert.equal(h.node('#exportPdfButton').disabled,true);
+});
