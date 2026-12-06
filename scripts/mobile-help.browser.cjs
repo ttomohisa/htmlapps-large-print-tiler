@@ -68,6 +68,10 @@ async function main() {
             assert.equal(await page.locator('#dropZone #fileFallbackButton').isVisible(), compact, label + ': compact fallback inside drop area');
             assert.equal(await page.locator('#dropZone .drop-body').isVisible(), !compact, label + ': desktop drop instructions');
             assert.equal(await page.locator('.page-intro h1').count(), 0, label + ': no redundant hero heading');
+            assert.equal(await page.locator('.panel-kicker, .tile-preview-kicker').count(), 0, label + ': no decorative section labels');
+            for (const [id,ja,en] of [['sourceTitle','ファイルと元サイズ','File & source size'],['sizeTitle','完成サイズ','Finished size'],['paperTitle','用紙と貼り合わせ','Paper & assembly'],['previewTitle','分割プレビュー','Tiling preview']]) {
+              const title=page.locator('#'+id); assert.equal(await title.textContent(),language==='ja'?ja:en,label+': panel heading'); assert.ok(await title.isVisible(),label+': panel title visible');
+            }
             assert.equal(await page.locator('#dropTitleText').textContent(), language === 'ja' ? 'PDF・画像を選択' : 'Choose a PDF or image', label);
             assert.match(await page.locator('#dropZone .drop-formats').textContent(), /SVG/);
             if(compact) {

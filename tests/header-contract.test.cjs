@@ -91,3 +91,10 @@ test('Japanese static header matches its action and configured release before st
   assert.match(html, /id="footerVersion">v\d+\.\d+\.\d+</);
   assert.ok(html.includes(`id="footerVersion">v${config.version}<`));
 });
+
+test('panels and sheet dialog use their titles without decorative step or preview kickers', () => {
+  assert.doesNotMatch(html, /panel-kicker|tile-preview-kicker|STEP [123]|LIVE PREVIEW|SHEET PREVIEW|previewKicker|tilePreviewKicker/);
+  for (const id of ['sourceTitle','sizeTitle','paperTitle','previewTitle','tilePreviewTitle']) {
+    assert.match(html, new RegExp('<h2\\b[^>]*id="'+id+'"'));
+  }
+});

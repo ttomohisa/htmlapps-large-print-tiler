@@ -243,3 +243,5 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 - Desktop footer aligns to the header container, shows the version and MIT License on the left and the repository link on the right. Hide it at the existing 930px mobile-workflow breakpoint without affecting Preview/Save controls.
 
 - The introduction contains a short description without a separate hero heading. Input is labeled PDF or image, with PNG/JPEG/WebP/SVG explicitly listed. The drop icon points down into a tray. On compact screens (up to 767px, or coarse pointer with height up to 600px), hide the local-processing badge and header tagline; retain the unrestricted file-picker action as a subdued, separate, 44px-high control inside the drop area. Hide desktop drag instructions there. Both file pickers are disabled during export.
+
+- Use direct panel headings and the sheet identifier as the detail-dialog title, without decorative STEP/LIVE PREVIEW/SHEET PREVIEW labels. Retain the preview status, accessible titles, and functional guidance.
