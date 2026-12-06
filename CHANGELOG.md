@@ -2,6 +2,8 @@
 
 ## [1.0.4] - Unreleased
 
+- Streamline file selection, source details, size mode selection, printer calibration and assembly options. Emphasize print sheet totals and separate map/PDF page counts, label estimates, collapse map and filename editing, and show mobile export validation messages.
+
 - Remove decorative step and preview kickers, and simplify panel heading spacing.
 
 - Simplify the intro and file selection UI, use a downward drop icon, hide local-processing badges on compact screens, and place the unrestricted mobile file picker inside the drop area. List SVG among image formats.

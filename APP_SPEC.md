@@ -245,3 +245,10 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 - The introduction contains a short description without a separate hero heading. Input is labeled PDF or image, with PNG/JPEG/WebP/SVG explicitly listed. The drop icon points down into a tray. On compact screens (up to 767px, or coarse pointer with height up to 600px), hide the local-processing badge and header tagline; retain the unrestricted file-picker action as a subdued, separate, 44px-high control inside the drop area. Hide desktop drag instructions there. Both file pickers are disabled during export.
 
 - Use direct panel headings and the sheet identifier as the detail-dialog title, without decorative STEP/LIVE PREVIEW/SHEET PREVIEW labels. Retain the preview status, accessible titles, and functional guidance.
+
+## v1.0.4 — Print-workflow UI
+
+- Keep drag/drop and both file pickers; selected files switch the same drop area to a compact replace/remove card. Show source dimensions, page count, and image PPI; put technical metadata in a disclosure and hide redundant locked size inputs. Keep manual dimensions for estimates and sources without physical-size metadata.
+- Use three native radio-based segmented size modes, with only the active mode fields visible. Keep one-page selection hidden unless that page is deselected. Display no correction when printer calibration is disabled and use SVG guide illustrations.
+- Show selected-source tile totals and separate assembly map/PDF page counts; keep the active page dimensions/grid clear. Explicitly label no-source layout as an estimate, keep calculation functional, and prevent saving without a source. Collapse the map preview independently of its include checkbox; display the automatically assigned filename and allow editing by disclosure. Keep the detailed calculation and vector/raster explanation in Help.
+- Mobile save uses the same validity constraints as desktop and exposes the reason for a disabled export. Preserve export/cancellation, error reporting, local processing and existing offline distribution.

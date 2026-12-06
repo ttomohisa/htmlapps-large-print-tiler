@@ -555,3 +555,21 @@ test('mobile fallback opens the unrestricted file picker and can select the same
     assert.equal(h.run('pdfSource.pages.length'),1);
   }
 });
+
+test('compact controls, disclosure, preview estimate and export totals have unique IDs', () => {
+ for(const id of ['sourceDetails','sourceOverview','sourcePpi','previewEmptyNote','summaryOutput','assemblyMapDisclosure','exportFilenameDetails','exportFilenameSummary','mobileActionReason']) {
+  assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
+ }
+ assert.match(html,/<details[^>]+id="sourceDetails"[^>]*>/);
+ assert.match(html,/<details[^>]+id="assemblyMapDisclosure"[^>]*>/);
+ assert.match(html,/<details[^>]+id="exportFilenameDetails"[^>]*>/);
+ assert.doesNotMatch(html,/<p[^>]+class="export-copy"/);
+ assert.match(html,/<p data-i18n="exportBody">/);
+});
+test('filename summary follows sanitized input and export name',async()=>{
+ const h=harness();await h.select(pdfFile('poster.pdf'));
+ assert.equal(h.node('#exportFilenameSummary').textContent,'poster-tiled.pdf');
+ h.node('#exportFilename').value='a/b.pdf';h.run('updateExportState()');
+ assert.equal(h.node('#exportFilenameSummary').textContent,'a-b.pdf');
+ await h.export();assert.equal(h.downloads[0].filename,'a-b.pdf');
+});

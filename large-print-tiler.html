@@ -397,7 +397,7 @@
     .mode-fields[hidden] { display: none; }
     .check-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; color: var(--muted); font-size: 11px; }
     .check-row input { accent-color: var(--accent); }
-    .calibration-card { margin-top: 14px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #fbfcfa; }
+    .calibration-card { margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfa; }
     .calibration-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .calibration-title { margin: 0; font-size: 12px; font-weight: 750; color: var(--text); }
     .calibration-note { margin: 4px 0 0; max-width: 560px; color: var(--muted); font-size: 10.5px; line-height: 1.55; }
@@ -735,6 +735,12 @@
     .drop-zone:has(.selected-file:not([hidden])) .drop-select { flex:0 0 auto; min-height:44px; padding:7px 12px; align-items:flex-end; color:var(--accent); }
     .drop-zone:has(.selected-file:not([hidden])) .drop-select svg,.drop-zone:has(.selected-file:not([hidden])) .drop-body,.drop-zone:has(.selected-file:not([hidden])) .drop-formats { display:none; }
     .drop-zone:has(.selected-file:not([hidden])) .file-fallback-button { align-self:flex-end; }
+    @media(max-width:767px),(pointer:coarse) and (max-height:600px) {
+      .drop-zone:has(.selected-file:not([hidden])) { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
+      .drop-zone:has(.selected-file:not([hidden])) .selected-file { grid-column:1/-1; }
+      .drop-zone:has(.selected-file:not([hidden])) .drop-select { align-items:flex-start; }
+      .drop-zone:has(.selected-file:not([hidden])) .file-fallback-button { align-self:center; margin:0 4px 0 0; }
+    }
     .file-name { overflow-wrap:anywhere; }
     .file-meta { font-size:11px; line-height:1.5; overflow-wrap:anywhere; }
     .source-overview { margin:8px 0 0; font-size:12px; color:var(--text); overflow-wrap:anywhere; }
@@ -772,6 +778,8 @@
     .summary-primary { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:3px 12px; border-bottom:1px solid var(--line); border-radius:0; padding:6px 2px 13px; }
     .summary-primary .summary-value { font-size:30px; color:var(--accent); font-variant-numeric:tabular-nums; margin:0; }
     .summary-primary .summary-sub { grid-column:1/-1; font-size:11px; }
+    .summary-grid { margin:0 0 8px; }
+    .summary-card:not(.summary-primary) .summary-value,.summary-card:not(.summary-primary) .summary-sub { overflow-wrap:anywhere; }
     .summary-output { grid-column:1/-1; font-size:11px; color:var(--muted); overflow-wrap:anywhere; }
     .export-filename-details { margin-bottom:9px; border:0; border-radius:0; background:transparent; }
     .export-filename-details>summary { display:flex; gap:6px 8px; flex-wrap:wrap; align-items:center; min-height:44px; padding:7px 0; color:var(--muted); font-weight:550; }
@@ -788,9 +796,9 @@
     }
     @media(max-width:640px) {
       .preview-stage { min-height:0; }
-      .summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .summary-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
       .summary-primary { grid-column:1/-1; }
-      .drop-zone:has(.selected-file:not([hidden])) .drop-select { min-height:40px; }
+      .drop-zone:has(.selected-file:not([hidden])) .drop-select { min-height:44px; }
       .drop-zone:has(.selected-file:not([hidden])) .file-fallback-button { margin-right:4px; }
     }
   </style>
@@ -982,18 +990,18 @@
         </div>
         <div class="preview-body">
           <p class="preview-empty-note" id="previewEmptyNote" data-i18n="previewEmpty">ファイルを選ぶと内容を表示します。今は入力した寸法で試算しています。</p>
+          <div class="summary-grid" aria-live="polite">
+            <div class="summary-card summary-primary"><span class="summary-label" data-i18n="summarySheets">必要枚数</span><strong class="summary-value" id="summarySheets">—</strong><span class="summary-sub" id="summarySheetsSub" data-i18n="summarySheetsSub">余白・重なりを考慮</span><span class="summary-output" id="summaryOutput">—</span></div>
+            <div class="summary-card"><span class="summary-label" data-i18n="summaryFinished">完成サイズ</span><strong class="summary-value" id="summaryFinished">—</strong><span class="summary-sub" id="summaryMode">—</span></div>
+            <div class="summary-card"><span class="summary-label" data-i18n="summaryPaper">用紙</span><strong class="summary-value" id="summaryPaper">—</strong><span class="summary-sub" id="summaryPrintable">—</span></div>
+            <div class="summary-card"><span class="summary-label" data-i18n="summaryGrid">分割</span><strong class="summary-value" id="summaryGrid">—</strong><span class="summary-sub" id="summaryOverlap">—</span></div>
+          </div>
           <div class="preview-stage">
             <div class="preview-surface">
               <canvas id="pdfPreviewCanvas" width="1000" height="700" aria-hidden="true"></canvas>
               <svg id="tilingPreview" viewBox="0 0 1000 700" role="img" data-i18n-aria-label="previewAria" aria-label="分割プレビュー"></svg>
             </div>
             <div class="preview-message" id="previewMessage" role="status" aria-live="polite" hidden></div>
-          </div>
-          <div class="summary-grid" aria-live="polite">
-            <div class="summary-card summary-primary"><span class="summary-label" data-i18n="summarySheets">必要枚数</span><strong class="summary-value" id="summarySheets">—</strong><span class="summary-sub" id="summarySheetsSub" data-i18n="summarySheetsSub">余白・重なりを考慮</span><span class="summary-output" id="summaryOutput">—</span></div>
-            <div class="summary-card"><span class="summary-label" data-i18n="summaryFinished">完成サイズ</span><strong class="summary-value" id="summaryFinished">—</strong><span class="summary-sub" id="summaryMode">—</span></div>
-            <div class="summary-card"><span class="summary-label" data-i18n="summaryPaper">用紙</span><strong class="summary-value" id="summaryPaper">—</strong><span class="summary-sub" id="summaryPrintable">—</span></div>
-            <div class="summary-card"><span class="summary-label" data-i18n="summaryGrid">分割</span><strong class="summary-value" id="summaryGrid">—</strong><span class="summary-sub" id="summaryOverlap">—</span></div>
           </div>
           <div class="preview-legend" aria-hidden="true">
             <span class="preview-legend-item"><span class="legend-swatch"></span><span data-i18n="legendTile">用紙範囲</span></span>
@@ -1066,7 +1074,7 @@
       <ul><li data-i18n="helpNotePrint">校正時も本番印刷時も「100% / 実際のサイズ」で印刷し、「ページに合わせる」等の自動拡大縮小をOFFにしてください。</li><li data-i18n="helpNoteBrowser">大きなファイル処理はブラウザーや端末のメモリ制限を受けます。ファイルの内容や端末の空きメモリによっては処理できない場合があります。</li></ul>
       <p class="dialog-note" data-i18n="helpOffline">配布用HTMLは単体で開ける構成を維持し、実行時の外部通信を行いません。</p>
       <p data-i18n="calcNote">分割数は、印刷可能範囲から重なりを引いた幅・高さを基準に計算します。</p>
-      <p data-i18n="exportBody">PDFのページ内容はベクターのまま保持し、PNG・JPEG・WebPは画像として埋め込みます。SVGは画像化します。複数ページPDFでは選んだページだけを元の順番で出力します。</p>
+      <p data-i18n="exportBody">PDF内のベクター要素は維持し、PNG・JPEG・WebPは画像として埋め込みます。SVGは画像化します。複数ページPDFでは選んだページだけを元の順番で出力します。</p>
       <p data-i18n="helpOutputLimits">出力は組み立て図を含め最大2,000ページです。PDFの注釈・フォーム・スタンプなどの表示内容は引き継ぎません。必要なら元PDFをフラット化してください。</p>
         <details class="build-details">
           <summary>
@@ -1379,7 +1387,7 @@ SOFTWARE.</pre>
           paperTitle: '用紙と貼り合わせ', paperLead: '紙の端ではなく、実際に印刷できる範囲で計算します。', paperSize: '用紙サイズ', orientation: '向き', portrait: '縦', landscape: '横', margin: 'プリンター余白', overlap: '重なり', calibrationTitle: 'プリンター校正', calibrationBody: '100 mmの基準線を印刷して実測値を入力すると、プリンターのX/Y方向の縮尺誤差を補正します。', downloadCalibration: '100 mm校正PDFを保存', calibrationPrintNote: '校正PDFは「100% / 実際のサイズ」で印刷し、「ページに合わせる」などの自動拡大縮小をOFFにしてください。', calibrationMeasuredX: '横100 mm線の実測値', calibrationMeasuredY: '縦100 mm線の実測値', calibrationEnabled: '補正を分割PDFへ適用', calibrationScale: '補正 X {x}% · Y {y}%', calibrationDownloaded: '100 mm校正PDFを保存しました。', assemblyAssist: '貼り合わせ補助', assemblyAssistBody: '右辺・下辺の切り取り位置を基準に、重なり部分を合わせやすくします。', trimLines: '切り取り線', registrationMarks: '位置合わせマーク', tileLabels: 'ページID', reset: '初期設定に戻す',
           previewTitle: '分割プレビュー', previewLead: '余白と重なりを含めて、用紙がどこをカバーするか確認できます。タイルを選ぶと1枚ずつ確認できます。', previewReady: '計算済み', previewInvalid: '設定を確認', previewAria: '分割プレビュー', assemblyMapTitle: '組み立て図', assemblyMapNote: 'ページIDと配置を一覧で確認できます。出力PDFの最後にも追加できます。', includeAssemblyMap: 'PDFに追加', assemblyMapAria: '組み立て図', tilePreviewAria: '個別用紙プレビュー', tilePreviewImageNote: '実際の画像位置、余白、重なり、切り取り線を確認できます。', tilePreviewPdfNote: 'PDF出力はベクターを保ったままです。このプレビューには、実際に生成される分割PDFの該当ページを表示しています。', openTilePdf: '実際の出力ページを確認', fit: '全体', zoomOut: '縮小', zoomIn: '拡大',
           summaryFinished: '完成サイズ', summaryPaper: '用紙', summaryGrid: '分割', summarySheets: '必要枚数', summarySheetsSub: '余白・重なりを考慮', summarySheetsMulti: '{page} · 選択 {selected} / {total}ページ · タイル合計 {count}枚', printable: '印刷可能', printableCalibrated: '補正後の実効範囲', rowsCols: '{cols}列 × {rows}行', sheetsCount: '{count}枚', overlapValue: '重なり {value} mm', legendTile: '用紙範囲', legendOverlap: '重なり', legendTrim: '切り取り位置',
-          modeSummaryOriginal: '元サイズ', modeSummaryFinished: '指定サイズ', modeSummarySheets: '枚数から算出', calcNote: '分割数は、印刷可能範囲から重なりを引いた幅・高さを基準に計算します。', exportBody: 'PDFのページ内容はベクターのまま保持し、PNG・JPEG・WebPは画像として埋め込みます。SVGは画像化します。複数ページPDFでは選んだページだけを元の順番で出力します。', exportFilename: '保存ファイル名', exportPdf: '分割PDFを保存', exportReady: '分割して保存できます。', exportNeedPdf: '対応ファイルを選ぶと分割PDFを保存できます。', exportNeedPages: '出力するPDFページを1ページ以上選択してください。', exportWorking: '分割PDFを生成しています…', exportProgress: '{done} / {total} ページを準備', cancelExport: '生成をキャンセル', exportCancelling: '生成をキャンセルしています…', exportCancelled: 'PDF生成をキャンセルしました。', exportDone: '{count}ページの分割PDFを保存しました。', imageReading: '画像を読み取っています…', imageReadDone: '画像情報を読み取りました。', imageReadError: 'この画像を読み取れませんでした。別のファイルで試してください。', imageNoPhysical: 'この画像には印刷サイズの情報がありません。完成サイズを指定してください。', imagePhysicalMetadata: '埋め込み解像度から算出', imagePhysicalCss: 'CSS 96 px/in 基準', imagePhysicalUnknown: '情報なし', imageOutputRaster: '元ピクセルを維持', imageOutputSvgRaster: 'SVGを画像化', ppiHigh: '高精細', ppiPrint: '印刷向け', ppiPoster: '大型掲示向け', ppiLow: '粗く見える可能性', ppiVector: 'ベクター入力', pdfReading: 'PDFを読み取っています…', pdfReadDone: 'PDFの{count}ページを読み取りました。', pdfReadError: 'このPDFは現在の読み取り方式では解析できませんでした。別のPDFで試してください。', pdfEncrypted: '暗号化・パスワード保護されたPDFにはこのバージョンでは対応していません。', pdfUnsupportedContents: 'このPDFのページ内容は現在の分割出力方式では扱えません。', pdfExportError: '分割PDFを生成できませんでした。',
+          modeSummaryOriginal: '元サイズ', modeSummaryFinished: '指定サイズ', modeSummarySheets: '枚数から算出', calcNote: '分割数は、印刷可能範囲から重なりを引いた幅・高さを基準に計算します。', exportBody: 'PDF内のベクター要素は維持し、PNG・JPEG・WebPは画像として埋め込みます。SVGは画像化します。複数ページPDFでは選んだページだけを元の順番で出力します。', exportFilename: '保存ファイル名', exportPdf: '分割PDFを保存', exportReady: '分割して保存できます。', exportNeedPdf: '対応ファイルを選ぶと分割PDFを保存できます。', exportNeedPages: '出力するPDFページを1ページ以上選択してください。', exportWorking: '分割PDFを生成しています…', exportProgress: '{done} / {total} ページを準備', cancelExport: '生成をキャンセル', exportCancelling: '生成をキャンセルしています…', exportCancelled: 'PDF生成をキャンセルしました。', exportDone: '{count}ページの分割PDFを保存しました。', imageReading: '画像を読み取っています…', imageReadDone: '画像情報を読み取りました。', imageReadError: 'この画像を読み取れませんでした。別のファイルで試してください。', imageNoPhysical: 'この画像には印刷サイズの情報がありません。完成サイズを指定してください。', imagePhysicalMetadata: '埋め込み解像度から算出', imagePhysicalCss: 'CSS 96 px/in 基準', imagePhysicalUnknown: '情報なし', imageOutputRaster: '元ピクセルを維持', imageOutputSvgRaster: 'SVGを画像化', ppiHigh: '高精細', ppiPrint: '印刷向け', ppiPoster: '大型掲示向け', ppiLow: '粗く見える可能性', ppiVector: 'ベクター入力', pdfReading: 'PDFを読み取っています…', pdfReadDone: 'PDFの{count}ページを読み取りました。', pdfReadError: 'このPDFは現在の読み取り方式では解析できませんでした。別のPDFで試してください。', pdfEncrypted: '暗号化・パスワード保護されたPDFにはこのバージョンでは対応していません。', pdfUnsupportedContents: 'このPDFのページ内容は現在の分割出力方式では扱えません。', pdfExportError: '分割PDFを生成できませんでした。',
           errorSheetLimit: '出力は組み立て図を含め最大2,000ページです。完成サイズや重なりを減らしてください。', pdfTooLarge: '100 MiBを超えるPDFは分割してから読み込んでください。', imageTooLarge: '画像が大きすぎます。100 MiB以下、24メガピクセル以下、最大辺16,384px以下に縮小してください。', canvasError: '画像を描画できませんでした。画像を縮小するか、別のブラウザーで試してください。', pdfAnnotationWarning: 'PDFの注釈・入力済みフォーム・スタンプなどは印刷結果に含まれない場合があります。必要なら元のPDFをフラット化してください。', ppiSvg: '出力予定：約{ppi} PPI', helpOutputLimits: '出力は組み立て図を含め最大2,000ページです。PDFの注釈・フォーム・スタンプなどの表示内容は引き継ぎません。必要なら元PDFをフラット化してください。SVGは画像化され、解像度は完成寸法に応じて制限されます。', errorPositiveSize: '幅と高さは0より大きい値にしてください。', errorMargin: 'プリンター余白が大きすぎて印刷可能範囲がなくなっています。', errorOverlap: '重なりは印刷可能な幅・高さより小さくしてください。', errorSheets: '用紙枚数は1以上の整数にしてください。', warningManySheets: 'この設定では{count}枚必要です。入力値を確認してください。',
           helpDialogs: "個別プレビューのズームはキーボードでも操作できます。背景をクリックするとプレビューを閉じられます。", helpPageRange: 'ページ範囲（例: 1-3, 5）を入力し「適用」またはEnterで出力ページの選択を置き換えます。重複はまとめ、元のページ順に出力します。入力だけでは選択は変わらず、不正な範囲も選択を変更しません。適用後、ファイル変更、リセット、元に戻す操作で入力欄を空にします。', helpBasicsTitle: '基本操作', helpStep1: 'PDFは各ページのCropBox / MediaBoxと回転を読み取り、出力するページを選択できます。画像はピクセル数と解像度情報、SVGはwidth / height / viewBoxを読み取ります。', helpStep2: '完成サイズの指定方法、用紙、向き、プリンター余白、重なりを設定します。', helpStep3: '右側のプレビューでページごとの分割位置・必要枚数を確認し、進捗を見ながら分割PDFを保存できます。', helpSourceLifecycle: '生成中はファイルの選択・削除とページの選択・切り替えを一時停止します。読み込み中に削除したファイルも「元に戻す」で再読み込みできます。', helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '選択したファイルと設定はブラウザー内で扱われ、このアプリから外部サーバーへ送信されません。設定値だけを端末内へ保存する場合があります。', helpNotesTitle: "注意事項",  helpNotePrint: '校正時も本番印刷時も、プリンタードライバーやPDFビューアー側の「ページに合わせる」等をOFFにし、100% / 実際のサイズで印刷してください。', helpNoteBrowser: '大きなファイル処理はブラウザーや端末のメモリ制限を受けます。ファイルの内容や端末の空きメモリによっては処理できない場合があります。', helpOffline: '配布用HTMLは単体で開ける構成を維持し、実行時の外部通信を行いません。',
           buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文', thirdPartyTitle: '使用ライブラリ・ライセンス', pdfjsLicensePurpose: 'PDF.jsはPDFのプレビュー表示に使用しています。', fileFallback: 'ファイルから選択', confirmTitle: '確認', confirmAction: '実行する', cancel: 'キャンセル', resetTitle: '初期設定に戻しますか？', resetMessage: '選択したファイルを外し、寸法と用紙設定を初期状態へ戻します。', resetConfirm: '初期設定に戻す', resetDone: '初期設定に戻しました', fileSelected: 'ファイルを選択しました。', unsupportedFile: 'この形式は選択できません。PDF / PNG / JPEG / WebP / SVGを選んでください。', fileRemoved: 'ファイルを外しました', undo: '元に戻す', fileRestored: 'ファイルを戻しました', mobilePreview: 'プレビューを見る', mobileSave: 'PDF保存', mobileCancel: 'キャンセル', mobileSummary: '{count}枚 · {paper}', mobileProgress: '{done}/{total}ページ生成中'
@@ -1917,8 +1925,8 @@ SOFTWARE.</pre>
           return;
         }
         root.hidden = pdfSource.pages.length <= 1 && selectedPdfPages.has(0);
-        if (root.hidden) { list.replaceChildren(); syncPdfPageControls(); return; }
         $('#pdfSelectedPagesValue').textContent = `${getSelectedPdfPageIndexes().length} / ${pdfSource.pages.length}`;
+        if (root.hidden) { list.replaceChildren(); syncPdfPageControls(); return; }
         list.replaceChildren();
         pdfSource.pages.forEach((page, index) => {
           const layout = calculateLayoutForPdfPage(page, index);
@@ -2037,7 +2045,7 @@ SOFTWARE.</pre>
         const pdfPlan = pdfSource ? buildPdfExportPlan() : null;
         const hasSource = Boolean(pdfSource || imageSource);
         $('#previewEmptyNote').hidden = hasSource;
-        const totalValid = pdfPlan ? pdfPlan.valid : layout.valid;
+        const totalValid = pdfPlan ? pdfPlan.valid : layout.valid && layout.count + (state.includeAssemblyMap ? 1 : 0) <= 2000;
         const count = pdfPlan ? pdfPlan.tileCount : layout.count;
         const maps = pdfPlan ? pdfPlan.mapCount : state.includeAssemblyMap ? 1 : 0;
         const number = value => new Intl.NumberFormat(language).format(value);
@@ -2045,7 +2053,7 @@ SOFTWARE.</pre>
         $('#summaryOutput').textContent = totalValid ? translate('summaryOutput', {maps:number(maps),total:number(count+maps)}) : '—';
         $('#summarySheetsSub').textContent = pdfSource?.pages.length > 1 && pdfPlan ? translate('summarySelected',{selected:pdfPlan.pages.length,total:pdfSource.pages.length,page:pdfPageId(activePdfPageIndex,pdfSource.pages.length),count:layout.valid?number(layout.count):'—'}) : translate('summarySingle');
         renderPdfPageSelection();
-        $('#previewMessage').hidden = layout.valid;
+        $('#previewMessage').hidden = layout.valid && (!pdfPlan || pdfPlan.valid);
         if (!layout.valid) {
           $('#previewStatus').textContent = translate('previewInvalid');
           $('#previewMessage').textContent = translate(layout.errorKey);
@@ -2064,7 +2072,7 @@ SOFTWARE.</pre>
         $('#summaryGrid').textContent = translate('rowsCols', { cols: layout.cols, rows: layout.rows });
         $('#summaryOverlap').textContent = translate('overlapValue', { value: formatMm(layout.overlap) });
         const warningCount = pdfPlan ? pdfPlan.tileCount : layout.count;
-        if (pdfPlan?.errorKey) { $('#previewMessage').hidden = false; $('#previewMessage').textContent = translate(pdfPlan.errorKey); }
+        if (pdfPlan && !pdfPlan.valid) { $('#previewMessage').hidden = false; $('#previewMessage').textContent = translate(pdfPlan.errorKey || 'exportNeedPages'); }
         else if (warningCount > 100) { $('#previewMessage').hidden = false; $('#previewMessage').textContent = translate('warningManySheets', { count: new Intl.NumberFormat(language).format(warningCount) }); }
         renderPreview(layout);
         renderAssemblyMap(layout);
@@ -3040,9 +3048,10 @@ Q
         $('#sourceDetails').hidden = !(isReady || imageSource);
         const overview=$('#sourceOverview'); overview.hidden=!(isReady || imageSource);
         const dims=currentSourceDimensions(); $('#sourceOverviewValue').textContent = lockSource ? translate('sourceDimensions',{width:formatMm(dims.width),height:formatMm(dims.height)}) : translate('sourceUnknownDimensions');
+        if (!isReady && !imageSource) $('#sourceDetails').open=false;
         const note=$('#sourceNote'); const noteKey=sourceStatusKey || (isReady && pdfSource.pages.some(p=>p.hasAnnotations)?'pdfAnnotationWarning':imageSource&&!imageSource.physicalKnown?'imageNoPhysical':'');
         note.hidden=!noteKey; note.textContent=noteKey?translate(noteKey):'';
-        $('#sourceWidth').disabled = lockSource; $('#sourceHeight').disabled = lockSource;
+        $('#sourceWidth').disabled = lockSource || exportInProgress; $('#sourceHeight').disabled = lockSource || exportInProgress;
         if (isReady) {
           const page = getActivePdfPage();
           $('#pdfPagesValue').textContent = `${pdfSource.pages.length}`;
@@ -3125,9 +3134,9 @@ Q
         }
         updateMobileActionBar();
         if (exportInProgress || preserveStatus) return;
-        if (!sourceReady) $('#exportStatus').textContent = translate('exportNeedPdf');
+        if (!sourceReady) $('#exportStatus').textContent = translate(sourceStatusKey || 'exportNeedPdf');
         else if (!selectedPagesReady) $('#exportStatus').textContent = translate('exportNeedPages');
-        else if (!planValid) $('#exportStatus').textContent = translate(pdfSource ? buildPdfExportPlan()?.errorKey || 'errorSheetLimit' : layout.errorKey);
+        else if (!planValid) $('#exportStatus').textContent = translate(pdfSource ? buildPdfExportPlan()?.errorKey || 'errorSheetLimit' : layout.errorKey || 'errorSheetLimit');
         else if (ready) $('#exportStatus').textContent = translate('exportReady');
       }
 
@@ -3139,7 +3148,6 @@ Q
         root.hidden = false; $('#fileName').textContent = selectedFile.name;
         let extra='';
         if (pdfSource && isPdfFile(selectedFile)) {
-          const page = getActivePdfPage();
           extra = ` · ${translate('sourcePageCount',{count:pdfSource.pages.length})}`;
         } else if (imageSource) extra=` · ${new Intl.NumberFormat(language).format(imageSource.pixelWidth)} × ${new Intl.NumberFormat(language).format(imageSource.pixelHeight)}${imageSource.kind==='svg'?' units':' px'}`;
         $('#fileMeta').textContent = `${formatBytes(selectedFile.size)}${extra}`;

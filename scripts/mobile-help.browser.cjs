@@ -10,14 +10,44 @@ const buildSelector = '#helpDialog .build-details';
 
 async function prepareApp(page,width,label){
  assert.equal(await page.locator('#mobileActionBar').isVisible(),false,label+': empty bar hidden');
+ assert.ok(await page.locator('#previewEmptyNote').isVisible(),label+': explicit estimate without a file');
+ assert.ok(await page.locator('#sourceSizeFields').isVisible(),label+': manual size entry preserved');
+ assert.equal(await page.locator('#exportPdfButton').isDisabled(),true,label+': cannot save estimate');
+ assert.equal(await page.locator('#assemblyMapDisclosure').getAttribute('open'),null,label+': map starts collapsed');
+ assert.equal(await page.locator('#exportFilenameDetails').getAttribute('open'),null,label+': filename starts collapsed');
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="40mm" height="30mm" viewBox="0 0 40 30"><rect width="40" height="30" fill="#16624f"/><path d="M5 5L35 25" stroke="white" stroke-width="2"/></svg>';
  await page.locator('#sourceFile').setInputFiles({name:'synthetic.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)});
  await page.waitForFunction(()=>!document.querySelector('#exportPdfButton').disabled);
+ assert.ok(await page.locator('#selectedFile').isVisible(),label+': compact selected-file card');
+ assert.equal(await page.locator('#dropZone .drop-formats').isVisible(),false,label+': large drop content hidden');
+ assert.equal(await page.locator('#sourceSizeFields').isVisible(),false,label+': locked dimensions replaced by overview');
+ assert.ok(await page.locator('#sourceOverview').isVisible(),label+': visible source size');
+ assert.ok(await page.locator('#sourcePpi').isVisible(),label+': visible PPI');
+ assert.equal(await page.locator('#sourceDetails').getAttribute('open'),null,label+': technical details initially collapsed');
+ assert.equal(await page.locator('#previewEmptyNote').isVisible(),false,label+': estimate note gone');
+ assert.equal(await page.locator('#exportFilenameSummary').textContent(),'synthetic-tiled.pdf');
+ if(width===360||width===1360){
+   await page.locator('#sourceDetails > summary').click(); assert.ok(await page.locator('#imageMeta').isVisible()); await page.locator('#sourceDetails > summary').click();
+   await page.locator('#assemblyMapDisclosure > summary').click(); assert.ok(await page.locator('#assemblyMapPreview').isVisible()); await page.locator('#assemblyMapDisclosure > summary').click();
+   await page.locator('label.mode-option:has(input[value="finished"])').click(); assert.ok(await page.locator('#finishedFields').isVisible());
+   await page.locator('label.mode-option:has(input[value="sheets"])').click(); assert.ok(await page.locator('#sheetFields').isVisible());
+   await page.locator('label.mode-option:has(input[value="original"])').click(); assert.ok(await page.locator('#originalSizeNote').isVisible());
+   await page.locator('#margin').fill('100'); await page.locator('#margin').dispatchEvent('change');
+   await page.locator('#overlap').fill('100'); await page.locator('#overlap').dispatchEvent('change');
+   assert.ok(await page.locator('#exportPdfButton').isDisabled(),label+': invalid overlap blocks desktop save');
+   if(width===360){assert.ok(await page.locator('#mobileExportButton').isDisabled()); assert.ok(await page.locator('#mobileActionReason').isVisible(),label+': disabled reason visible');}
+   await page.locator('#margin').fill('6'); await page.locator('#margin').dispatchEvent('change');
+   await page.locator('#overlap').fill('10'); await page.locator('#overlap').dispatchEvent('change');
+   assert.ok(await page.locator('#exportPdfButton').isEnabled()); assert.equal(await page.locator('#mobileActionReason').isVisible(),false);
+ }
  assert.equal(await page.locator('#mobileActionBar').isVisible(),width<=930,label+': ready Preview/Save bar preserved');
  if(width<=930) assert.ok(await page.locator('#mobileActionBar').evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1;}),label+': functional bar fits viewport');
 }
 async function smoke(page,results,file){
+ await page.locator('#exportFilenameDetails > summary').click();
  await page.locator('#exportFilename').fill('mobile-help-tiler');
+ await page.locator('#exportFilename').blur();
+ assert.equal(await page.locator('#exportFilenameSummary').textContent(),'mobile-help-tiler.pdf');
  const pending=page.waitForEvent('download',{timeout:40000});await page.locator('#mobileExportButton').click();const download=await pending;
  assert.equal(download.suggestedFilename(),'mobile-help-tiler.pdf');const target=path.join(results,file.includes('self-extract')?'synthetic-loader.pdf':'synthetic-readable.pdf');await download.saveAs(target);
  const bytes=fs.readFileSync(target);assert.ok(bytes.length>500);assert.equal(bytes.subarray(0,5).toString(),'%PDF-');assert.match(bytes.toString('latin1'),/\/Type\s*\/Page\b/);
@@ -38,6 +68,31 @@ async function auditHeader(page, label) {
   if (await shield.count()) {
     assert.ok(await shield.evaluate(svg => [...svg.querySelectorAll('path')].some(p => /^M12 3 5 6/.test(p.getAttribute('d')))), label + ': local-processing shield');
   }
+}
+
+
+function smallPdf(pageCount) {
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>', ''];
+ const kids=[];
+ for(let i=0;i<pageCount;i++){const page=objects.length+1, stream=page+1;kids.push(page+' 0 R');objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 150] /Resources << >> /Contents '+stream+' 0 R >>','<< /Length 5 >>\nstream\nq Q \nendstream');}
+ objects[1]='<< /Type /Pages /Count '+pageCount+' /Kids ['+kids.join(' ')+'] >>';
+ let pdf='%PDF-1.4\n'; const offsets=objects.map((body,i)=>{const offset=pdf.length;pdf+=(i+1)+' 0 obj\n'+body+'\nendobj\n';return offset;});
+ const xref=pdf.length;pdf+='xref\n0 '+(objects.length+1)+'\n0000000000 65535 f \n'+offsets.map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+(objects.length+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';return Buffer.from(pdf);
+}
+async function verifyPdfSummary(page) {
+ for(const n of [1,2]){
+  await page.locator('#sourceFile').setInputFiles({name:'test.pdf',mimeType:'application/pdf',buffer:smallPdf(n)});
+  await page.waitForFunction(()=>!document.querySelector('#exportPdfButton').disabled);
+  assert.equal(await page.locator('#pdfPageSelection').isVisible(),n>1);
+  assert.equal(await page.locator('#summarySheets').textContent(),n+'枚');
+  assert.equal(await page.locator('#summaryOutput').textContent(),'組み立て図 '+n+'ページ · PDF合計 '+(n*2)+'ページ');
+ }
+ await page.locator('#clearPdfPages').click();
+ assert.ok(await page.locator('#mobileExportButton').isDisabled());
+ assert.match(await page.locator('#mobileActionReason').textContent(),/1ページ以上/);
+ await page.locator('#selectAllPdfPages').click();assert.ok(await page.locator('#mobileExportButton').isEnabled());
+ await page.locator('#includeAssemblyMap').uncheck();assert.match(await page.locator('#summaryOutput').textContent(),/組み立て図 0ページ · PDF合計 2ページ/);
+ await page.locator('#removeFileButton').click();assert.ok(await page.locator('#dropZone .drop-formats').isVisible());assert.ok(await page.locator('#previewEmptyNote').isVisible());
 }
 
 async function main() {
@@ -152,6 +207,7 @@ async function main() {
             await page.mouse.click(2, 1);
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': backdrop');
             if(file!=='large-print-tiler.html' && language==='ja' && width===360) await smoke(page,results,file);
+            if(file==='dist/index.html'&&language==='ja'&&width===360) await verifyPdfSummary(page);
             assert.deepEqual(errors, [], label + ': console errors');
             assert.deepEqual(requests, [], label + ': external runtime requests');
             console.log('PASS ' + label);
