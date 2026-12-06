@@ -91,19 +91,6 @@
       text-overflow: ellipsis;
     }
     #brandName { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .version-badge { flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      margin-left: 7px;
-      padding: 1px 6px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--muted);
-      background: var(--surface-muted);
-      font-size: 11px;
-      font-weight: 650;
-      vertical-align: 2px;
-    }
     .brand-meta {
       margin: 2px 0 0;
       color: var(--muted);
@@ -573,7 +560,6 @@
     .summary-value { display: block; margin-top: 3px; overflow-wrap: anywhere; font-size: 12px; font-weight: 800; line-height: 1.35; }
     .summary-sub { display: block; margin-top: 1px; color: var(--muted); font-size: 9px; line-height: 1.35; }
     .calc-note { margin: 10px 2px 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
-    .build-section { margin-top: 16px; }
     details {
       overflow: hidden;
       border: 1px solid var(--line);
@@ -581,11 +567,30 @@
       background: var(--surface);
     }
     summary { padding: 13px 15px; cursor: pointer; color: var(--muted); font-size: 12px; font-weight: 740; }
-    .build-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 15px 15px; }
-    .build-item { padding: 9px 10px; border-radius: 9px; background: var(--surface-muted); }
-    .build-item span { display: block; color: var(--muted); font-size: 9px; }
-    .build-item strong { display: block; margin-top: 2px; font-size: 11px; overflow-wrap: anywhere; }
-    footer { padding: 24px 16px calc(28px + env(safe-area-inset-bottom)); color: var(--muted); text-align: left; font-size: 12px; }
+    .build-details { border:0;border-radius:0;background:transparent; margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
+    .build-details>summary { display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text); }
+    .build-details>summary::-webkit-details-marker { display:none; }
+    .build-details>summary:hover { color:var(--accent); }
+    .about-icon { width:19px;height:19px;flex:0 0 auto;color:var(--accent); }
+    .about-chevron { width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted); }
+    .build-details[open] .about-chevron { transform:rotate(180deg); }
+    .about-list { margin:0;padding:0 2px 10px; }
+    .about-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0; }
+    .about-row+.about-row { border-top:1px solid var(--line); }
+    .about-row dt { color:var(--muted);font-size:12px; }
+    .about-row dd { margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550; }
+    .about-row dd#buildVersion { font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums; }
+    .about-row dd#builtAt { font-size:12px;font-variant-numeric:tabular-nums; }
+    .license-details { border:0;border-radius:0;background:transparent; border-top:1px solid var(--line); }
+    .license-details>summary { min-height:44px;padding:12px 2px;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600; }
+    .license-text, .dialog-body .license-text { margin:0 0 14px;padding:0 2px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere; }
+    footer { width:min(1240px,100%);margin:0 auto;padding:0 clamp(14px,2.8vw,30px) 32px;color:var(--muted);font-size:12px; }
+    .footer-inner { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-top:1px solid var(--line);padding-top:12px; }
+    .footer-meta { display:flex;align-items:center;gap:8px; }
+    .footer-link { display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none; }
+    .footer-link:hover { text-decoration:underline; }
+    .footer-link:focus-visible { outline:3px solid var(--focus);outline-offset:3px; }
+    .footer-link svg { width:15px;height:15px; }
     .app-toast {
       position: fixed;
       z-index: 70;
@@ -671,7 +676,6 @@
       .preview-panel { position: static; scroll-margin-top: calc(var(--header-height) + 10px); }
       .preview-stage { min-height: 420px; }
       body.mobile-action-active .main { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
-      body.mobile-action-active footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
       .mobile-action-bar { position: fixed; z-index: 55; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); align-items: stretch; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 15px; background: color-mix(in srgb, var(--surface) 96%, transparent); box-shadow: var(--shadow-md); backdrop-filter: blur(12px); }
       .mobile-action-bar[data-visible="true"] { display: flex; }
       .mobile-action-preview { min-width: 0; flex: 1 1 auto; min-height: 48px; padding: 6px 9px; border: 0; border-radius: 10px; background: transparent; color: var(--text); text-align: left; cursor: pointer; }
@@ -698,7 +702,6 @@
       .field-grid { grid-template-columns: 1fr 1fr; }
       .preview-stage { min-height: 330px; }
       .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .build-grid { grid-template-columns: 1fr; }
       .app-toast { left: 12px; right: 12px; width: auto; transform: translateY(12px); }
       .app-toast.show { transform: translateY(0); }
       #helpDialog { width: calc(100% - 20px); max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
@@ -744,7 +747,7 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true"><img id="appBrandIcon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDk1IDEwOTUiPjxyZWN0IHdpZHRoPSIxMDk1IiBoZWlnaHQ9IjEwOTUiIHJ4PSIyNzMuNzUiIGZpbGw9IiMxNjYyNGYiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTkxIDEyNUMxOTcgMTI0IDIwNSAxMjUgMjEyIDEyNUMyMjQgMTI1IDIzOCAxMjUgMjUwIDEyNUMyOTIgMTI1IDMzMyAxMjUgMzc0IDEyNUMzOTIgMTI1IDQxMCAxMjUgNDI4IDEyNUM0MzMgMTI1IDQ0NiAxMjQgNDUwIDEyNUM0NTQgMTI3IDQ2MCAxMzQgNDYzIDEzN0M0NzMgMTQ3IDQ4MyAxNTcgNDkzIDE2N0M1MDEgMTc1IDUwOSAxODMgNTE3IDE5MUM1MjAgMTkzIDUyMiAxOTcgNTI1IDE5OUM1MjcgMjAwIDUyOSAyMDEgNTMxIDIwMkM1MzYgMjA0IDUzOSAyMDkgNTQwIDIxNEM1NDEgMjIxIDU0MCAyMjkgNTQwIDIzNkM1NDAgMjUwIDU0MCAyNjQgNTQwIDI3OEM1NDAgMzIyIDU0MCAzNjYgNTQwIDQxMEM1NDAgNDI1IDU0MCA0NDAgNTQwIDQ1NkM1NDAgNDYyIDUzOCA0NzAgNTQ2IDQ3MUM1NTcgNDc0IDU1OCA0NjMgNTU3IDQ1NkM1NTcgNDM1IDU1NyA0MTUgNTU3IDM5NEM1NTcgMzM0IDU1NyAyNzMgNTU3IDIxMkM1NTcgMTk1IDU1NyAxNzggNTU3IDE2MEM1NTcgMTUzIDU1NiAxNDIgNTU4IDEzNUM1NjIgMTI1IDU3MSAxMjUgNTgwIDEyNUM1OTQgMTI1IDYwOCAxMjUgNjIyIDEyNUM2NzQgMTI1IDcyNiAxMjUgNzc4IDEyNUM3OTIgMTI1IDgwNiAxMjUgODIwIDEyNUM4MjQgMTI1IDgzMyAxMjQgODM3IDEyNkM4NDAgMTI3IDg0MiAxMzEgODQ0IDEzM0M4NDkgMTM4IDg1MyAxNDIgODU4IDE0N0M4NzAgMTU5IDg4MiAxNzIgODk1IDE4NEM5MDAgMTg5IDkwNSAxOTQgOTEwIDE5OUM5MTIgMjAxIDkxNiAyMDMgOTE3IDIwNkM5MTggMjEwIDkxNyAyMjAgOTE3IDIyNEM5MTcgMjM5IDkxNyAyNTMgOTE3IDI2OEM5MTcgMzE2IDkxNyAzNjYgOTE3IDQxNEM5MTcgNDQyIDkxNyA0NjggOTE3IDQ5NkM5MTcgNTA0IDkyMCA1MjAgOTE0IDUyN0M5MDggNTMzIDkwMiA1MzIgODk0IDUzMkM4ODIgNTMyIDg2OCA1MzIgODU2IDUzMkM4MDAgNTMyIDc0NiA1MzIgNjkwIDUzMkM2NzQgNTMyIDY1NiA1MzIgNjQwIDUzMkM2MzMgNTMyIDYyNCA1MzAgNjIzIDUzOEM2MjIgNTQyIDYyMiA1NDcgNjI2IDU0OUM2MzAgNTUxIDYzNSA1NTAgNjQwIDU1MEM2NTAgNTUwIDY2MiA1NTAgNjcyIDU1MEM3MTMgNTUwIDc1MyA1NDkgNzk0IDU1MEM4MDQgNTUwIDgxNCA1NTAgODI0IDU1MEM4MjggNTUwIDgzNCA1NDggODM4IDU1MUM4NDQgNTU0IDg0OSA1NjIgODU0IDU2N0M4NjggNTgwIDg4MiA1OTQgODk1IDYwN0M5MDAgNjEyIDkwNSA2MTcgOTEwIDYyMkM5MTIgNjI0IDkxNSA2MjYgOTE2IDYyOUM5MTggNjM0IDkxNiA2NDQgOTE2IDY1MEM5MTYgNjY1IDkxNiA2ODAgOTE2IDY5NkM5MTYgNzQ2IDkxNiA3OTYgOTE2IDg0NkM5MTYgODc0IDkxNiA5MDIgOTE2IDkzMEM5MTYgOTM5IDkxOSA5NTQgOTExIDk2MUM5MDUgOTY2IDg5NyA5NjUgODkwIDk2NUM4NzMgOTY1IDg1NiA5NjUgODQwIDk2NUM3NzIgOTY1IDcwNSA5NjUgNjM4IDk2NUM2MTkgOTY1IDYwMSA5NjUgNTgyIDk2NUM1NzQgOTY1IDU2NCA5NjYgNTYwIDk1N0M1NTYgOTUwIDU1NyA5NDEgNTU3IDkzNEM1NTcgOTE2IDU1NyA4OTkgNTU3IDg4MkM1NTggODE4IDU1NyA3NTYgNTU3IDY5MkM1NTcgNjcyIDU1NyA2NTAgNTU3IDYzMEM1NTcgNjIzIDU1OSA2MTIgNTUwIDYxMEM1MzggNjA4IDUzOSA2MTkgNTM5IDYyOEM1MzkgNjQ4IDUzOSA2NjggNTM5IDY4OEM1MzkgNzUyIDUzOSA4MTUgNTM5IDg3OEM1MzkgODk2IDU0MCA5MTQgNTM5IDkzMkM1MzkgOTM5IDU0MSA5NDkgNTM4IDk1NUM1MzMgOTY1IDUyMyA5NjUgNTE0IDk2NUM0OTUgOTY1IDQ3NiA5NjUgNDU4IDk2NUMzOTQgOTY1IDMzMCA5NjUgMjY2IDk2NUMyNDggOTY1IDIzMCA5NjUgMjEyIDk2NUMyMDUgOTY1IDE5NSA5NjcgMTg3IDk2M0MxNzggOTU4IDE3OSA5NDcgMTc5IDkzOEMxNzkgOTE3IDE3OSA4OTUgMTc5IDg3NEMxNzkgNzk0IDE3OSA3MTQgMTc5IDYzNEMxNzkgNjE0IDE3OSA1OTYgMTc5IDU3NkMxNzkgNTY4IDE3NyA1NTkgMTg0IDU1M0MxOTAgNTQ4IDE5OCA1NTAgMjA0IDU1MEMyMTggNTUwIDIzMSA1NTAgMjQ0IDU1MEMyOTggNTUwIDM1MiA1NTAgNDA2IDU1MEM0MjQgNTUwIDQ0MCA1NTAgNDU4IDU1MEM0NjUgNTUwIDQ3NCA1NTEgNDc0IDU0MkM0NzQgNTMwIDQ2NiA1MzIgNDU4IDUzMkM0NDEgNTMyIDQyNCA1MzIgNDA4IDUzMkMzNTIgNTMyIDI5OCA1MzIgMjQyIDUzMkMyMjkgNTMyIDIxNiA1MzIgMjAyIDUzMkMxOTYgNTMyIDE4OSA1MzMgMTg0IDUyOUMxNzggNTIzIDE3OSA1MTMgMTc5IDUwNkMxNzkgNDg2IDE3OSA0NjggMTc5IDQ0OEMxNzkgMzcwIDE3OSAyOTIgMTc5IDIxNEMxNzkgMTkyIDE3OSAxNzAgMTc5IDE0OEMxNzkgMTM5IDE3OSAxMjggMTkxIDEyNVpNNDUwIDEzMkM0NDkgMTM3IDQ0OSAxNDMgNDQ5IDE0OEM0NDkgMTU5IDQ0OSAxNjkgNDQ5IDE4MEM0NDkgMTg2IDQ0OCAxOTQgNDUzIDE5OUM0NTggMjA0IDQ2NSAyMDMgNDcyIDIwM0M0ODIgMjAzIDQ5NCAyMDMgNTA0IDIwM0M1MTAgMjAzIDUxNiAyMDQgNTIxIDIwMkM0OTcgMTc5IDQ3MyAxNTYgNDUwIDEzMlpNODM2IDEzMkM4MzUgMTM4IDgzNiAxNDUgODM2IDE1MEM4MzYgMTYyIDgzNiAxNzMgODM2IDE4NEM4MzYgMTkxIDgzNyAxOTkgODQzIDIwM0M4NDggMjA2IDg1NiAyMDUgODYyIDIwNUM4NzggMjA1IDg5MyAyMDUgOTA4IDIwNEM5MDUgMTk5IDg5MyAxODggODg4IDE4NEM4NzYgMTcxIDg2NCAxNTkgODUxIDE0N0M4NDYgMTQyIDg0MiAxMzcgODM2IDEzMlpNMjE4IDE3MEMyMjcgMTY4IDIzNiAxNzAgMjQ2IDE2OUMyNTAgMTY5IDI1MyAxNjYgMjUyIDE2MkMyNTAgMTU2IDIzNSAxNTggMjMwIDE1OEMyMjUgMTU4IDIxMiAxNTcgMjA5IDE1OUMyMDYgMTYxIDIwNyAxNjYgMjA3IDE2OEMyMDcgMTc2IDIwNyAxODMgMjA3IDE5MEMyMDcgMTkzIDIwNiAxOTggMjA5IDIwMEMyMTIgMjAzIDIxNyAyMDIgMjE4IDE5N0MyMjAgMTg5IDIxNyAxNzggMjE4IDE3MFpNODAxIDE3MEM4MDIgMTc5IDgwMSAxODggODAxIDE5N0M4MDIgMjAxIDgwNSAyMDQgODA4IDIwM0M4MTMgMjAyIDgxMyAxOTggODEzIDE5NEM4MTMgMTg2IDgxMyAxNzcgODEzIDE2OEM4MTMgMTY1IDgxNCAxNjAgODEwIDE1OEM4MDcgMTU3IDgwMyAxNTggODAwIDE1OEM3OTMgMTU4IDc4MSAxNTcgNzc2IDE1OEM3NzMgMTU5IDc3MiAxNjEgNzcyIDE2M0M3NzEgMTY2IDc3NCAxNjkgNzc2IDE2OUM3ODUgMTcwIDc5MyAxNjggODAxIDE3MFpNNDQwIDI1MUM0MDggMzQwIDM3NSA0MjkgMzQyIDUxOUMzODEgNTE5IDQyMSA1MTkgNDYwIDUxOUM0NzYgNDY4IDQ5MiA0MTcgNTA4IDM2NUM1MTQgMzY1IDUxOSAzNjUgNTI0IDM2NUM1MjQgMzI3IDUyNCAyODkgNTI0IDI1MUM0OTYgMjUxIDQ2OCAyNTEgNDQwIDI1MVpNNTcyIDI1MUM1NzIgMjg5IDU3MiAzMjcgNTcyIDM2NUM1NzcgMzY1IDU4MiAzNjUgNTg4IDM2NUM2MDMgNDE3IDYxOSA0NjggNjM1IDUxOUM2NzQgNTE5IDcxNCA1MTkgNzUzIDUxOUM3MjAgNDI5IDY4NyAzNDAgNjU0IDI1MUM2MjcgMjUxIDU5OSAyNTEgNTcyIDI1MVpNNTU4IDUzMkM1NTcgNTE5IDU1NyA1MDcgNTU3IDQ5NEM1NTcgNDg4IDU1NiA0ODIgNTQ4IDQ4MkM1NDAgNDgyIDU0MCA0ODggNTQwIDQ5NEM1NDAgNTA3IDU0MSA1MjAgNTQwIDUzMkM1MjYgNTMzIDUxMyA1MzIgNTAwIDUzMkM0OTMgNTMyIDQ4NSA1MzMgNDg1IDU0MkM0ODYgNTUwIDQ5MyA1NTAgNTAwIDU1MEM1MTIgNTQ5IDUyOCA1NDggNTQwIDU1MEM1NDEgNTYyIDU0MCA1NzUgNTQwIDU4OEM1NDAgNTk0IDU0MSA2MDAgNTQ4IDYwMEM1NTUgNjAwIDU1NyA1OTQgNTU3IDU4OEM1NTggNTc2IDU1NyA1NjMgNTU4IDU1MEM1NjkgNTQ4IDU4NiA1NTAgNTk4IDU1MEM2MDQgNTUwIDYxMSA1NTAgNjExIDU0MkM2MTEgNTMzIDYwNCA1MzIgNTk4IDUzMkM1ODUgNTMyIDU2OSA1MzQgNTU4IDUzMlpNODM2IDU1NkM4MzUgNTYyIDgzNiA1NjggODM2IDU3NEM4MzYgNTg0IDgzNiA1OTYgODM2IDYwNkM4MzYgNjEzIDgzNiA2MjAgODQyIDYyNEM4NDggNjI5IDg1NiA2MjggODYyIDYyOEM4NzcgNjI4IDg5MyA2MjkgOTA4IDYyOEM4ODQgNjA0IDg2MCA1ODAgODM2IDU1NlpNNDU0IDU2MUM0NTMgNTY2IDQ1NCA1NzIgNDU0IDU3OEM0NTQgNTg4IDQ1NCA1OTggNDU0IDYwOEM0NTQgNjEzIDQ1MyA2MTkgNDU4IDYyM0M0NjMgNjI3IDQ3MCA2MjYgNDc2IDYyNkM0ODYgNjI2IDQ5NiA2MjYgNTA2IDYyNkM1MTEgNjI2IDUxNiA2MjcgNTIxIDYyNkM0OTkgNjA0IDQ3NyA1ODMgNDU0IDU2MVpNNDQ4IDU2NEM0MTAgNTY0IDM3MiA1NjQgMzM0IDU2NEMzMDAgNjU3IDI2NiA3NTAgMjMyIDg0M0MyODAgODQzIDMyOCA4NDMgMzc2IDg0M0MzODkgODAyIDQwMiA3NjAgNDE1IDcxOEM0NTIgNzE4IDQ4OCA3MTggNTI0IDcxOEM1MjQgNjg5IDUyNCA2NjAgNTI0IDYzMUM1MDggNjMwIDQ5MiA2MzEgNDc2IDYzMUM0NjcgNjMxIDQ1NyA2MzIgNDUyIDYyNEM0NDggNjE4IDQ0OSA2MTEgNDQ5IDYwNEM0NDkgNTkxIDQ1MCA1NzcgNDQ4IDU2NFpNNzYwIDU2M0M3MjEgNTYzIDY4MSA1NjMgNjQxIDU2M0M2NDEgNTcwIDY0NCA1NzYgNjQ2IDU4MkM2NDkgNTkzIDY1MiA2MDUgNjU1IDYxNkM2NDggNjE5IDYzOCA2MTcgNjMwIDYxN0M2MTggNjE3IDYwNCA2MTcgNTkyIDYxN0M1ODUgNjE3IDU3OCA2MTcgNTcxIDYxOEM1NzEgNjUxIDU3MSA2ODUgNTcxIDcxOEM2MDggNzE4IDY0NCA3MTggNjgwIDcxOEM2OTMgNzYwIDcwNiA4MDIgNzE4IDg0M0M3NjcgODQzIDgxNSA4NDMgODYzIDg0M0M4MjkgNzUwIDc5NSA2NTcgNzYwIDU2M1pNMjE4IDU4N0MyMjggNTg2IDIzNyA1ODggMjQ2IDU4N0MyNTAgNTg2IDI1MiA1ODMgMjUyIDU4MEMyNTEgNTc1IDI0NiA1NzYgMjQyIDU3NkMyMzUgNTc2IDIyNyA1NzYgMjIwIDU3NkMyMTYgNTc2IDIxMiA1NzUgMjA5IDU3N0MyMDcgNTc4IDIwNyA1ODEgMjA3IDU4NEMyMDcgNTkwIDIwNyA1OTYgMjA3IDYwMkMyMDcgNjA2IDIwNSA2MTQgMjA5IDYxN0MyMTIgNjIwIDIxNyA2MTggMjE4IDYxNEMyMjAgNjA2IDIxNyA1OTYgMjE4IDU4N1pNMjIyIDkyMkMyMjAgOTEzIDIyMiA5MDQgMjIxIDg5NkMyMjAgODkyIDIxNyA4OTAgMjE0IDg5MUMyMDggODkyIDIxMCA5MDYgMjEwIDkxMkMyMTAgOTE2IDIwOSA5MjggMjExIDkzMkMyMTMgOTM0IDIxNyA5MzQgMjIwIDkzNEMyMjcgOTM0IDIzNCA5MzQgMjQyIDkzNEMyNDUgOTM0IDI0OCA5MzQgMjUxIDkzMkMyNTQgOTI5IDI1MiA5MjQgMjQ4IDkyMkMyNDIgOTIxIDIyOSA5MjIgMjIyIDkyMlpNODczIDkyMkM4NjUgOTIzIDg1NiA5MjIgODQ4IDkyMkM4NDMgOTIyIDg0MCA5MjUgODQxIDkyOUM4NDIgOTM1IDg1NyA5MzMgODYyIDkzM0M4NjYgOTMzIDg3OSA5MzUgODgzIDkzMkM4ODUgOTMwIDg4NCA5MjYgODg0IDkyNEM4ODQgOTE2IDg4NCA5MDggODg0IDkwMEM4ODQgODk4IDg4NSA4OTQgODgzIDg5MkM4ODAgODg5IDg3NCA4OTEgODczIDg5NUM4NzIgOTAxIDg3MyA5MTUgODczIDkyMloiLz48L3N2Zz4=" alt=""></div>
         <div class="brand-copy">
-          <p class="brand-name"><span id="brandName">Large Print Tiler</span><span class="version-badge" id="versionBadge">v1.0.4</span></p>
+          <p class="brand-name"><span id="brandName">Large Print Tiler</span></p>
           <p class="brand-meta" data-i18n="brandMeta">実寸分割・完全ローカル処理</p>
         </div>
       </div>
@@ -973,7 +976,7 @@
     <!-- APP:END -->
   </main>
 
-  <footer><span id="footerName">Large Print Tiler</span> · MIT License · <span data-i18n="footer">大きな印刷はブラウザー内で完結</span></footer>
+  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">v1.0.4</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-large-print-tiler" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
 
   <div class="mobile-action-bar" id="mobileActionBar" data-visible="false" aria-hidden="true">
     <button class="mobile-action-preview" id="mobilePreviewButton" type="button"><span class="mobile-action-summary" id="mobileActionSummary">—</span><span class="mobile-action-preview-label" data-i18n="mobilePreview">プレビューを見る</span></button>
@@ -1009,17 +1012,224 @@
       <ul><li data-i18n="helpNotePrint">校正時も本番印刷時も「100% / 実際のサイズ」で印刷し、「ページに合わせる」等の自動拡大縮小をOFFにしてください。</li><li data-i18n="helpNoteBrowser">大きなファイル処理はブラウザーや端末のメモリ制限を受けます。ファイルの内容や端末の空きメモリによっては処理できない場合があります。</li></ul>
       <p class="dialog-note" data-i18n="helpOffline">配布用HTMLは単体で開ける構成を維持し、実行時の外部通信を行いません。</p>
       <p data-i18n="helpOutputLimits">出力は組み立て図を含め最大2,000ページです。PDFの注釈・フォーム・スタンプなどの表示内容は引き継ぎません。必要なら元PDFをフラット化してください。</p>
+        <details class="build-details">
+          <summary>
+            <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+            <span data-i18n="buildInfo">アプリ情報</span>
+            <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <dl class="about-list">
+            <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
+            <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+            <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd id="builtAt">—</dd></div>
+          </dl>
+          <details class="license-details">
+            <summary data-i18n="licenseTextTitle">ライセンス全文</summary>
+            <pre class="license-text" id="appLicenseText">MIT License
+
+Copyright (c) 2026 ttomohisa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+          </details>
+          <details class="license-details">
+            <summary data-i18n="thirdPartyTitle">使用ライブラリ・ライセンス</summary>
+            <dl class="about-list"><div class="about-row"><dt>PDF.js (pdfjs-dist)</dt><dd>6.3.289 · Apache License 2.0</dd></div></dl>
+            <p class="license-text" data-i18n="pdfjsLicensePurpose">PDF.jsはPDFのプレビュー表示に使用しています。</p>
+            <pre class="license-text" id="pdfjsLicenseText">Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS</pre>
+          </details>
+        </details>
       <!-- APP:HELP:END -->
-    <section class="build-section">
-      <details>
-        <summary data-i18n="buildInfo">ビルド情報</summary>
-        <div class="build-grid">
-          <div class="build-item"><span data-i18n="appVersion">アプリバージョン</span><strong id="buildVersion">—</strong></div>
-          <div class="build-item"><span data-i18n="builtAt">生成日時</span><strong id="builtAt">—</strong></div>
-          <div class="build-item"><span data-i18n="dependencies">内包依存数</span><strong id="dependencyCount">0</strong></div>
-        </div>
-      </details>
-    </section>
     </div>
   </dialog>
 
@@ -1116,7 +1326,7 @@
           modeSummaryOriginal: '元サイズ', modeSummaryFinished: '指定サイズ', modeSummarySheets: '枚数から算出', calcNote: '分割数は「印刷可能範囲 − 重なり」を次の用紙へ進む幅として計算します。', exportBody: 'PDFはベクターを保ったまま、画像は元ピクセルを保ったまま分割PDFを生成します。複数ページPDFではチェックしたページだけを順番に出力します。', exportFilename: '保存ファイル名', exportPdf: '分割PDFを保存', exportReady: '分割して保存できます。', exportNeedPdf: '対応ファイルを選ぶと分割PDFを保存できます。', exportNeedPages: '出力するPDFページを1ページ以上選択してください。', exportWorking: '分割PDFを生成しています…', exportProgress: '{done} / {total} ページを準備', cancelExport: '生成をキャンセル', exportCancelling: '生成をキャンセルしています…', exportCancelled: 'PDF生成をキャンセルしました。', exportDone: '{count}ページの分割PDFを保存しました。', imageReading: '画像を読み取っています…', imageReadDone: '画像情報を読み取りました。', imageReadError: 'この画像を読み取れませんでした。別のファイルで試してください。', imageNoPhysical: 'この画像には印刷サイズの情報がありません。完成サイズを指定してください。', imagePhysicalMetadata: '埋め込み解像度から算出', imagePhysicalCss: 'CSS 96 px/in 基準', imagePhysicalUnknown: '情報なし', imageOutputRaster: '元ピクセルを維持', imageOutputSvgRaster: 'SVGを画像化', ppiHigh: '高精細', ppiPrint: '印刷向け', ppiPoster: '大型掲示向け', ppiLow: '粗く見える可能性', ppiVector: 'ベクター入力', pdfReading: 'PDFを読み取っています…', pdfReadDone: 'PDFの{count}ページを読み取りました。', pdfReadError: 'このPDFは現在の読み取り方式では解析できませんでした。別のPDFで試してください。', pdfEncrypted: '暗号化・パスワード保護されたPDFにはこのバージョンでは対応していません。', pdfUnsupportedContents: 'このPDFのページ内容は現在の分割出力方式では扱えません。', pdfExportError: '分割PDFを生成できませんでした。',
           errorSheetLimit: '出力は組み立て図を含め最大2,000ページです。完成サイズや重なりを減らしてください。', pdfTooLarge: '100 MiBを超えるPDFは分割してから読み込んでください。', imageTooLarge: '画像が大きすぎます。100 MiB以下、24メガピクセル以下、最大辺16,384px以下に縮小してください。', canvasError: '画像を描画できませんでした。画像を縮小するか、別のブラウザーで試してください。', pdfAnnotationWarning: 'PDFの注釈・入力済みフォーム・スタンプなどは印刷結果に含まれない場合があります。必要なら元のPDFをフラット化してください。', ppiSvg: '出力予定：約{ppi} PPI', helpOutputLimits: '出力は組み立て図を含め最大2,000ページです。PDFの注釈・フォーム・スタンプなどの表示内容は引き継ぎません。必要なら元PDFをフラット化してください。SVGは画像化され、解像度は完成寸法に応じて制限されます。', errorPositiveSize: '幅と高さは0より大きい値にしてください。', errorMargin: 'プリンター余白が大きすぎて印刷可能範囲がなくなっています。', errorOverlap: '重なりは印刷可能な幅・高さより小さくしてください。', errorSheets: '用紙枚数は1以上の整数にしてください。', warningManySheets: 'この設定では{count}枚必要です。入力値を確認してください。',
           helpDialogs: "個別プレビューのズームはキーボードでも操作できます。背景をクリックするとプレビューを閉じられます。", helpPageRange: 'ページ範囲（例: 1-3, 5）を入力し「適用」またはEnterで出力ページの選択を置き換えます。重複はまとめ、元のページ順に出力します。入力だけでは選択は変わらず、不正な範囲も選択を変更しません。適用後、ファイル変更、リセット、元に戻す操作で入力欄を空にします。', helpBasicsTitle: '基本操作', helpStep1: 'PDFは各ページのCropBox / MediaBoxと回転を読み取り、出力するページを選択できます。画像はピクセル数と解像度情報、SVGはwidth / height / viewBoxを読み取ります。', helpStep2: '完成サイズの指定方法、用紙、向き、プリンター余白、重なりを設定します。', helpStep3: '右側のプレビューでページごとの分割位置・必要枚数を確認し、進捗を見ながら分割PDFを保存できます。', helpSourceLifecycle: '生成中はファイルの選択・削除とページの選択・切り替えを一時停止します。読み込み中に削除したファイルも「元に戻す」で再読み込みできます。', helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '選択したファイルと設定はブラウザー内で扱われ、このアプリから外部サーバーへ送信されません。設定値だけを端末内へ保存する場合があります。', helpNotesTitle: "注意事項",  helpNotePrint: '校正時も本番印刷時も、プリンタードライバーやPDFビューアー側の「ページに合わせる」等をOFFにし、100% / 実際のサイズで印刷してください。', helpNoteBrowser: '大きなファイル処理はブラウザーや端末のメモリ制限を受けます。ファイルの内容や端末の空きメモリによっては処理できない場合があります。', helpOffline: '配布用HTMLは単体で開ける構成を維持し、実行時の外部通信を行いません。',
-          buildInfo: 'ビルド情報', appVersion: 'アプリバージョン', builtAt: '生成日時', dependencies: '内包依存数', footer: '大きな印刷はブラウザー内で完結', fileFallback: 'ファイルから選択', confirmTitle: '確認', confirmAction: '実行する', cancel: 'キャンセル', resetTitle: '初期設定に戻しますか？', resetMessage: '選択したファイルを外し、寸法と用紙設定を初期状態へ戻します。', resetConfirm: '初期設定に戻す', resetDone: '初期設定に戻しました', fileSelected: 'ファイルを選択しました。', unsupportedFile: 'この形式は選択できません。PDF / PNG / JPEG / WebP / SVGを選んでください。', fileRemoved: 'ファイルを外しました', undo: '元に戻す', fileRestored: 'ファイルを戻しました', mobilePreview: 'プレビューを見る', mobileSave: 'PDF保存', mobileCancel: 'キャンセル', mobileSummary: '{count}枚 · {paper}', mobileProgress: '{done}/{total}ページ生成中'
+          buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文', thirdPartyTitle: '使用ライブラリ・ライセンス', pdfjsLicensePurpose: 'PDF.jsはPDFのプレビュー表示に使用しています。', fileFallback: 'ファイルから選択', confirmTitle: '確認', confirmAction: '実行する', cancel: 'キャンセル', resetTitle: '初期設定に戻しますか？', resetMessage: '選択したファイルを外し、寸法と用紙設定を初期状態へ戻します。', resetConfirm: '初期設定に戻す', resetDone: '初期設定に戻しました', fileSelected: 'ファイルを選択しました。', unsupportedFile: 'この形式は選択できません。PDF / PNG / JPEG / WebP / SVGを選んでください。', fileRemoved: 'ファイルを外しました', undo: '元に戻す', fileRestored: 'ファイルを戻しました', mobilePreview: 'プレビューを見る', mobileSave: 'PDF保存', mobileCancel: 'キャンセル', mobileSummary: '{count}枚 · {paper}', mobileProgress: '{done}/{total}ページ生成中'
         },
         en: {
           brandMeta: 'Physical-size tiling · Fully local', helpTitle: 'How to use & notes', close: 'Close', introTitle: 'Split large PDFs and images across ordinary paper', lead: 'Check the finished size, printer margins, and overlap while calculating how many sheets are needed for assembly.', localBadge: 'Fully local processing',
@@ -1129,7 +1339,7 @@
           modeSummaryOriginal: 'Source size', modeSummaryFinished: 'Explicit size', modeSummarySheets: 'Derived from sheets', calcNote: 'Tile count advances each next sheet by “printable area − overlap”.', exportBody: 'PDFs keep vector content, while raster images keep their source pixels. For multi-page PDFs, only checked source pages are exported in order.', exportFilename: 'Save filename', exportPdf: 'Save tiled PDF', exportReady: 'Ready to split and save.', exportNeedPdf: 'Choose a supported file to enable tiled PDF export.', exportNeedPages: 'Select at least one PDF page to export.', exportWorking: 'Generating tiled PDF…', exportProgress: 'Preparing page {done} / {total}', cancelExport: 'Cancel generation', exportCancelling: 'Cancelling generation…', exportCancelled: 'PDF generation cancelled.', exportDone: 'Saved a {count}-page tiled PDF.', imageReading: 'Reading image…', imageReadDone: 'Read image information.', imageReadError: 'This image could not be read. Try another file.', imageNoPhysical: 'This image has no physical-size metadata. Set the finished size explicitly.', imagePhysicalMetadata: 'From embedded resolution', imagePhysicalCss: 'CSS 96 px/in basis', imagePhysicalUnknown: 'Not available', imageOutputRaster: 'Source pixels preserved', imageOutputSvgRaster: 'SVG rasterized', ppiHigh: 'High detail', ppiPrint: 'Print-ready', ppiPoster: 'Large-display range', ppiLow: 'May look coarse', ppiVector: 'Vector source', pdfReading: 'Reading PDF…', pdfReadDone: 'Read {count} PDF pages.', pdfReadError: 'This PDF could not be parsed by the current reader. Try another PDF.', pdfEncrypted: 'Encrypted or password-protected PDFs are not supported in this version.', pdfUnsupportedContents: 'This page content cannot be handled by the current tile-export method.', pdfExportError: 'Could not generate the tiled PDF.',
           errorSheetLimit: 'Output is limited to 2,000 pages including assembly maps. Reduce the finished size or overlap.', pdfTooLarge: 'Split PDFs over 100 MiB before opening them.', imageTooLarge: 'Resize the image to at most 100 MiB, 24 megapixels and 16,384 pixels per side.', canvasError: 'The image could not be drawn. Reduce its size or try another browser.', pdfAnnotationWarning: 'PDF annotations, filled forms and stamps may be missing from the printed output. Flatten the source PDF first if needed.', ppiSvg: 'Estimated output: about {ppi} PPI', helpOutputLimits: 'Output is limited to 2,000 pages including assembly maps. PDF annotation, form and stamp appearances are not carried over; flatten the source PDF first if needed. SVG is rasterized at a resolution limited by the finished size.', errorPositiveSize: 'Width and height must be greater than zero.', errorMargin: 'The printer margin leaves no printable area.', errorOverlap: 'Overlap must be smaller than both printable dimensions.', errorSheets: 'Sheet counts must be integers of 1 or more.', warningManySheets: 'This setup needs {count} sheets. Check the input values.',
           helpDialogs: "Use the keyboard to adjust sheet-preview zoom. Click outside the preview to close it.", helpPageRange: 'Enter a page range (for example, 1-3, 5) and choose Apply or press Enter to replace the output selection. Duplicates export once in source order. Typing or an invalid range leaves the selection unchanged. Applying a range, changing the source, Reset, and Undo clear the draft.', helpBasicsTitle: 'Basics', helpStep1: 'PDF reads CropBox / MediaBox and rotation for each page, and lets you choose which pages to export. Images read pixel/resolution metadata; SVG reads width / height / viewBox.', helpStep2: 'Choose the sizing mode, paper, orientation, printer margin, and overlap.', helpStep3: 'Use the preview to check per-page tile positions and sheet counts, then save the tiled PDF while following export progress.', helpSourceLifecycle: 'File selection/removal and page selection/preview controls pause during export. Undo re-reads a file that was removed before loading finished.', helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'Selected files and settings are handled in the browser and are not sent to an external server by this app. Only setting values may be stored locally.', helpNotesTitle: "Notes",  helpNotePrint: 'For both calibration and final printing, disable “Fit to page” or similar scaling and print at 100% / Actual size.', helpNoteBrowser: 'Large-file processing is subject to browser/device memory limits. Some files may not complete depending on their contents and the memory available on the device.', helpOffline: 'The distributed HTML remains directly openable and performs no runtime external network request.',
-          buildInfo: 'Build information', appVersion: 'App version', builtAt: 'Built at', dependencies: 'Embedded dependencies', footer: 'Large prints stay in the browser', fileFallback: 'Choose from files', confirmTitle: 'Confirm', confirmAction: 'Continue', cancel: 'Cancel', resetTitle: 'Reset settings?', resetMessage: 'Remove the selected file and restore the default document, paper, margin, and overlap values.', resetConfirm: 'Reset', resetDone: 'Settings reset', fileSelected: 'File selected.', unsupportedFile: 'Unsupported file type. Choose PDF, PNG, JPEG, WebP, or SVG.', fileRemoved: 'File removed', undo: 'Undo', fileRestored: 'File restored', mobilePreview: 'View preview', mobileSave: 'Save PDF', mobileCancel: 'Cancel', mobileSummary: '{count} sheets · {paper}', mobileProgress: 'Generating {done}/{total}'
+          buildInfo: 'About this app', appVersion: 'Version', appLicense: 'License', builtAt: 'Built at', licenseTextTitle: 'Full license text', thirdPartyTitle: 'Third-party library & license', pdfjsLicensePurpose: 'PDF.js is used for PDF previews.', fileFallback: 'Choose from files', confirmTitle: 'Confirm', confirmAction: 'Continue', cancel: 'Cancel', resetTitle: 'Reset settings?', resetMessage: 'Remove the selected file and restore the default document, paper, margin, and overlap values.', resetConfirm: 'Reset', resetDone: 'Settings reset', fileSelected: 'File selected.', unsupportedFile: 'Unsupported file type. Choose PDF, PNG, JPEG, WebP, or SVG.', fileRemoved: 'File removed', undo: 'Undo', fileRestored: 'File restored', mobilePreview: 'View preview', mobileSave: 'Save PDF', mobileCancel: 'Cancel', mobileSummary: '{count} sheets · {paper}', mobileProgress: 'Generating {done}/{total}'
         }
       };
 
@@ -2951,8 +3161,6 @@ Q
         $('#languageButton').title = $('#languageButton').getAttribute('aria-label');
         document.title = language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
         $('#brandName').textContent = language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
-        $('#footerName').textContent = language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
-        $('#versionBadge').textContent = `v${APP_CONFIG.version}`;
         syncControlsFromState(); renderSelectedFile(); renderDynamic(); updatePdfMeta(); updateExportState();
       }
 
@@ -2960,9 +3168,10 @@ Q
 
       loadState();
       syncControlsFromState();
+      $('#footerVersion').textContent = `v${APP_CONFIG.version}`;
       $('#buildVersion').textContent = APP_CONFIG.version;
-      $('#builtAt').textContent = BUILD_MANIFEST.generatedAtUtc || '—';
-      $('#dependencyCount').textContent = String(BUILD_MANIFEST.dependencies?.length || 0);
+      const buildDate = new Date(BUILD_MANIFEST.generatedAtUtc || '');
+      $('#builtAt').textContent = Number.isFinite(buildDate.getTime()) ? buildDate.toISOString().slice(0,16).replace('T',' ') + ' UTC' : '—';
 
       $('#languageButton').addEventListener('click', () => { language = language === 'ja' ? 'en' : 'ja'; writeStorage(storageKeys.language, language); applyLanguage(); });
       const helpDialog = $('#helpDialog'); $('#helpButton').addEventListener('click', () => helpDialog.showModal()); $('#closeHelpButton').addEventListener('click', () => helpDialog.close()); helpDialog.addEventListener('cancel', () => {}); helpDialog.addEventListener('click', event => {if(event.target!==helpDialog)return; const rect = helpDialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) helpDialog.close(); });
