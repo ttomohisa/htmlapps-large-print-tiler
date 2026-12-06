@@ -2,6 +2,8 @@
 
 ## [1.0.4] - Unreleased
 
+- Simplify the intro and file selection UI, use a downward drop icon, hide local-processing badges on compact screens, and place the unrestricted mobile file picker inside the drop area. List SVG among image formats.
+
 - Remove the header version badge and match Planner Refill Maker's About this app disclosure and desktop footer, retaining full MIT and PDF.js Apache license text.
 
 - Follow active PDF cross-reference entries, support indirect boxes, clip original visible page bounds, and reject unsupported structures.

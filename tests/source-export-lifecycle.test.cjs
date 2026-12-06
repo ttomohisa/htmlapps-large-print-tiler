@@ -116,10 +116,16 @@ test('export captures its filename before the first async boundary', async () =>
 test('picker and remove controls are disabled during export; queued picker/drop changes are ignored', async () => {
   const h = harness(); await h.select(pdfFile()); const gate = h.pause(); const old = h.export(); await gate.entered.promise;
   assert.equal(h.node('#sourceFile').disabled, true); assert.equal(h.node('#removeFileButton').disabled, true);
+  assert.equal(h.node('#fileFallbackButton').disabled, true); assert.equal(h.node('#fileFallbackInput').disabled, true);
+  let pickerOpened=0; h.node('#fileFallbackInput').click=()=>pickerOpened++;
+  await h.emit('#fileFallbackButton','click'); assert.equal(pickerOpened,0);
+  const queued={files:[pdfFile('queued.pdf')],value:'queued.pdf'};
+  await h.emit('#fileFallbackInput','change',{target:queued}); assert.equal(queued.value,'');
   await h.emit('#sourceFile','change',{target:{files:[pdfFile('beta.pdf')]}});
   await h.emit('#dropZone','drop',{preventDefault(){},dataTransfer:{files:[pdfFile('beta.pdf')]}});
   assert.equal(h.run('selectedFile.name'), 'alpha.pdf');
   gate.release.resolve(); await old; assert.equal(h.node('#sourceFile').disabled, false);
+  assert.equal(h.node('#fileFallbackButton').disabled, false); assert.equal(h.node('#fileFallbackInput').disabled, false);
 });
 test('a duplicate export click cannot start a second job', async () => {
   const h = harness(); await h.select(pdfFile()); const gate = h.pause(); const first = h.export(); await gate.entered.promise;
@@ -536,4 +542,16 @@ test('Flate xref streams and compressed page objects are read through active ind
   pieces.push(Buffer.from('startxref\n'+xrefOffset+'\n%%EOF\n'));
   const bytes=Buffer.concat(pieces);await h.select({name:'compressed.pdf',type:'application/pdf',size:bytes.length,arrayBuffer:async()=>Uint8Array.from(bytes).buffer});
   assert.equal(h.run('pdfSource?.pages.length'),1);await h.export();assert.equal(h.errors.length,0);assert.match(h.downloads[0].bytes.toString(),/COMPRESSED PAGE/);
+});
+
+test('mobile fallback opens the unrestricted file picker and can select the same file again', async () => {
+  const h=harness(); let clicks=0; h.node('#fileFallbackInput').click=()=>clicks++;
+  await h.emit('#fileFallbackButton','click'); assert.equal(clicks,1);
+  const file=pdfFile('mobile.pdf');
+  for(let i=0;i<2;i++) {
+    const target={files:[file],value:'mobile.pdf'};
+    await h.emit('#fileFallbackInput','change',{target});
+    assert.equal(target.value,''); assert.equal(h.run('selectedFile.name'),'mobile.pdf');
+    assert.equal(h.run('pdfSource.pages.length'),1);
+  }
 });

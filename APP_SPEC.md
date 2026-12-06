@@ -241,3 +241,5 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 - The header has no version badge; retain the app name and language/help actions.
 - The final disclosure in Help is About this app / アプリ情報, with version, MIT license, UTC build timestamp, full MIT text and separate PDF.js Apache 2.0 notices/license text. No runtime network dependency is added.
 - Desktop footer aligns to the header container, shows the version and MIT License on the left and the repository link on the right. Hide it at the existing 930px mobile-workflow breakpoint without affecting Preview/Save controls.
+
+- The introduction contains a short description without a separate hero heading. Input is labeled PDF or image, with PNG/JPEG/WebP/SVG explicitly listed. The drop icon points down into a tray. On compact screens (up to 767px, or coarse pointer with height up to 600px), hide the local-processing badge and header tagline; retain the unrestricted file-picker action as a subdued, separate, 44px-high control inside the drop area. Hide desktop drag instructions there. Both file pickers are disabled during export.
