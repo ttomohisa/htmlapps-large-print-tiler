@@ -488,3 +488,52 @@ test('authoritative classic xref rejects missing or altered object offsets', asy
   await h.select({...input,arrayBuffer:async()=>Uint8Array.from(broken).buffer});
   assert.equal(h.run('pdfSource'),null);assert.equal(h.node('#exportPdfButton').disabled,true);
 });
+
+test('assembly map counts toward the output limit on single sources', () => {
+  const h=harness();h.run('state.sizeMode="sheets";state.sheetCols=40;state.sheetRows=50;state.includeAssemblyMap=false;');
+  assert.equal(h.run('calculateLayout().count'),2000);
+  h.run('state.includeAssemblyMap=true;');
+  assert.equal(h.run('calculateLayout().errorKey'),'errorSheetLimit');
+});
+test('unlocked raster dimensions do not become the source aspect ratio', async () => {
+  const h=harness();h.run('state.sizeMode="finished";state.lockAspect=false;state.finishedWidth=100;state.finishedHeight=100;');
+  await h.select(imageFile());h.run('state.lockAspect=true;');
+  assert.equal(h.run('calculateLayout().targetHeight'),150);
+});
+test('references can contain PDF comments and dictionary strings are not scanned as references', () => {
+  const h=harness();
+  assert.equal(h.run('parseRef("7 % comment\\n 0 % gen\\n R").num'),7);
+  assert.equal(h.run('JSON.stringify(parseRefs("<< /X (5 0 R) /Y 7 % comment\\n 0 R >>"))'),'[{"num":7,"gen":0}]');
+});
+test('incremental xref update overrides old content and free entries are not resurrected', async () => {
+  const h=harness(),file=pdfFile(),original=Buffer.from(await file.arrayBuffer()).toString('latin1');
+  const oldXref=Number(/startxref\s+(\d+)/.exec(original)[1]);
+  const content='BT /F1 12 Tf 10 20 Td (UPDATED SOURCE) Tj ET\n';
+  const object=original.length, revision='5 0 obj\n<< /Length '+content.length+' >>\nstream\n'+content+'endstream\nendobj\n';
+  const xref=object+revision.length;
+  const updated=original+revision+'xref\n5 1\n'+String(object).padStart(10,'0')+' 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R /Prev '+oldXref+' >>\nstartxref\n'+xref+'\n%%EOF\n';
+  const bytes=Buffer.from(updated,'latin1');
+  await h.select({...file,size:bytes.length,arrayBuffer:async()=>Uint8Array.from(bytes).buffer});
+  await h.export();assert.equal(h.errors.length,0);assert.match(h.downloads[0].bytes.toString(),/UPDATED SOURCE/);assert(!h.downloads[0].bytes.includes(Buffer.from('ALPHA SOURCE')));
+  const invalid=Buffer.from(original+'xref\n5 1\n0000000000 00001 f \ntrailer\n<< /Size 6 /Root 1 0 R /Prev '+oldXref+' >>\nstartxref\n'+original.length+'\n%%EOF\n','latin1');
+  await h.select({...file,size:invalid.length,arrayBuffer:async()=>Uint8Array.from(invalid).buffer});
+  assert.equal(h.run('pdfSource'),null);assert.equal(h.node('#exportPdfButton').disabled,true);
+});
+test('Flate xref streams and compressed page objects are read through active indexes', async () => {
+  const h=harness(), zlib=require('node:zlib');
+  const pieces=[Buffer.from('%PDF-1.5\n')], offsets=new Map();
+  const add=(n,body)=>{offsets.set(n,pieces.reduce((sum,b)=>sum+b.length,0));pieces.push(Buffer.from(n+' 0 obj\n'),body,Buffer.from('\nendobj\n'));};
+  const c='BT /F1 12 Tf 10 20 Td (COMPRESSED PAGE) Tj ET\n';
+  add(4,Buffer.from('<< /Length '+c.length+' >>\nstream\n'+c+'endstream'));
+  add(5,Buffer.from('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'));
+  const items=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count 1 /Kids [3 0 R] >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 150] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>'];
+  let body='',header='';for(let i=0;i<items.length;i++){header+=(i+1)+' '+body.length+' ';body+=items[i]+' ';}
+  const packed=zlib.deflateSync(Buffer.from(header+body));
+  add(6,Buffer.concat([Buffer.from('<< /Type /ObjStm /N 3 /First '+header.length+' /Filter /FlateDecode /Length '+packed.length+' >>\nstream\n'),packed,Buffer.from('\nendstream')]));
+  const xrefOffset=pieces.reduce((sum,b)=>sum+b.length,0), table=Buffer.alloc(8*7);
+  for(let n=0;n<8;n++){const p=n*7, type=n===0?0:n<=3?2:1,a=n===0?0:n<=3?6:n===7?xrefOffset:offsets.get(n),b=n===0?65535:n<=3?n-1:0;table[p]=type;table.writeUInt32BE(a,p+1);table.writeUInt16BE(b,p+5);}
+  const xpacked=zlib.deflateSync(table);add(7,Buffer.concat([Buffer.from('<< /Type /XRef /Size 8 /Root 1 0 R /W [1 4 2] /Filter /FlateDecode /Length '+xpacked.length+' >>\nstream\n'),xpacked,Buffer.from('\nendstream')]));
+  pieces.push(Buffer.from('startxref\n'+xrefOffset+'\n%%EOF\n'));
+  const bytes=Buffer.concat(pieces);await h.select({name:'compressed.pdf',type:'application/pdf',size:bytes.length,arrayBuffer:async()=>Uint8Array.from(bytes).buffer});
+  assert.equal(h.run('pdfSource?.pages.length'),1);await h.export();assert.equal(h.errors.length,0);assert.match(h.downloads[0].bytes.toString(),/COMPRESSED PAGE/);
+});
