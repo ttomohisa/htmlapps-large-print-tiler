@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Large Print Tiler v0.8.3 embeds the following third-party runtime library in the generated standalone HTML:
+Large Print Tiler embeds the following third-party runtime library in the generated standalone HTML:
 
 ## PDF.js / pdfjs-dist 6.3.289
 
@@ -15,3 +15,5 @@ Large Print Tiler v0.8.3 embeds the following third-party runtime library in the
 The PDF.js legacy display module and worker are embedded into the standalone HTML at build time. Runtime CDN or API access is not used. See `dependencies.json` and `dependencies.lock.json` for the pinned package/version and npm tarball SHA-256.
 
 Large Print Tiler itself is MIT licensed. See [LICENSE](LICENSE).
+
+The offline app information includes the full Apache License 2.0 terms for PDF.js and the app's MIT license.

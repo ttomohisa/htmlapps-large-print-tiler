@@ -234,3 +234,10 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 - PDF input is limited to 100 MiB and 2,000 source pages. The reader follows active xref entries and rejects unsupported structures rather than recovering from obsolete objects. Both the printable rectangle and the original page's visible area are clipped. Annotations, filled form appearances and stamps are not carried over; flatten these into the source page content first if needed.
 - With aspect lock enabled, each page uses the specified finished width and its own source aspect ratio. With the lock off, the specified width and height are applied directly.
 - JPEG density can be read from JFIF or EXIF; EXIF orientation is considered. Image files are limited to 100 MiB. Raster images are limited to 24 megapixels and 16,384 pixels per side; device memory can impose a lower limit. SVG is rasterized at a target of 150 PPI, limited to 8,192 pixels per side and 24 megapixels; the estimated output PPI is shown.
+
+
+## v1.0.4 — Shared app information and footer
+
+- The header has no version badge; retain the app name and language/help actions.
+- The final disclosure in Help is About this app / アプリ情報, with version, MIT license, UTC build timestamp, full MIT text and separate PDF.js Apache 2.0 notices/license text. No runtime network dependency is added.
+- Desktop footer aligns to the header container, shows the version and MIT License on the left and the repository link on the right. Hide it at the existing 930px mobile-workflow breakpoint without affecting Preview/Save controls.

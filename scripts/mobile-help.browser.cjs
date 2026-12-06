@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
-const buildSelector = '.build-section details';
+const buildSelector = '#helpDialog .build-details';
 
 
 async function prepareApp(page,width,label){
@@ -26,21 +26,8 @@ async function smoke(page,results,file){
 
 // Check rendered geometry, including clipping by an ancestor (isVisible alone misses it).
 async function auditHeader(page, label) {
-  const badge = page.locator('header #versionBadge');
-  assert.equal(await badge.textContent(), 'v' + require('../app.config.json').version, label + ': current header version');
-  assert.equal(await badge.isVisible(), true, label + ': version visible');
-  const clipped = await badge.evaluate(el => {
-    const r = el.getBoundingClientRect(), problems = [];
-    if (r.width <= 0 || r.height <= 0 || r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1) problems.push('outside viewport');
-    if (el.scrollWidth > el.clientWidth + 1) problems.push('version text clipped');
-    for (let p = el.parentElement; p; p = p.parentElement) {
-      const s = getComputedStyle(p), b = p.getBoundingClientRect();
-      if (/hidden|clip|auto|scroll/.test(s.overflowX) && (r.left < b.left - 1 || r.right > b.right + 1)) problems.push('ancestor clips x: ' + p.className);
-      if (/hidden|clip|auto|scroll/.test(s.overflowY) && (r.top < b.top - 1 || r.bottom > b.bottom + 1)) problems.push('ancestor clips y: ' + p.className);
-    }
-    return problems;
-  });
-  assert.deepEqual(clipped, [], label + ': complete header version remains readable');
+  assert.equal(await page.locator('header #versionBadge').count(), 0, label + ': version absent from header');
+  assert.equal(await page.locator('#footerVersion').textContent(), 'v' + require('../app.config.json').version, label + ': current footer version');
   const help = page.locator('#helpButton svg');
   assert.equal(await help.isVisible(), true, label + ': Help icon visible');
   assert.ok(await help.evaluate(svg => {
@@ -74,7 +61,7 @@ async function main() {
             if (await page.locator('html').getAttribute('lang') !== language) await page.locator('#languageButton').click();
             await page.locator('#languageButton').click();await page.locator('#languageButton').click();
             assert.equal(await page.locator('html').getAttribute('lang'),language,label+': repeated language toggles');
-            for(const id of ['buildVersion','builtAt','dependencyCount']){assert.equal(await page.locator('#'+id).count(),1,label+': unique metadata after toggles');assert.ok(!['','—','-'].includes((await page.locator('#'+id).textContent()).trim()),label+': populated metadata after toggles');}
+            for(const id of ['buildVersion','builtAt','footerVersion']){assert.equal(await page.locator('#'+id).count(),1,label+': unique metadata after toggles');assert.ok(!['','—','-'].includes((await page.locator('#'+id).textContent()).trim()),label+': populated metadata after toggles');}
             assert.equal(await page.locator('[data-i18n="localBadge"]').textContent(), language === 'en' ? 'Fully local processing' : '完全ローカル処理', label);
             assert.ok(await page.locator('.local-badge').evaluate(el => {
               const box = el.getBoundingClientRect();
@@ -99,10 +86,10 @@ async function main() {
             assert.ok(await body.evaluate(el => el.lastElementChild.contains(document.querySelector('#buildVersion'))), label + ': build is final body child');
             assert.equal(await page.locator(buildSelector).count(), 1, label);
             assert.equal(await page.locator(buildSelector).isVisible(), true, label);
-            for (const id of ['buildVersion', 'builtAt', 'dependencyCount']) assert.equal(await page.locator('#' + id).count(), 1, label);
+            for (const id of ['buildVersion', 'builtAt', 'appLicenseText', 'pdfjsLicenseText']) assert.equal(await page.locator('#' + id).count(), 1, label);
 
             if (await page.locator(buildSelector).getAttribute('open') === null) {
-              const summary = page.locator(buildSelector).locator('summary');
+              const summary = page.locator(buildSelector).locator(':scope > summary');
               await summary.focus();
               await page.keyboard.press('Enter');
               assert.equal(await page.locator(buildSelector).getAttribute('open'), '', label);
@@ -110,11 +97,21 @@ async function main() {
               assert.match(await page.locator('#builtAt').innerText(), /\d{4}/, label + ': populated build timestamp');
             }
             await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
-            const finalItem = page.locator('#dependencyCount');
+            const finalItem = page.locator('[data-i18n="thirdPartyTitle"]');
             const finalBox = await finalItem.boundingBox(), bodyBox = await body.boundingBox();
             console.log('GEOMETRY ' + label + ' ' + JSON.stringify({ finalBox, bodyBox, viewportHeight: height }));
             assert.ok(finalBox && bodyBox && finalBox.y >= 0 && finalBox.y + finalBox.height <= height && finalBox.y >= bodyBox.y - 1 && finalBox.y + finalBox.height <= bodyBox.y + bodyBox.height + 1, label + ': final Help item reachable');
             assert.ok(await body.evaluate(el => el.scrollWidth <= el.clientWidth + 1), label + ': Help width');
+            if (width === 320 || width === 1360) {
+              await page.locator('[data-i18n="licenseTextTitle"]').click();
+              assert.match(await page.locator('#appLicenseText').innerText(), /MIT License/);
+              await page.locator('[data-i18n="licenseTextTitle"]').click();
+              await page.locator('[data-i18n="thirdPartyTitle"]').click();
+              assert.match(await page.locator('#pdfjsLicenseText').innerText(), /Apache License/);
+              assert.ok(await body.evaluate(el => el.scrollWidth <= el.clientWidth + 1), label + ': expanded license fits');
+              await page.locator('[data-i18n="thirdPartyTitle"]').click();
+              await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
+            }
             const headerBox = await page.locator('#helpDialog .dialog-header').boundingBox();
             assert.ok(headerBox && headerBox.x >= 0 && headerBox.x + headerBox.width <= width && headerBox.y >= 0 && headerBox.y + headerBox.height <= height, label + ': header visible');
             const closeBox=await page.locator('#closeHelpButton').boundingBox();

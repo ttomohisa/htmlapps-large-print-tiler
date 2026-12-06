@@ -2,6 +2,8 @@
 
 ## [1.0.4] - Unreleased
 
+- Remove the header version badge and match Planner Refill Maker's About this app disclosure and desktop footer, retaining full MIT and PDF.js Apache license text.
+
 - Follow active PDF cross-reference entries, support indirect boxes, clip original visible page bounds, and reject unsupported structures.
 - Bound output size and image memory, preserve locked source aspect ratios, improve calibrated previews and assembly maps, read JPEG EXIF density, and clarify SVG/annotation limits.
 
