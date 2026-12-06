@@ -127,10 +127,6 @@
     .icon-button svg { width: 18px; height: 18px; display: block; }
     .dialog-close { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 9px; background: transparent; cursor: pointer; }
     .dialog-close svg { width: 18px; height: 18px; }
-    .file-fallback-button { display: none; }
-    @media (max-width: 767px), (pointer: coarse) and (max-height: 600px) {
-      .file-fallback-button { display: block; width: 100%; margin-top: 8px; padding: 10px; border: 0; background: transparent; color: var(--accent); font-size: 13px; font-weight: 650; min-height: 44px; cursor: pointer; }
-    }
     .header-icon-button {
       width: auto;
       height: auto;
@@ -149,25 +145,19 @@
     }
     .page-intro {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 20px;
       padding: 0 2px 18px;
     }
-    .page-intro h1 {
-      margin: 0;
-      font-size: clamp(22px, 3vw, 28px);
-      line-height: 1.28;
-      letter-spacing: -.025em;
-    }
-    .page-intro p { margin: 6px 0 0; max-width: 790px; color: var(--muted); font-size: 13px; }
+    .page-intro p { margin: 0; max-width: 790px; color: var(--muted); font-size: 13px; line-height: 1.65; }
     .local-badge {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       flex: 0 0 auto;
-      margin-top: 3px;
-      padding: 7px 0;
+      margin-top: 0;
+      padding: 0;
       border: 0;
       border-radius: 0;
       color: var(--accent);
@@ -210,21 +200,31 @@
     .panel-lead { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
     .panel-body { padding: 0 16px 16px; }
     .drop-zone {
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
       min-height: 132px;
-      padding: 20px;
       border: 1.5px dashed var(--line-strong);
       border-radius: 12px;
       background: var(--surface-quiet);
       text-align: center;
-      cursor: pointer;
       transition: border-color .16s ease, background .16s ease;
     }
     .drop-zone:hover, .drop-zone.dragging { border-color: var(--accent); background: var(--accent-soft); }
+    .drop-select { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 18px 12px; cursor: pointer; }
     .drop-zone svg { width: 28px; height: 28px; margin-bottom: 8px; color: var(--accent); }
     .drop-zone strong { display: block; font-size: 13px; }
     .drop-zone span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .drop-zone .drop-formats { font-size: 10px; letter-spacing: .01em; }
+    .file-fallback-button { display: none; }
+    .file-fallback-button:disabled { opacity: .5; cursor: default; }
+    .drop-zone:has(#sourceFile:disabled) .drop-select { cursor: default; opacity: .5; }
+    @media (max-width: 767px), (pointer: coarse) and (max-height: 600px) {
+      .local-badge, .brand-meta { display: none; }
+      .drop-zone .drop-body { display: none; }
+      .drop-select { padding: 16px 12px 2px; }
+      .file-fallback-button { display: block; align-self: center; margin: 0 0 3px; padding: 8px 12px; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 500; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+      .file-fallback-button:hover:not(:disabled) { color: var(--accent); }
+    }
     .file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .selected-file {
       display: grid;
@@ -695,8 +695,7 @@
       .brand-meta { display: none; }
       .header-actions { gap: 11px; }
       .main { padding-top: 18px; padding-bottom: 34px; }
-      .page-intro { flex-direction: column; gap: 10px; padding-bottom: 14px; }
-      .local-badge { align-self: flex-start; }
+      .page-intro { padding-bottom: 14px; }
       .panel-head { padding: 14px 14px 11px; }
       .panel-body, .preview-body { padding: 0 14px 14px; }
       .field-grid { grid-template-columns: 1fr 1fr; }
@@ -730,7 +729,7 @@
       .tile-preview-viewport { min-height: 330px; max-height: 58vh; padding: 12px; }
       .field.full { grid-column: auto; }
       .summary-grid { grid-template-columns: 1fr 1fr; }
-      .drop-zone { min-height: 120px; padding: 16px 12px; }
+      .drop-zone { min-height: 120px; }
       .file-name { display: -webkit-box; overflow: hidden; white-space: normal; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.4; }
       .small-icon-button, .icon-button { min-width: 44px; min-height: 44px; }
       .mobile-action-bar { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); }
@@ -761,16 +760,13 @@
   </header>
 
   <main class="main">
-    <section class="page-intro" aria-labelledby="heroTitle">
-      <div>
-        <h1 id="heroTitle" data-i18n="introTitle">大きなPDF・画像を、普通の用紙へ分割</h1>
-        <p data-i18n="lead">完成サイズ、プリンター余白、重なりを確認しながら、貼り合わせに必要な用紙枚数を計算します。</p>
-      </div>
+    <div class="page-intro">
+      <p data-i18n="lead">PDFや画像をA4などの用紙に分割し、印刷用PDFを作成します。</p>
       <div class="local-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg>
         <span data-i18n="localBadge">完全ローカル処理</span>
       </div>
-    </section>
+    </div>
 
     <!-- APP:BEGIN -->
     <div class="app-grid">
@@ -780,24 +776,27 @@
             <div>
               <p class="panel-kicker" data-i18n="step1">STEP 1</p>
               <h2 class="panel-title" id="sourceTitle" data-i18n="sourceTitle">ファイルと元サイズ</h2>
-              <p class="panel-lead" data-i18n="sourceLead">PDFは実寸、画像はピクセル数と解像度情報、SVGは寸法指定を自動で読み取ります。</p>
+              <p class="panel-lead" data-i18n="sourceLead">ファイルの寸法を自動で読み取ります。</p>
             </div>
           </div>
           <div class="panel-body">
-            <label class="drop-zone" id="dropZone" for="sourceFile">
-              <input class="file-input" id="sourceFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.svg,application/pdf,image/png,image/jpeg,image/webp,image/svg+xml">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
-              <strong data-i18n="dropTitle">PDF・画像・SVGを選択</strong>
-              <span data-i18n="dropBody">ここにドロップ、またはクリックして選択</span>
-            </label>
-            <button class="file-fallback-button" id="fileFallbackButton" type="button" data-i18n="fileFallback">ファイルから選択</button>
-            <input class="file-input" id="fileFallbackInput" type="file" hidden>
+            <div class="drop-zone" id="dropZone">
+              <label class="drop-select" for="sourceFile">
+                <input class="file-input" id="sourceFile" type="file" aria-labelledby="dropTitleText" accept=".pdf,.png,.jpg,.jpeg,.webp,.svg,application/pdf,image/png,image/jpeg,image/webp,image/svg+xml">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m8 11 4 4 4-4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+                <strong id="dropTitleText" data-i18n="dropTitle">PDF・画像を選択</strong>
+                <span class="drop-body" data-i18n="dropBody">ここにドロップ、またはクリックして選択</span>
+                <span class="drop-formats">PDF / PNG / JPEG / WebP / SVG</span>
+              </label>
+              <button class="file-fallback-button" id="fileFallbackButton" type="button" data-i18n="fileFallback">ファイルから選択</button>
+              <input class="file-input" id="fileFallbackInput" type="file" hidden>
+            </div>
             <div class="selected-file" id="selectedFile" hidden>
               <div class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></div>
               <div class="file-copy"><p class="file-name" id="fileName"></p><p class="file-meta" id="fileMeta"></p></div>
               <button class="small-icon-button" id="removeFileButton" type="button" data-i18n-title="removeFile" data-i18n-aria-label="removeFile" title="ファイルを外す" aria-label="ファイルを外す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
             </div>
-            <p class="inline-note" id="sourceNote" data-i18n="sourceNote">PDF・画像・SVGの寸法情報を端末内で読み取ります。物理サイズがない画像は完成サイズを指定してください。</p>
+            <p class="inline-note" id="sourceNote" data-i18n="sourceNote">印刷サイズの情報がない画像は、完成サイズを指定してください。</p>
             <div class="pdf-meta" id="pdfMeta" hidden>
               <div class="pdf-meta-item"><span data-i18n="pdfPages">PDFページ</span><strong id="pdfPagesValue">—</strong></div>
               <div class="pdf-meta-item"><span data-i18n="pdfBox">使用するページ領域</span><strong id="pdfBoxValue">—</strong></div>
@@ -1316,9 +1315,9 @@ SOFTWARE.</pre>
 
       const translations = {
         ja: {
-          brandMeta: '実寸分割・完全ローカル処理', helpTitle: '使い方と注意事項', close: '閉じる', introTitle: '大きなPDF・画像を、普通の用紙へ分割', lead: '完成サイズ、プリンター余白、重なりを確認しながら、貼り合わせに必要な用紙枚数を計算します。', localBadge: '完全ローカル処理',
+          brandMeta: '実寸分割・完全ローカル処理', helpTitle: '使い方と注意事項', close: '閉じる', lead: 'PDFや画像をA4などの用紙に分割し、印刷用PDFを作成します。', localBadge: '完全ローカル処理',
           pdfPageRangeLabel: 'ページ範囲で選択', pdfPageRangeApply: '適用', pdfPageRangeHint: '例: 1-3, 5。半角の数字・カンマ・ハイフンで指定し、適用すると選択を置き換えます。', pdfPageRangeEmpty: 'ページ範囲を入力してください。すべて外す場合は「すべて解除」を使います。', pdfPageRangeInvalid: '1〜{count}のページ番号を指定してください（例: 1-3, 5）。空の項目や逆順の範囲は使えません。選択は変更されていません。', pdfPageRangeApplied: '{count}ページを選択しました。',
-          step1: 'STEP 1', sourceTitle: 'ファイルと元サイズ', sourceLead: 'PDFは実寸、画像はピクセル数と解像度情報、SVGは寸法指定を自動で読み取ります。', dropTitle: 'PDF・画像・SVGを選択', dropBody: 'ここにドロップ、またはクリックして選択', removeFile: 'ファイルを外す', sourceNote: 'PDF・画像・SVGの寸法情報を端末内で読み取ります。物理サイズがない画像は完成サイズを指定してください。', sourceWidth: '元の幅', sourceHeight: '元の高さ', pdfPages: 'PDFページ', pdfBox: '使用するページ領域', pdfRotation: 'ページ回転', pdfUserUnit: 'PDF単位', pdfOutputPages: '出力ページ', pdfOutputPagesNote: 'チェックしたページだけを出力します。ページ名を押すと右側のプレビュー対象を切り替えます。', selectAllPages: 'すべて選択', clearPages: 'すべて解除', pdfPageLabel: 'P{page}', pdfPageMeta: '{width} × {height} mm · {cols}列 × {rows}行 · {count}枚', imagePixels: '画像サイズ', imagePhysical: '物理サイズ', imagePpi: '実効解像度', imageOutput: 'PDF出力',
+          step1: 'STEP 1', sourceTitle: 'ファイルと元サイズ', sourceLead: 'ファイルの寸法を自動で読み取ります。', dropTitle: 'PDF・画像を選択', dropBody: 'ここにドロップ、またはクリックして選択', removeFile: 'ファイルを外す', sourceNote: '印刷サイズの情報がない画像は、完成サイズを指定してください。', sourceWidth: '元の幅', sourceHeight: '元の高さ', pdfPages: 'PDFページ', pdfBox: '使用するページ領域', pdfRotation: 'ページ回転', pdfUserUnit: 'PDF単位', pdfOutputPages: '出力ページ', pdfOutputPagesNote: 'チェックしたページだけを出力します。ページ名を押すと右側のプレビュー対象を切り替えます。', selectAllPages: 'すべて選択', clearPages: 'すべて解除', pdfPageLabel: 'P{page}', pdfPageMeta: '{width} × {height} mm · {cols}列 × {rows}行 · {count}枚', imagePixels: '画像サイズ', imagePhysical: '物理サイズ', imagePpi: '実効解像度', imageOutput: 'PDF出力',
           step2: 'STEP 2', sizeTitle: '完成サイズ', sizeLead: '原寸・任意サイズ・用紙枚数から選べます。', sizeModeLabel: 'サイズ指定方法', modeOriginal: '元のサイズを維持', modeOriginalBody: '元データの物理寸法をそのまま使います。', modeFinished: '完成サイズを指定', modeFinishedBody: '仕上がりの幅と高さを直接指定します。', modeSheets: '用紙枚数を指定', modeSheetsBody: '横×縦の枚数から最大完成サイズを計算します。', finishedWidth: '完成幅', finishedHeight: '完成高さ', lockAspect: '縦横比を固定', sheetCols: '横', sheetRows: '縦', sheetsUnit: '枚',
           step3: 'STEP 3', paperTitle: '用紙と貼り合わせ', paperLead: '紙の端ではなく、実際に印刷できる範囲で計算します。', paperSize: '用紙サイズ', orientation: '向き', portrait: '縦', landscape: '横', margin: 'プリンター余白', overlap: '重なり', calibrationTitle: 'プリンター校正', calibrationBody: '100 mmの基準線を印刷して実測値を入力すると、プリンターのX/Y方向の縮尺誤差を補正します。', downloadCalibration: '100 mm校正PDFを保存', calibrationPrintNote: '校正PDFは「100% / 実際のサイズ」で印刷し、「ページに合わせる」などの自動拡大縮小をOFFにしてください。', calibrationMeasuredX: '横100 mm線の実測値', calibrationMeasuredY: '縦100 mm線の実測値', calibrationEnabled: '補正を分割PDFへ適用', calibrationScale: '補正 X {x}% · Y {y}%', calibrationDownloaded: '100 mm校正PDFを保存しました。', assemblyAssist: '貼り合わせ補助', assemblyAssistBody: '右辺・下辺の切り取り位置を基準に、重なり部分を合わせやすくします。', trimLines: '切り取り線', registrationMarks: '位置合わせマーク', tileLabels: 'ページID', reset: '初期設定に戻す',
           previewKicker: 'LIVE PREVIEW', previewTitle: '分割プレビュー', previewLead: '余白と重なりを含めて、用紙がどこをカバーするか確認できます。タイルを選ぶと1枚ずつ確認できます。', previewReady: '計算済み', previewInvalid: '設定を確認', previewAria: '分割プレビュー', assemblyMapTitle: '組み立て図', assemblyMapNote: 'ページIDと配置を一覧で確認できます。出力PDFの最後にも追加できます。', includeAssemblyMap: 'PDFに追加', assemblyMapAria: '組み立て図', tilePreviewKicker: 'SHEET PREVIEW', tilePreviewAria: '個別用紙プレビュー', tilePreviewImageNote: '実際の画像位置、余白、重なり、切り取り線を確認できます。', tilePreviewPdfNote: 'PDF出力はベクターを保ったままです。このプレビューには、実際に生成される分割PDFの該当ページを表示しています。', openTilePdf: '実際の出力ページを確認', fit: '全体', zoomOut: '縮小', zoomIn: '拡大',
@@ -1329,9 +1328,9 @@ SOFTWARE.</pre>
           buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文', thirdPartyTitle: '使用ライブラリ・ライセンス', pdfjsLicensePurpose: 'PDF.jsはPDFのプレビュー表示に使用しています。', fileFallback: 'ファイルから選択', confirmTitle: '確認', confirmAction: '実行する', cancel: 'キャンセル', resetTitle: '初期設定に戻しますか？', resetMessage: '選択したファイルを外し、寸法と用紙設定を初期状態へ戻します。', resetConfirm: '初期設定に戻す', resetDone: '初期設定に戻しました', fileSelected: 'ファイルを選択しました。', unsupportedFile: 'この形式は選択できません。PDF / PNG / JPEG / WebP / SVGを選んでください。', fileRemoved: 'ファイルを外しました', undo: '元に戻す', fileRestored: 'ファイルを戻しました', mobilePreview: 'プレビューを見る', mobileSave: 'PDF保存', mobileCancel: 'キャンセル', mobileSummary: '{count}枚 · {paper}', mobileProgress: '{done}/{total}ページ生成中'
         },
         en: {
-          brandMeta: 'Physical-size tiling · Fully local', helpTitle: 'How to use & notes', close: 'Close', introTitle: 'Split large PDFs and images across ordinary paper', lead: 'Check the finished size, printer margins, and overlap while calculating how many sheets are needed for assembly.', localBadge: 'Fully local processing',
+          brandMeta: 'Physical-size tiling · Fully local', helpTitle: 'How to use & notes', close: 'Close', lead: 'Split a PDF or image into sheets for printing on A4 or other paper sizes.', localBadge: 'Fully local processing',
           pdfPageRangeLabel: 'Select by page range', pdfPageRangeApply: 'Apply', pdfPageRangeHint: 'Example: 1-3, 5. Use ASCII digits, commas and hyphens. Apply replaces the selection.', pdfPageRangeEmpty: 'Enter a page range. Use Clear all to deselect every page.', pdfPageRangeInvalid: 'Use page numbers from 1 to {count} (for example, 1-3, 5), with no empty items or reversed ranges. The selection is unchanged.', pdfPageRangeApplied: '{count} pages selected.',
-          step1: 'STEP 1', sourceTitle: 'File & source size', sourceLead: 'PDF physical size, image pixels/resolution metadata, and SVG dimensions are read automatically.', dropTitle: 'Choose PDF, image, or SVG', dropBody: 'Drop a file here, or click to choose', removeFile: 'Remove file', sourceNote: 'PDF, image, and SVG dimensions are read locally. Images without physical-size metadata should use an explicit finished size.', sourceWidth: 'Source width', sourceHeight: 'Source height', pdfPages: 'PDF pages', pdfBox: 'Page area used', pdfRotation: 'Page rotation', pdfUserUnit: 'PDF unit', pdfOutputPages: 'Output pages', pdfOutputPagesNote: 'Only checked pages are exported. Select a page name to switch the preview on the right.', selectAllPages: 'Select all', clearPages: 'Clear all', pdfPageLabel: 'P{page}', pdfPageMeta: '{width} × {height} mm · {cols} cols × {rows} rows · {count} sheets', imagePixels: 'Image size', imagePhysical: 'Physical size', imagePpi: 'Effective resolution', imageOutput: 'PDF output',
+          step1: 'STEP 1', sourceTitle: 'File & source size', sourceLead: 'File dimensions are read automatically.', dropTitle: 'Choose a PDF or image', dropBody: 'Drop a file here, or click to choose', removeFile: 'Remove file', sourceNote: 'If the image has no print-size information, set the finished size yourself.', sourceWidth: 'Source width', sourceHeight: 'Source height', pdfPages: 'PDF pages', pdfBox: 'Page area used', pdfRotation: 'Page rotation', pdfUserUnit: 'PDF unit', pdfOutputPages: 'Output pages', pdfOutputPagesNote: 'Only checked pages are exported. Select a page name to switch the preview on the right.', selectAllPages: 'Select all', clearPages: 'Clear all', pdfPageLabel: 'P{page}', pdfPageMeta: '{width} × {height} mm · {cols} cols × {rows} rows · {count} sheets', imagePixels: 'Image size', imagePhysical: 'Physical size', imagePpi: 'Effective resolution', imageOutput: 'PDF output',
           step2: 'STEP 2', sizeTitle: 'Finished size', sizeLead: 'Use source size, an explicit size, or a sheet count.', sizeModeLabel: 'Size mode', modeOriginal: 'Keep source size', modeOriginalBody: 'Use the source document physical dimensions as-is.', modeFinished: 'Set finished size', modeFinishedBody: 'Enter the final width and height directly.', modeSheets: 'Set sheet count', modeSheetsBody: 'Derive the maximum finished size from columns × rows.', finishedWidth: 'Finished width', finishedHeight: 'Finished height', lockAspect: 'Lock aspect ratio', sheetCols: 'Across', sheetRows: 'Down', sheetsUnit: 'sheets',
           step3: 'STEP 3', paperTitle: 'Paper & assembly', paperLead: 'Calculate from the printable area instead of assuming edge-to-edge printing.', paperSize: 'Paper size', orientation: 'Orientation', portrait: 'Portrait', landscape: 'Landscape', margin: 'Printer margin', overlap: 'Overlap', calibrationTitle: 'Printer calibration', calibrationBody: 'Print a 100 mm reference and enter the measured X/Y lengths to compensate for printer scaling error.', downloadCalibration: 'Save 100 mm calibration PDF', calibrationPrintNote: 'Print the calibration PDF at “100% / Actual size” and turn off options such as “Fit to page”.', calibrationMeasuredX: 'Measured horizontal 100 mm line', calibrationMeasuredY: 'Measured vertical 100 mm line', calibrationEnabled: 'Apply correction to tiled PDF', calibrationScale: 'Correction X {x}% · Y {y}%', calibrationDownloaded: 'Saved the 100 mm calibration PDF.', assemblyAssist: 'Assembly aids', assemblyAssistBody: 'Use right/bottom trim positions to make overlapping sheets easier to align.', trimLines: 'Trim lines', registrationMarks: 'Registration marks', tileLabels: 'Page IDs', reset: 'Reset settings',
           previewKicker: 'LIVE PREVIEW', previewTitle: 'Tiling preview', previewLead: 'See how each printable sheet covers the finished document, including overlap. Select a tile to inspect one sheet.', previewReady: 'Calculated', previewInvalid: 'Check settings', previewAria: 'Tiling preview', assemblyMapTitle: 'Assembly map', assemblyMapNote: 'Review page IDs and placement at a glance, and optionally append the map to the output PDF.', includeAssemblyMap: 'Append to PDF', assemblyMapAria: 'Assembly map', tilePreviewKicker: 'SHEET PREVIEW', tilePreviewAria: 'Individual sheet preview', tilePreviewImageNote: 'Review the actual image placement, margins, overlap, and trim guides.', tilePreviewPdfNote: 'PDF export keeps vector content intact. This preview renders the corresponding page from the actual generated tiled PDF.', openTilePdf: 'Inspect actual output page', fit: 'Fit', zoomOut: 'Zoom out', zoomIn: 'Zoom in',
@@ -3047,6 +3046,8 @@ Q
         $('#exportPdfButton').disabled = !ready;
         $('#exportFilename').disabled = exportInProgress;
         $('#sourceFile').disabled = exportInProgress;
+        $('#fileFallbackButton').disabled = exportInProgress;
+        $('#fileFallbackInput').disabled = exportInProgress;
         $('#removeFileButton').disabled = exportInProgress;
         syncPdfPageControls();
         const lockSource = Boolean(pdfSource || imageSource?.physicalKnown);
@@ -3177,8 +3178,8 @@ Q
       const helpDialog = $('#helpDialog'); $('#helpButton').addEventListener('click', () => helpDialog.showModal()); $('#closeHelpButton').addEventListener('click', () => helpDialog.close()); helpDialog.addEventListener('cancel', () => {}); helpDialog.addEventListener('click', event => {if(event.target!==helpDialog)return; const rect = helpDialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) helpDialog.close(); });
 
       $('#sourceFile').addEventListener('change', event => { if (!exportInProgress) return selectFile(event.target.files?.[0]); });
-      $('#fileFallbackButton').addEventListener('click', () => $('#fileFallbackInput').click());
-      $('#fileFallbackInput').addEventListener('change', event => { if (!exportInProgress) return selectFile(event.target.files?.[0]); });
+      $('#fileFallbackButton').addEventListener('click', () => { if (!exportInProgress) $('#fileFallbackInput').click(); });
+      $('#fileFallbackInput').addEventListener('change', event => { const file=event.target.files?.[0]; event.target.value=''; if (!exportInProgress) return selectFile(file); });
       const dropZone = $('#dropZone');
       ['dragenter', 'dragover'].forEach(type => dropZone.addEventListener(type, event => { event.preventDefault(); if (!exportInProgress) dropZone.classList.add('dragging'); }));
       ['dragleave', 'drop'].forEach(type => dropZone.addEventListener(type, event => { event.preventDefault(); dropZone.classList.remove('dragging'); }));

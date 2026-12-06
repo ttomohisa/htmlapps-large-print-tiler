@@ -63,7 +63,19 @@ async function main() {
             assert.equal(await page.locator('html').getAttribute('lang'),language,label+': repeated language toggles');
             for(const id of ['buildVersion','builtAt','footerVersion']){assert.equal(await page.locator('#'+id).count(),1,label+': unique metadata after toggles');assert.ok(!['','—','-'].includes((await page.locator('#'+id).textContent()).trim()),label+': populated metadata after toggles');}
             assert.equal(await page.locator('[data-i18n="localBadge"]').textContent(), language === 'en' ? 'Fully local processing' : '完全ローカル処理', label);
-            assert.ok(await page.locator('.local-badge').evaluate(el => {
+            const compact = width <= 767;
+            assert.equal(await page.locator('.local-badge').isVisible(), !compact, label + ': desktop-only badge');
+            assert.equal(await page.locator('#dropZone #fileFallbackButton').isVisible(), compact, label + ': compact fallback inside drop area');
+            assert.equal(await page.locator('#dropZone .drop-body').isVisible(), !compact, label + ': desktop drop instructions');
+            assert.equal(await page.locator('.page-intro h1').count(), 0, label + ': no redundant hero heading');
+            assert.equal(await page.locator('#dropTitleText').textContent(), language === 'ja' ? 'PDF・画像を選択' : 'Choose a PDF or image', label);
+            assert.match(await page.locator('#dropZone .drop-formats').textContent(), /SVG/);
+            if(compact) {
+              assert.equal(await page.locator('.brand-meta').isVisible(), false, label + ': compact header meta hidden');
+              const button=await page.locator('#fileFallbackButton').boundingBox(), drop=await page.locator('#dropZone').boundingBox();
+              assert.ok(button && drop && button.height >= 44 && button.x >= drop.x && button.x+button.width <= drop.x+drop.width && button.y>=drop.y && button.y+button.height<=drop.y+drop.height, label + ': fallback tap target inside drop area');
+            }
+            if(!compact) assert.ok(await page.locator('.local-badge').evaluate(el => {
               const box = el.getBoundingClientRect();
               const range = document.createRange();
               range.selectNodeContents(el.querySelector('[data-i18n="localBadge"]'));
