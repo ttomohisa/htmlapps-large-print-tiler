@@ -627,18 +627,19 @@
       box-shadow: var(--shadow-md);
     }
     dialog::backdrop { background: rgba(15, 17, 14, .52); backdrop-filter: blur(4px); }
+    #helpDialog { width:min(560px, calc(100% - 28px)); }
     #helpDialog[open] { display: flex; flex-direction: column; max-height: calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
     .dialog-header { display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
     .dialog-header h2 { margin: 0; font-size: 17px; }
     .dialog-body { min-height: 0; flex: 1 1 auto; padding: 20px 20px calc(28px + env(safe-area-inset-bottom)); overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-    #helpDialog .help-steps { display:grid; gap:12px; margin:0; padding:0; list-style:none; counter-reset:help-step; }
-    #helpDialog .help-steps li { position:relative; padding:0 0 12px 40px; border-bottom:1px solid var(--line); counter-increment:help-step; }
-    #helpDialog .help-steps li::before { content:counter(help-step) / ""; position:absolute; top:0; left:0; display:grid; place-items:center; width:27px; height:27px; border-radius:8px; color:var(--accent); background:var(--accent-soft); font-size:13px; font-weight:720; }
-    #helpDialog h3 { margin:0; color:var(--text); font-size:14px; line-height:1.55; }
+    #helpDialog .help-steps { margin:0; padding-left:1.5em; }
+    #helpDialog .help-steps li { padding-left:4px; }
+    #helpDialog .help-steps li + li { margin-top:13px; }
+    #helpDialog .help-steps li::marker { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+    #helpDialog h3 { margin:0; color:var(--text); font-size:14px; line-height:1.5; }
     #helpDialog :is(.help-steps, .help-print, .help-footnotes) p { margin:3px 0 0; color:var(--muted); font-size:13px; line-height:1.65; }
-    #helpDialog .help-print { margin-top:14px; padding:10px 12px; border-radius:10px; border-left:3px solid var(--accent); background:var(--accent-soft); }
-    #helpDialog .help-print p { color:var(--text); }
-    #helpDialog .help-footnotes { margin-top:12px; }
+    #helpDialog .help-print { margin-top:17px; padding-top:13px; border-top:1px solid var(--line); }
+    #helpDialog .help-footnotes { margin-top:13px; }
     #helpDialog .help-phone { display:none; }
     .app-confirm-dialog { width: min(420px, calc(100% - 24px)); max-width: 100%; }
     .app-confirm-dialog[open] { display: flex; flex-direction: column; }
@@ -1116,7 +1117,7 @@
     <div class="dialog-header"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" id="closeHelpButton" type="button" data-i18n-title="close" data-i18n-aria-label="close" title="閉じる" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div>
     <div class="dialog-body">
       <!-- APP:HELP:BEGIN -->
-      <ol class="help-steps" role="list">
+      <ol class="help-steps">
         <li><h3 data-i18n="helpStepPick">ファイルを選ぶ</h3><p data-i18n="helpPageRange">PDFの一部だけを印刷する場合は「出力ページ」を開き、ページを選びます。「1-3, 5」のように範囲でも指定できます。</p></li>
         <li><h3 data-i18n="helpStepSettings">サイズと用紙を決める</h3><p data-i18n="helpSizeBody">元の大きさで印刷するなら「原寸」を選びます。大きさを変える場合は「サイズ指定」、使う紙の枚数から決める場合は「枚数指定」を選びます。</p></li>
         <li><h3 data-i18n="helpStepSave">分割を確認して保存する</h3><p class="help-pc" data-i18n="helpSaveDesktop">右のプレビューで分割位置と必要枚数を確認し、「分割PDFを保存」を押します。</p><p class="help-phone" data-i18n="helpSaveMobile">画面下の「プレビューを見る」で分割位置と必要枚数を確認し、「PDF保存」を押します。</p></li>
