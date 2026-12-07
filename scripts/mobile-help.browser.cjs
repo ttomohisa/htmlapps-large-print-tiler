@@ -71,10 +71,14 @@ async function auditHeader(page, label) {
 }
 
 
-function smallPdf(pageCount) {
+function smallPdf(pageCount, cropped = false) {
  const objects=['<< /Type /Catalog /Pages 2 0 R >>', ''];
  const kids=[];
- for(let i=0;i<pageCount;i++){const page=objects.length+1, stream=page+1;kids.push(page+' 0 R');objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 150] /Resources << >> /Contents '+stream+' 0 R >>','<< /Length 5 >>\nstream\nq Q \nendstream');}
+ for(let i=0;i<pageCount;i++){
+  const page=objects.length+1, stream=page+1;kids.push(page+' 0 R');
+  const content=cropped?'1 0 0 rg 0 0 100 150 re f 0 0 1 rg 20 25 60 100 re f\n':'q Q \n';
+  objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 150] '+(cropped?'/CropBox [20 25 80 125] ':'')+'/Resources << >> /Contents '+stream+' 0 R >>','<< /Length '+content.length+' >>\nstream\n'+content+'endstream');
+ }
  objects[1]='<< /Type /Pages /Count '+pageCount+' /Kids ['+kids.join(' ')+'] >>';
  let pdf='%PDF-1.4\n'; const offsets=objects.map((body,i)=>{const offset=pdf.length;pdf+=(i+1)+' 0 obj\n'+body+'\nendobj\n';return offset;});
  const xref=pdf.length;pdf+='xref\n0 '+(objects.length+1)+'\n0000000000 65535 f \n'+offsets.map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+(objects.length+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';return Buffer.from(pdf);
@@ -93,6 +97,23 @@ async function verifyPdfSummary(page) {
  await page.locator('#selectAllPdfPages').click();assert.ok(await page.locator('#mobileExportButton').isEnabled());
  await page.locator('#includeAssemblyMap').uncheck();assert.match(await page.locator('#summaryOutput').textContent(),/組み立て図 0ページ · PDF合計 2ページ/);
  await page.locator('#removeFileButton').click();assert.ok(await page.locator('#dropZone .drop-formats').isVisible());assert.ok(await page.locator('#previewEmptyNote').isVisible());
+}
+
+async function verifyCropPreview(page) {
+ await page.locator('#sourceFile').setInputFiles({name:'cropped.pdf',mimeType:'application/pdf',buffer:smallPdf(1,true)});
+ await page.waitForFunction(()=>document.querySelector('#pdfPreviewCanvas').dataset.renderState==='ready');
+ const colors=await page.locator('#pdfPreviewCanvas').evaluate(canvas=>{
+  const rgba=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+  let red=0,blue=0;
+  for(let i=0;i<rgba.length;i+=4){
+   if(rgba[i+3]!==255)continue;
+   if(rgba[i]>245&&rgba[i+1]<10&&rgba[i+2]<10)red++;
+   if(rgba[i]<10&&rgba[i+1]<10&&rgba[i+2]>245)blue++;
+  }
+  return {red,blue};
+ });
+ assert.equal(colors.red,0,'paint outside CropBox is excluded from preview');
+ assert.ok(colors.blue>1000,'visible page content still renders');
 }
 
 async function main() {
@@ -118,6 +139,7 @@ async function main() {
             assert.equal(await page.locator('html').getAttribute('lang'),language,label+': repeated language toggles');
             for(const id of ['buildVersion','builtAt','footerVersion']){assert.equal(await page.locator('#'+id).count(),1,label+': unique metadata after toggles');assert.ok(!['','—','-'].includes((await page.locator('#'+id).textContent()).trim()),label+': populated metadata after toggles');}
             assert.equal(await page.locator('[data-i18n="localBadge"]').textContent(), language === 'en' ? 'Fully local processing' : '完全ローカル処理', label);
+            assert.equal(await page.locator('#showTileLabels').isChecked(), false, label + ': page IDs default off');
             const compact = width <= 767;
             assert.equal(await page.locator('.local-badge').isVisible(), !compact, label + ': desktop-only badge');
             assert.equal(await page.locator('#dropZone #fileFallbackButton').isVisible(), compact, label + ': compact fallback inside drop area');
@@ -207,7 +229,7 @@ async function main() {
             await page.mouse.click(2, 1);
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': backdrop');
             if(file!=='large-print-tiler.html' && language==='ja' && width===360) await smoke(page,results,file);
-            if(file==='dist/index.html'&&language==='ja'&&width===360) await verifyPdfSummary(page);
+            if(file==='dist/index.html'&&language==='ja'&&width===360){await verifyPdfSummary(page);await verifyCropPreview(page);}
             assert.deepEqual(errors, [], label + ': console errors');
             assert.deepEqual(requests, [], label + ': external runtime requests');
             console.log('PASS ' + label);

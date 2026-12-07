@@ -61,7 +61,7 @@ Python and Node.js are not required for the normal build. The builder uses Windo
 1. Choose a PDF, PNG, JPEG, WebP, or SVG file. Multi-page PDFs let you choose which source pages will be included.
 2. Select **Source size**, **Finished size**, or **Sheet count** as the sizing mode.
 3. Choose the paper size, orientation, printer margin, and overlap.
-4. Check the live tiling preview. Enable trim lines, registration marks, or page IDs when they are useful for assembly.
+4. Check the live tiling preview. Toggle trim lines and registration marks as needed. Page IDs are off by default.
 5. For raster images, review the effective PPI shown for the selected finished size.
 6. Select a tile to inspect the actual generated sheet preview. For PDFs, the sheet preview is rendered from the generated tiled PDF itself.
 7. Optionally add an assembly map, confirm the output filename, and save the tiled PDF. Generation progress is shown and can be cancelled.

@@ -2,6 +2,9 @@
 
 ## [1.0.4] - Unreleased
 
+- Refine the selected-file icon and keep PDF content outside the visible page bounds out of the main preview.
+- Turn page IDs off by default without changing saved settings.
+
 - Streamline file selection, source details, size mode selection, printer calibration and assembly options. Emphasize print sheet totals and separate map/PDF page counts, label estimates, collapse map and filename editing, and show mobile export validation messages.
 
 - Remove decorative step and preview kickers, and simplify panel heading spacing.

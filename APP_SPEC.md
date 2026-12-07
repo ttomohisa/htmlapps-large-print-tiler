@@ -24,7 +24,7 @@ Stable-release requirements:
 - Keep PDF multi-page include/exclude, original source-page numbering, fresh-PDF rebuild, filename editing, progress, and cancellation.
 - Keep PNG / JPEG / WebP / SVG input, physical-size handling, effective PPI guidance, and raster/SVG tiled-PDF export.
 - Keep 100 mm printer calibration with independent X/Y correction.
-- Keep trim lines, registration marks, page IDs, overlap visualization, and assembly maps.
+- Keep trim lines, registration marks, page IDs, overlap visualization, and assembly maps. Page IDs are off by default; saved settings are preserved.
 - Keep desktop and 390 px mobile layouts free of horizontal overflow and fixed-UI overlap.
 - Keep Japanese / English switching, long-filename handling, empty/error/success/cancel states, and destructive reset confirmation.
 - Sheet Preview must close with the close button, Escape, or a click on the backdrop; interactions inside the dialog must not close it.
@@ -231,7 +231,7 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 ### Output safety (v1.0.4)
 
 - Output is limited to 2,000 pages including assembly maps. Reduce overlap or finished size, or select fewer source pages if the limit is reached.
-- PDF input is limited to 100 MiB and 2,000 source pages. The reader follows active xref entries and rejects unsupported structures rather than recovering from obsolete objects. Both the printable rectangle and the original page's visible area are clipped. Annotations, filled form appearances and stamps are not carried over; flatten these into the source page content first if needed.
+- PDF input is limited to 100 MiB and 2,000 source pages. The reader follows active xref entries and rejects unsupported structures rather than recovering from obsolete objects. Both the printable rectangle and the original page's visible area are clipped on export; the main PDF preview also clips to the visible page bounds. Annotations, filled form appearances and stamps are not carried over; flatten these into the source page content first if needed.
 - With aspect lock enabled, each page uses the specified finished width and its own source aspect ratio. With the lock off, the specified width and height are applied directly.
 - JPEG density can be read from JFIF or EXIF; EXIF orientation is considered. Image files are limited to 100 MiB. Raster images are limited to 24 megapixels and 16,384 pixels per side; device memory can impose a lower limit. SVG is rasterized at a target of 150 PPI, limited to 8,192 pixels per side and 24 megapixels; the estimated output PPI is shown.
 
