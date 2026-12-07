@@ -27,7 +27,12 @@ async function prepareApp(page,width,label){
  assert.equal(await page.locator('#previewEmptyNote').isVisible(),false,label+': estimate note gone');
  assert.equal(await page.locator('#exportFilenameSummary').textContent(),'synthetic-tiled.pdf');
  if(width===360||width===1360){
-   await page.locator('#sourceDetails > summary').click(); assert.ok(await page.locator('#imageMeta').isVisible()); await page.locator('#sourceDetails > summary').click();
+   await page.locator('#sourceDetails > summary').click();
+ assert.ok(await page.locator('.file-icon').evaluate(tile=>{
+   const svg=tile.querySelector('svg'), r=tile.getBoundingClientRect(), g=svg.getBoundingClientRect();
+   return Math.abs((r.x+r.width/2)-(g.x+g.width/2))<=.5&&Math.abs((r.y+r.height/2)-(g.y+g.height/2))<=.5;
+ }),label+': selected-file pictogram centered in its background');
+ assert.ok(await page.locator('#imageMeta').isVisible()); await page.locator('#sourceDetails > summary').click();
    await page.locator('#assemblyMapDisclosure > summary').click(); assert.ok(await page.locator('#assemblyMapPreview').isVisible()); await page.locator('#assemblyMapDisclosure > summary').click();
    await page.locator('label.mode-option:has(input[value="finished"])').click(); assert.ok(await page.locator('#finishedFields').isVisible());
    await page.locator('label.mode-option:has(input[value="sheets"])').click(); assert.ok(await page.locator('#sheetFields').isVisible());
@@ -140,6 +145,21 @@ async function main() {
             for(const id of ['buildVersion','builtAt','footerVersion']){assert.equal(await page.locator('#'+id).count(),1,label+': unique metadata after toggles');assert.ok(!['','—','-'].includes((await page.locator('#'+id).textContent()).trim()),label+': populated metadata after toggles');}
             assert.equal(await page.locator('[data-i18n="localBadge"]').textContent(), language === 'en' ? 'Fully local processing' : '完全ローカル処理', label);
             assert.equal(await page.locator('#showTileLabels').isChecked(), false, label + ': page IDs default off');
+            const assist = page.locator('.assembly-check');
+            assert.equal(await assist.count(), 3, label + ': three assembly controls');
+            for(const row of await assist.all()){
+              assert.ok(await row.evaluate(el=>{
+                const r=el.getBoundingClientRect(), icon=el.querySelector('svg').getBoundingClientRect();
+                const check=el.querySelector('input').getBoundingClientRect();
+                const middle=x=>x.top+x.height/2;
+                return r.height>=44&&Math.abs(middle(icon)-middle(r))<=1&&Math.abs(middle(check)-middle(r))<=1&&r.right-check.right<=4;
+              }), label + ': centered row icons and end-aligned touch controls');
+            }
+            if(file==='dist/index.html'&&language==='ja'&&width===360){
+              const label=assist.last().locator('span');
+              await label.click(); assert.ok(await page.locator('#showTileLabels').isChecked());
+              await label.click(); assert.ok(!await page.locator('#showTileLabels').isChecked());
+            }
             const compact = width <= 767;
             assert.equal(await page.locator('.local-badge').isVisible(), !compact, label + ': desktop-only badge');
             assert.equal(await page.locator('#dropZone #fileFallbackButton').isVisible(), compact, label + ': compact fallback inside drop area');

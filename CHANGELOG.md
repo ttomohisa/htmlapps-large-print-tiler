@@ -2,6 +2,8 @@
 
 ## [1.0.4] - Unreleased
 
+- Center the selected-file and assembly icons, and tighten the assembly controls without shrinking their tap targets.
+
 - Refine the selected-file icon and keep PDF content outside the visible page bounds out of the main preview.
 - Turn page IDs off by default without changing saved settings.
 - Keep assembly guides inside the printable area without changing the tile dimensions or seam positions.
