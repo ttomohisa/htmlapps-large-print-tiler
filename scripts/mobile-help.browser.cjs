@@ -166,7 +166,13 @@ async function verifyPdfSummary(page) {
 
 async function verifyCropPreview(page) {
  await page.locator('#sourceFile').setInputFiles({name:'cropped.pdf',mimeType:'application/pdf',buffer:smallPdf(1,true)});
- await page.waitForFunction(()=>document.querySelector('#pdfPreviewCanvas').dataset.renderState==='ready');
+ // The previous PDF can leave a stale ready flag on the cleared canvas.
+ // Wait for pixels from the newly selected file before checking CropBox boundaries.
+ await page.waitForFunction(() => {
+  const canvas = document.querySelector('#pdfPreviewCanvas');
+  if (canvas.hidden || canvas.dataset.renderState !== 'ready') return false;
+  return canvas.getContext('2d').getImageData(canvas.width >> 1, canvas.height >> 1, 1, 1).data[3] > 0;
+ });
  const colors=await page.locator('#pdfPreviewCanvas').evaluate(canvas=>{
   const rgba=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
   let red=0,blue=0;
