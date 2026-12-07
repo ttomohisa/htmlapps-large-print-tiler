@@ -2,6 +2,8 @@
 
 ## [1.0.4] - Unreleased
 
+- Fold away the PDF page picker until needed, keep one mobile save button, and add a shortcut back to paper settings.
+
 - Center the selected-file and assembly icons, and tighten the assembly controls without shrinking their tap targets.
 
 - Refine the selected-file icon and keep PDF content outside the visible page bounds out of the main preview.

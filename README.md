@@ -58,6 +58,8 @@ Python and Node.js are not required for the normal build. The builder uses Windo
 
 ## Usage
 
+Open **Output pages** when you want to print only part of a PDF. On a phone, use the bottom bar to preview or save, and **Back to paper settings** to adjust the paper or margins.
+
 1. Choose a PDF, PNG, JPEG, WebP, or SVG file. Multi-page PDFs let you choose which source pages will be included.
 2. Select **Source size**, **Finished size**, or **Sheet count** as the sizing mode.
 3. Choose the paper size, orientation, printer margin, and overlap.

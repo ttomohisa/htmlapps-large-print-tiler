@@ -248,6 +248,8 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 
 ## v1.0.4 — Print-workflow UI
 
+- Collapse the PDF page picker by default while showing the selected count. On narrow screens, keep only one save button once a source is ready, and allow direct navigation between preview and paper settings.
+
 - Keep drag/drop and both file pickers; selected files switch the same drop area to a compact replace/remove card. Show source dimensions, page count, and image PPI; put technical metadata in a disclosure and hide redundant locked size inputs. Keep manual dimensions for estimates and sources without physical-size metadata.
 - Use three native radio-based segmented size modes, with only the active mode fields visible. Keep one-page selection hidden unless that page is deselected. Display no correction when printer calibration is disabled and use SVG guide illustrations.
 - Show selected-source tile totals and separate assembly map/PDF page counts; keep the active page dimensions/grid clear. Explicitly label no-source layout as an estimate, keep calculation functional, and prevent saving without a source. Collapse the map preview independently of its include checkbox; display the automatically assigned filename and allow editing by disclosure. Keep the detailed calculation and vector/raster explanation in Help.

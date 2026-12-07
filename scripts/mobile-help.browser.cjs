@@ -96,6 +96,15 @@ async function verifyPdfSummary(page) {
   assert.equal(await page.locator('#summarySheets').textContent(),n+'枚');
   assert.equal(await page.locator('#summaryOutput').textContent(),'組み立て図 '+n+'ページ · PDF合計 '+(n*2)+'ページ');
  }
+ assert.equal(await page.locator('#pdfPageSelection').getAttribute('open'),null,'page list starts collapsed');
+ assert.equal(await page.locator('#pdfSelectedPagesValue').textContent(),'2 / 2');
+ await page.locator('#pdfPageSelection > summary').click();
+ assert.ok(await page.locator('#pdfPageRange').isVisible());
+ await page.locator('#mobilePreviewButton').click();
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'previewTitle');
+ assert.equal(await page.locator('#exportPdfButton').isVisible(),false,'no duplicate mobile save control');
+ await page.locator('#backToPaper').click();
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'paperTitle');
  await page.locator('#clearPdfPages').click();
  assert.ok(await page.locator('#mobileExportButton').isDisabled());
  assert.match(await page.locator('#mobileActionReason').textContent(),/1ページ以上/);
