@@ -48,6 +48,57 @@ async function prepareApp(page,width,label){
  assert.equal(await page.locator('#mobileActionBar').isVisible(),width<=930,label+': ready Preview/Save bar preserved');
  if(width<=930) assert.ok(await page.locator('#mobileActionBar').evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1;}),label+': functional bar fits viewport');
 }
+async function auditDesktopWorkflow(page, label, downloadPdf) {
+ const original = page.viewportSize();
+ const sample = '<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297"><rect width="420" height="297" fill="#16624f"/></svg>';
+ await page.locator('#sourceFile').setInputFiles({ name: 'a3-poster.svg', mimeType: 'image/svg+xml', buffer: Buffer.from(sample) });
+ await page.waitForFunction(() => !document.querySelector('#desktopExportButton').disabled);
+ for (const [width, height] of [[1440, 900], [1366, 768], [1024, 600]]) {
+   await page.setViewportSize({ width, height });
+   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+   const save = page.locator('#desktopExportButton');
+   const fit = () => page.waitForFunction(() => {
+     const box = selector => document.querySelector(selector).getBoundingClientRect();
+     const save = box('#desktopExportButton'), surface = box('.preview-surface'), stage = box('.preview-stage');
+     return save.top >= box('header').bottom - 1 && save.bottom <= innerHeight + 1 &&
+       stage.bottom <= innerHeight + 1 && surface.top >= stage.top - 1 && surface.bottom <= stage.bottom + 1 &&
+       surface.left >= stage.left - 1 && surface.right <= stage.right + 1 &&
+       Math.abs(surface.width / surface.height - 10 / 7) < .015;
+   }, undefined, { timeout: 3000 });
+   assert.ok(await fit(), label + ': save and undistorted preview initially fit at ' + width);
+   await page.locator('#margin').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+   assert.ok(await fit(), label + ': save and preview stay available while adjusting margins at ' + width);
+   assert.ok(await save.isEnabled());
+   assert.ok(!(await page.locator('#exportPdfButton').isVisible()), label + ': no duplicate desktop save');
+   assert.match(await page.locator('#desktopPrintSummary').innerText(), /A4.+(?:枚|sheets)/);
+   const oldOverlap = await page.locator('#summaryOverlap').innerText();
+   await page.locator('#overlap').fill('12');
+   await page.locator('#overlap').blur();
+   assert.notEqual(await page.locator('#summaryOverlap').innerText(), oldOverlap);
+   await page.locator('#overlap').fill('10');
+   await page.locator('#overlap').blur();
+   const tile = page.locator('#tilingPreview .tile-hit').first();
+   const tileBounds = await tile.boundingBox();
+   await tile.click({ position: { x: tileBounds.width * .2, y: tileBounds.height * .2 } });
+   await page.locator('#tilePreviewDialog').waitFor({ state: 'visible', timeout: 2500 });
+   await page.keyboard.press('Escape');
+ }
+ await page.setViewportSize(original);
+ if (downloadPdf) {
+   await page.locator('#exportFilenameDetails > summary').click();
+   await page.locator('#exportFilename').fill('desktop-tiler');
+   await page.locator('#exportFilenameDetails > summary').click();
+   const pending = page.waitForEvent('download', { timeout: 40000 });
+   await page.locator('#desktopExportButton').focus();
+   await page.keyboard.press('Enter');
+   const download = await pending;
+   assert.equal(download.suggestedFilename(), 'desktop-tiler.pdf');
+   const bytes = fs.readFileSync(await download.path());
+   assert.equal(bytes.subarray(0, 5).toString(), '%PDF-');
+   assert.match(bytes.toString('latin1'), /\/Type\s*\/Page\b/);
+ }
+}
+
 async function smoke(page,results,file){
  await page.locator('#exportFilenameDetails > summary').click();
  await page.locator('#exportFilename').fill('mobile-help-tiler');
@@ -195,6 +246,8 @@ async function main() {
             assert.equal(await page.locator('main #buildVersion').count(), 0, label);
             assert.equal(await page.locator('footer').isVisible(), width > 930, label);
             await prepareApp(page, width, label);
+            assert.equal(await page.locator('#desktopExportButton').isVisible(), width > 930, label + ': desktop toolbar breakpoint');
+            if (file === 'dist/index.html' && width === 1360) await auditDesktopWorkflow(page, label, language === 'ja');
 
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), label + ': page width');
 

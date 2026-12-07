@@ -20,6 +20,8 @@ The header uses EN to switch to English and JA to switch to Japanese. It shows t
 
 ## Features
 
+On desktop, check the paper and sheet count above the preview, adjust settings alongside it, and save the PDF from the same toolbar.
+
 - **Tile by real-world size** — Keep a source PDF's physical size, enter a finished width/height, or derive the finished size from a requested sheet count.
 - **Use ordinary paper** — A4, A3, and Letter are supported in portrait or landscape, with configurable printer margins and overlap.
 - **Keep PDF content as PDF** — Supported PDF pages are tiled without rasterizing their page content, preserving text and vector graphics in the generated PDF.

@@ -2,6 +2,8 @@
 
 ## [1.0.4] - Unreleased
 
+- Keep the desktop preview in view while adjusting paper settings, with the sheet count and PDF save action above it.
+
 - Fold away the PDF page picker until needed, keep one mobile save button, and add a shortcut back to paper settings.
 
 - Center the selected-file and assembly icons, and tighten the assembly controls without shrinking their tap targets.

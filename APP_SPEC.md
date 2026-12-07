@@ -248,6 +248,8 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 
 ## v1.0.4 — Print-workflow UI
 
+- On desktop, show the paper, orientation, tile count and Save above a height-fitted preview. Keep the layout visible while changing paper settings; filename and assembly map details remain available below.
+
 - Collapse the PDF page picker by default while showing the selected count. On narrow screens, keep only one save button once a source is ready, and allow direct navigation between preview and paper settings.
 
 - Keep drag/drop and both file pickers; selected files switch the same drop area to a compact replace/remove card. Show source dimensions, page count, and image PPI; put technical metadata in a disclosure and hide redundant locked size inputs. Keep manual dimensions for estimates and sources without physical-size metadata.

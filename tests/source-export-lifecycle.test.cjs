@@ -40,7 +40,7 @@ function harness() {
   const nodes = new Map(), listeners = new Map(), downloads = [], toasts = [], errors = [];
   let undo, gate = null, frameGate = null, confirm = null;
   const node = selector => {
-    if (!nodes.has(selector)) nodes.set(selector, { value: '', max: 1, hidden: true, disabled: false, textContent: '', setAttribute(name,value) { this[name]=value; }, querySelectorAll() { return []; }, classList: {add(){},remove(){}}, addEventListener(type, fn) { const key = `${selector}:${type}`; listeners.set(key, [...(listeners.get(key) || []), fn]); } });
+    if (!nodes.has(selector)) nodes.set(selector, { value: '', max: 1, hidden: true, disabled: false, textContent: '', setAttribute(name,value) { this[name]=value; }, querySelectorAll() { return []; }, querySelector(part) { return node(selector + ' ' + part); }, style: {}, classList: {add(){},remove(){},toggle(){}}, addEventListener(type, fn) { const key = `${selector}:${type}`; listeners.set(key, [...(listeners.get(key) || []), fn]); } });
     return nodes.get(selector);
   };
   const context = vm.createContext({
@@ -68,7 +68,7 @@ function harness() {
     return next ? tail.slice(0, next.index) : tail;
   };
   run(html.slice(html.indexOf('      const paperPresets'), html.indexOf('      let language')));
-  for (const name of ['safeNumber','clamp','getPaperSize','getActivePdfPage','currentSourceDimensions','getCalibrationFactors','calculateLayoutForDimensions','calculateLayout','calculateLayoutForPdfPage','getSelectedPdfPageIndexes','buildPdfExportPlan','pdfPageId','tileId','sanitizeFilenameBase','setDefaultExportFilename','resetExportProgress','setExportProgress','updateExportState','isSupportedFile','applyParsedSourceSize','isSvgFile','parsePngMetadata','parseJpegMetadata','parseCssLengthMm','parseImageSource','assemblyGuideSegments','tileOverlayCommands','setNumericState','deflateBytes','rasterizeSource','binaryObject','buildTiledImagePdf','assemblyMapPdfCommands','pdfEscapeText','selectFile','removeFile']) run(extract(name));
+  for (const name of ['safeNumber','clamp','getPaperSize','getActivePdfPage','currentSourceDimensions','getCalibrationFactors','calculateLayoutForDimensions','calculateLayout','calculateLayoutForPdfPage','getSelectedPdfPageIndexes','buildPdfExportPlan','pdfPageId','tileId','sanitizeFilenameBase','setDefaultExportFilename','resetExportProgress','setExportProgress','syncDesktopExportButton','updateExportState','isSupportedFile','applyParsedSourceSize','isSvgFile','parsePngMetadata','parseJpegMetadata','parseCssLengthMm','parseImageSource','assemblyGuideSegments','tileOverlayCommands','setNumericState','deflateBytes','rasterizeSource','binaryObject','buildTiledImagePdf','assemblyMapPdfCommands','pdfEscapeText','selectFile','removeFile']) run(extract(name));
   // Lifecycle helpers, when present, are exercised through the actual handlers.
   for (const name of ['invalidateExport','ownsExport','parsePdfPageRange','clearPdfPageRange','syncPdfPageControls','applyPdfPageRange']) if (html.includes(`function ${name}(`)) run(extract(name));
   run(html.slice(html.indexOf('      function isPdfFile'), html.indexOf('      function buildCalibrationPdf')));
