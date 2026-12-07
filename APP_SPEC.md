@@ -238,7 +238,7 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 
 ## v1.0.4 — Shared app information and footer
 
-- The header has no version badge; retain the app name and language/help actions.
+- The header has no version badge; retain the app name and language/help actions. The subtitle describes printing large artwork across sheets; the separate local-processing badge is unchanged.
 - The final disclosure in Help is About this app / アプリ情報, with version, MIT license, UTC build timestamp, full MIT text and separate PDF.js Apache 2.0 notices/license text. No runtime network dependency is added.
 - Desktop footer aligns to the header container, shows the version and MIT License on the left and the repository link on the right. Hide it at the existing 930px mobile-workflow breakpoint without affecting Preview/Save controls.
 

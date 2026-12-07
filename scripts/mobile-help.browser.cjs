@@ -220,6 +220,7 @@ async function main() {
               await label.click(); assert.ok(await page.locator('#showTileLabels').isChecked());
               await label.click(); assert.ok(!await page.locator('#showTileLabels').isChecked());
             }
+            assert.equal(await page.locator('.brand-meta').textContent(), language === 'en' ? 'Actual-size tiling · Print across sheets' : '実寸分割 · 大判を手持ちの用紙に', label + ': product subtitle');
             const compact = width <= 767;
             assert.equal(await page.locator('.local-badge').isVisible(), !compact, label + ': desktop-only badge');
             assert.equal(await page.locator('#dropZone #fileFallbackButton').isVisible(), compact, label + ': compact fallback inside drop area');
