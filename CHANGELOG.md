@@ -1,33 +1,38 @@
 # Changelog
 
+## [1.0.4] - Unreleased
+
+### Print and preview
+
+- Fix PDF preview and export clipping, including rotated pages and indirect page boxes. Follow active PDF references and reject PDFs with unsupported structures.
+- Keep trim and registration marks inside the printable area. Page IDs are off by default; saved settings are unchanged.
+- Bound input and output sizes, preserve per-page aspect ratios, and read JPEG density and orientation from embedded metadata.
+
+### Desktop and mobile
+
+- Put paper, sheet count and Save above the height-fitted desktop preview.
+- Keep one mobile Save button and add a shortcut back to paper settings. Collapse the PDF page picker and assembly map until needed.
+- Simplify source selection, size settings and assembly controls. Show the actual PDF page count separately from the print sheet count.
+- Replace the header version with a short product subtitle. Help shows three steps and actual-size printing guidance, with version, build date and licenses under About this app.
+- Refresh both README screenshots and fix the links for offline downloads.
+
+### Reliability and upkeep
+
+- Validate page ranges before applying them; export each selected page once in its original order.
+- Guard file replacement, Undo, Reset and cancellation against stale reads and saves. Re-read an unfinished source after Undo.
+- Check built variants in CI, including offline export and desktop/mobile Help.
+- Publish new versions from main as a GitHub Release with both HTML variants, a ZIP and SHA-256 checksums.
+
 ## 1.0.3 - 2026-10-27
 
 - Keep the header version badge visible at narrow widths by truncating only the app title.
 - Remove redundant language-switching instructions from Japanese and English Help.
-
-
-## Unreleased
-
-- Hide the informational page footer at the existing smartphone breakpoint and move the unchanged build information to the end of Help. Preserve native disclosure and dialog dismissal.
-
-- Clarify Japanese and English help by removing internal layout, implementation, and audit commentary while preserving usage guidance and cautions.
 
 ## 1.0.2 — 2026-10-10
 
 - Keep short Reset confirmation content scrollable beneath a visible header and pause background scrolling for native dialogs.
 - Preserve the sheet preview when zoom/Fit controls are activated from the keyboard.
 - Add dialog layout, keyboard-click, and unchanged local-processing shield regression coverage.
-
-## Unreleased
-
-- Select PDF output pages with one-based comma-separated page ranges, atomic validation, source-order deduplication, and localized field errors; keep range drafts and preview selection independent.
-- Lock all source-page controls during export and resynchronize ignored/queued changes on success, cancellation, and failure so visible checkboxes match the next PDF export.
-- Add source-level range/IME/draft/export regressions with real synthetic vector PDFs, including unsafe endpoints and repeated overlapping ranges.
-
-- Tie each export to its source generation and captured filename; prevent replaced/removed sources and stale callbacks from producing mislabeled PDFs or changing newer progress.
-- Pause file selection/removal and numeric layout changes during export; prevent duplicate saves and stale Reset confirmations from interrupting newer work.
-- Re-read incomplete sources on Undo, while preserving filename and existing loaded-source page selections.
-- Add browser-free source/export lifecycle regressions and run them against source, standalone, and the tracked root release in CI.
 
 ## 1.0.1 — 2026-10-06
 

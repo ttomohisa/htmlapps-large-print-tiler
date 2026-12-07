@@ -61,13 +61,12 @@ function assertHeader(h, language) {
   assert.equal(button.textContent, language === 'ja' ? 'EN' : 'JA');
   assert.equal(button.getAttribute('aria-label'), label);
   assert.equal(button.title, label);
-  assert.equal(h.node('#versionBadge').textContent, `v${config.version}`);
-  assert.match(h.node('#versionBadge').textContent, /^v\d+\.\d+\.\d+$/);
+  assert.equal(h.node('#brandName').textContent, language === 'ja' ? config.nameJa : config.name);
   assert.equal(h.node('[data-i18n="localBadge"]').textContent, language === 'ja' ? '完全ローカル処理' : 'Fully local processing');
 }
 
 for (const [locale, language] of [['ja-JP', 'ja'], ['en-US', 'en']]) {
-  test(`fresh ${locale} header has target language, localized tooltip, local badge and canonical version`, () => {
+  test(`fresh ${locale} header has target language, localized tooltip, local badge and app name`, () => {
     const h = header({ locale });
     assertHeader(h, language);
     for (const expected of [language === 'ja' ? 'en' : 'ja', language, language === 'ja' ? 'en' : 'ja']) {
@@ -88,5 +87,14 @@ test('Japanese static header matches its action and configured release before st
   assert.ok(button);
   assert.match(button, /aria-label="英語に切り替え"/);
   assert.match(button, /title="英語に切り替え"/);
-  assert.ok(html.includes(`id="versionBadge">v${config.version}<`));
+  assert.doesNotMatch(html, /id="versionBadge"|class="version-badge"/);
+  assert.match(html, /id="footerVersion">v\d+\.\d+\.\d+</);
+  assert.ok(html.includes(`id="footerVersion">v${config.version}<`));
+});
+
+test('panels and sheet dialog use their titles without decorative step or preview kickers', () => {
+  assert.doesNotMatch(html, /panel-kicker|tile-preview-kicker|STEP [123]|LIVE PREVIEW|SHEET PREVIEW|previewKicker|tilePreviewKicker/);
+  for (const id of ['sourceTitle','sizeTitle','paperTitle','previewTitle','tilePreviewTitle']) {
+    assert.match(html, new RegExp('<h2\\b[^>]*id="'+id+'"'));
+  }
 });

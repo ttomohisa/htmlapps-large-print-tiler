@@ -4,7 +4,7 @@
 
 - **Name:** Large Print Tiler
 - **Japanese name:** 大判分割印刷
-- **Version:** 1.0.3
+- **Version:** 1.0.4
 - **Repository:** `ttomohisa/htmlapps-large-print-tiler`
 - **Purpose:** Split large PDF/image/SVG content across ordinary paper while keeping intended physical size, printer margin, overlap, and image resolution explicit.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`.
@@ -24,7 +24,7 @@ Stable-release requirements:
 - Keep PDF multi-page include/exclude, original source-page numbering, fresh-PDF rebuild, filename editing, progress, and cancellation.
 - Keep PNG / JPEG / WebP / SVG input, physical-size handling, effective PPI guidance, and raster/SVG tiled-PDF export.
 - Keep 100 mm printer calibration with independent X/Y correction.
-- Keep trim lines, registration marks, page IDs, overlap visualization, and assembly maps.
+- Keep trim lines, registration marks, page IDs, overlap visualization, and assembly maps. Page IDs are off by default; saved settings are preserved.
 - Keep desktop and 390 px mobile layouts free of horizontal overflow and fixed-UI overlap.
 - Keep Japanese / English switching, long-filename handling, empty/error/success/cancel states, and destructive reset confirmation.
 - Sheet Preview must close with the close button, Escape, or a click on the backdrop; interactions inside the dialog must not close it.
@@ -90,7 +90,7 @@ Overlap is an intended final physical distance. Its PDF-coordinate representatio
 - Range application never changes the active preview page. Subsequent checkbox, Select all, and Clear all actions continue to operate on the same authoritative selection.
 - Selecting a page name changes only the active preview page; it does not implicitly include/exclude that page.
 - Original-size mode calculates each selected page from its own physical dimensions.
-- Finished-size and sheet-count modes apply the chosen global settings to every selected page.
+- Finished-size mode uses a common finished width and per-page source aspect ratio when locked, or common explicit width and height when unlocked. Sheet-count mode applies the chosen grid to every selected page.
 
 ## 7. Output ordering and IDs
 
@@ -114,7 +114,7 @@ When calibration is enabled:
 - source transforms are scaled independently by X/Y correction factors;
 - tile offsets use the same corrected coordinate scale;
 - tile coverage in the layout is reduced/increased to match the corrected transform;
-- overlays use corrected overlap coordinates.
+- overlays use corrected overlap coordinates. Trim endpoints and registration marks stay inside the printable area; a cross is shortened or omitted near the edge without moving the seam.
 
 Current limitations remain:
 
@@ -226,3 +226,35 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 
 - Hide only the informational page footer at the existing mobile-workflow breakpoint (930px, including tablet widths where the existing Preview/Save bar is shown); preserve functional bottom navigation/actions and Help controls.
 - The existing build-information disclosure is the final item inside the scrollable Help body, retaining its metadata IDs, population, and desktop/mobile availability.
+
+
+### Output safety (v1.0.4)
+
+- Output is limited to 2,000 pages including assembly maps. Reduce overlap or finished size, or select fewer source pages if the limit is reached.
+- PDF input is limited to 100 MiB and 2,000 source pages. The reader follows active xref entries and rejects unsupported structures rather than recovering from obsolete objects. Both the printable rectangle and the original page's visible area are clipped on export; the main PDF preview also clips to the visible page bounds. Annotations, filled form appearances and stamps are not carried over; flatten these into the source page content first if needed.
+- With aspect lock enabled, each page uses the specified finished width and its own source aspect ratio. With the lock off, the specified width and height are applied directly.
+- JPEG density can be read from JFIF or EXIF; EXIF orientation is considered. Image files are limited to 100 MiB. Raster images are limited to 24 megapixels and 16,384 pixels per side; device memory can impose a lower limit. SVG is rasterized at a target of 150 PPI, limited to 8,192 pixels per side and 24 megapixels; the estimated output PPI is shown.
+
+
+## v1.0.4 — Shared app information and footer
+
+- The header has no version badge; retain the app name and language/help actions. The subtitle describes printing large artwork across sheets; the separate local-processing badge is unchanged.
+- Help starts with three steps and a plain actual-size printing section. Match the save guidance to the 930px workflow breakpoint and keep licenses under About this app.
+- The final disclosure in Help is About this app / アプリ情報, with version, MIT license, UTC build timestamp, full MIT text and separate PDF.js Apache 2.0 notices/license text. No runtime network dependency is added.
+- Desktop footer aligns to the header container, shows the version and MIT License on the left and the repository link on the right. Hide it at the existing 930px mobile-workflow breakpoint without affecting Preview/Save controls.
+
+- The introduction contains a short description without a separate hero heading. Input is labeled PDF or image, with PNG/JPEG/WebP/SVG explicitly listed. The drop icon points down into a tray. On compact screens (up to 767px, or coarse pointer with height up to 600px), hide the local-processing badge and header tagline; retain the unrestricted file-picker action as a subdued, separate, 44px-high control inside the drop area. Hide desktop drag instructions there. Both file pickers are disabled during export.
+
+- Use direct panel headings and the sheet identifier as the detail-dialog title, without decorative STEP/LIVE PREVIEW/SHEET PREVIEW labels. Retain the preview status, accessible titles, and functional guidance.
+
+## v1.0.4 — Print-workflow UI
+
+- On desktop, show the paper, orientation, tile count and Save above a height-fitted preview. Keep the layout visible while changing paper settings; filename and assembly map details remain available below.
+
+- Collapse the PDF page picker by default while showing the selected count. On narrow screens, keep only one save button once a source is ready, and allow direct navigation between preview and paper settings.
+
+- Keep drag/drop and both file pickers; selected files switch the same drop area to a compact replace/remove card. Show source dimensions, page count, and image PPI; put technical metadata in a disclosure and hide redundant locked size inputs. Keep manual dimensions for estimates and sources without physical-size metadata.
+- Use three native radio-based segmented size modes, with only the active mode fields visible. Keep one-page selection hidden unless that page is deselected. Display no correction when printer calibration is disabled and use SVG guide illustrations.
+- Show selected-source tile totals and separate assembly map/PDF page counts; keep the active page dimensions/grid clear. Explicitly label no-source layout as an estimate, keep calculation functional, and prevent saving without a source. Collapse the map preview independently of its include checkbox; display the automatically assigned filename and allow editing by disclosure. Keep Help concise; document the calculation and vector/raster behavior in the README and this specification.
+- Group the assembly aids into three compact full-width rows with centered icons and end-aligned checkboxes; keep each entire row tappable.
+- Mobile save uses the same validity constraints as desktop and exposes the reason for a disabled export. Preserve export/cancellation, error reporting, local processing and existing offline distribution.

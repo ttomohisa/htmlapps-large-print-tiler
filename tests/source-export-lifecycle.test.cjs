@@ -40,7 +40,7 @@ function harness() {
   const nodes = new Map(), listeners = new Map(), downloads = [], toasts = [], errors = [];
   let undo, gate = null, frameGate = null, confirm = null;
   const node = selector => {
-    if (!nodes.has(selector)) nodes.set(selector, { value: '', max: 1, hidden: true, disabled: false, textContent: '', setAttribute(name,value) { this[name]=value; }, querySelectorAll() { return []; }, classList: {add(){},remove(){}}, addEventListener(type, fn) { const key = `${selector}:${type}`; listeners.set(key, [...(listeners.get(key) || []), fn]); } });
+    if (!nodes.has(selector)) nodes.set(selector, { value: '', max: 1, hidden: true, disabled: false, textContent: '', setAttribute(name,value) { this[name]=value; }, querySelectorAll() { return []; }, querySelector(part) { return node(selector + ' ' + part); }, style: {}, classList: {add(){},remove(){},toggle(){}}, addEventListener(type, fn) { const key = `${selector}:${type}`; listeners.set(key, [...(listeners.get(key) || []), fn]); } });
     return nodes.get(selector);
   };
   const context = vm.createContext({
@@ -68,7 +68,7 @@ function harness() {
     return next ? tail.slice(0, next.index) : tail;
   };
   run(html.slice(html.indexOf('      const paperPresets'), html.indexOf('      let language')));
-  for (const name of ['safeNumber','clamp','getPaperSize','getActivePdfPage','currentSourceDimensions','getCalibrationFactors','calculateLayoutForDimensions','calculateLayout','calculateLayoutForPdfPage','getSelectedPdfPageIndexes','buildPdfExportPlan','pdfPageId','tileId','sanitizeFilenameBase','setDefaultExportFilename','resetExportProgress','setExportProgress','updateExportState','isSupportedFile','applyParsedSourceSize','isSvgFile','parsePngMetadata','parseJpegMetadata','parseCssLengthMm','parseImageSource','tileOverlayCommands','setNumericState','deflateBytes','rasterizeSource','binaryObject','buildTiledImagePdf','assemblyMapPdfCommands','pdfEscapeText','selectFile','removeFile']) run(extract(name));
+  for (const name of ['safeNumber','clamp','getPaperSize','getActivePdfPage','currentSourceDimensions','getCalibrationFactors','calculateLayoutForDimensions','calculateLayout','calculateLayoutForPdfPage','getSelectedPdfPageIndexes','buildPdfExportPlan','pdfPageId','tileId','sanitizeFilenameBase','setDefaultExportFilename','resetExportProgress','setExportProgress','syncDesktopExportButton','updateExportState','isSupportedFile','applyParsedSourceSize','isSvgFile','parsePngMetadata','parseJpegMetadata','parseCssLengthMm','parseImageSource','assemblyGuideSegments','tileOverlayCommands','setNumericState','deflateBytes','rasterizeSource','binaryObject','buildTiledImagePdf','assemblyMapPdfCommands','pdfEscapeText','selectFile','removeFile']) run(extract(name));
   // Lifecycle helpers, when present, are exercised through the actual handlers.
   for (const name of ['invalidateExport','ownsExport','parsePdfPageRange','clearPdfPageRange','syncPdfPageControls','applyPdfPageRange']) if (html.includes(`function ${name}(`)) run(extract(name));
   run(html.slice(html.indexOf('      function isPdfFile'), html.indexOf('      function buildCalibrationPdf')));
@@ -116,10 +116,16 @@ test('export captures its filename before the first async boundary', async () =>
 test('picker and remove controls are disabled during export; queued picker/drop changes are ignored', async () => {
   const h = harness(); await h.select(pdfFile()); const gate = h.pause(); const old = h.export(); await gate.entered.promise;
   assert.equal(h.node('#sourceFile').disabled, true); assert.equal(h.node('#removeFileButton').disabled, true);
+  assert.equal(h.node('#fileFallbackButton').disabled, true); assert.equal(h.node('#fileFallbackInput').disabled, true);
+  let pickerOpened=0; h.node('#fileFallbackInput').click=()=>pickerOpened++;
+  await h.emit('#fileFallbackButton','click'); assert.equal(pickerOpened,0);
+  const queued={files:[pdfFile('queued.pdf')],value:'queued.pdf'};
+  await h.emit('#fileFallbackInput','change',{target:queued}); assert.equal(queued.value,'');
   await h.emit('#sourceFile','change',{target:{files:[pdfFile('beta.pdf')]}});
   await h.emit('#dropZone','drop',{preventDefault(){},dataTransfer:{files:[pdfFile('beta.pdf')]}});
   assert.equal(h.run('selectedFile.name'), 'alpha.pdf');
   gate.release.resolve(); await old; assert.equal(h.node('#sourceFile').disabled, false);
+  assert.equal(h.node('#fileFallbackButton').disabled, false); assert.equal(h.node('#fileFallbackInput').disabled, false);
 });
 test('a duplicate export click cannot start a second job', async () => {
   const h = harness(); await h.select(pdfFile()); const gate = h.pause(); const first = h.export(); await gate.entered.promise;
@@ -460,4 +466,130 @@ test('repeated overlapping ranges expand each selected page only once',()=>{
   h.run('addCount=0; OriginalSet=Set; Set=class extends OriginalSet { add(value) { addCount++; return super.add(value); } };');
   assert.equal(h.run("parsePdfPageRange('1-1000,1-1000,250-900,2',1000).length"),1000);
   assert(h.run('addCount')<=1000,'duplicate ranges must not multiply expansion work');
+});
+
+test('excessive calibrated tile counts are rejected before preview or export', () => {
+  const h=harness();
+  h.run('state.sizeMode="finished";state.lockAspect=false;state.finishedWidth=1000;state.finishedHeight=1000;state.margin=30;state.overlap=100;state.calibrationEnabled=true;state.calibrationMeasuredX=66.7;');
+  assert.equal(h.run('calculateLayout().valid'),false);
+  assert.equal(h.run('calculateLayout().errorKey'),'errorSheetLimit');
+});
+test('PDF dictionary keys are scoped and boxes may be indirect', () => {
+  const h=harness();
+  assert.equal(h.run('extractPdfValue("<< /Resources << /Type /Font >> /Type /Page >>","Type")'),'/Page');
+  assert.equal(h.run('resolvePdfValue(new Map([[7,{gen:0,bodyText:"[0 0 600 800]"}]]),"7 0 R")'),'[0 0 600 800]');
+});
+test('tiled PDF clips original crop box as well as the printable rectangle', async () => {
+  const h=harness();await h.select(pdfFile());
+  h.run('pdfSource.pages[0].cropBox={x0:10,y0:20,x1:80,y1:100,width:70,height:80};pdfSource.pages[0].visualWidth=70;pdfSource.pages[0].visualHeight=80;');
+  await h.export();assert.equal(h.errors.length,0);assert.match(h.downloads[0].bytes.toString(),/10 20 70 80 re W n/);
+});
+test('finished-size aspect lock preserves each source page aspect', () => {
+  const h=harness();h.run('state.sizeMode="finished";state.lockAspect=true;state.finishedWidth=300;state.finishedHeight=100;');
+  assert.equal(h.run('calculateLayoutForDimensions(200,400).targetHeight'),600);
+});
+test('authoritative classic xref rejects missing or altered object offsets', async () => {
+  const h=harness(), input=pdfFile(), bytes=Buffer.from(await input.arrayBuffer());
+  const broken=Buffer.from(bytes.toString().replace(/(\d{10}) 00000 n /,'0000000000 00000 n '));
+  await h.select({...input,arrayBuffer:async()=>Uint8Array.from(broken).buffer});
+  assert.equal(h.run('pdfSource'),null);assert.equal(h.node('#exportPdfButton').disabled,true);
+});
+
+test('assembly map counts toward the output limit on single sources', () => {
+  const h=harness();h.run('state.sizeMode="sheets";state.sheetCols=40;state.sheetRows=50;state.includeAssemblyMap=false;');
+  assert.equal(h.run('calculateLayout().count'),2000);
+  h.run('state.includeAssemblyMap=true;');
+  assert.equal(h.run('calculateLayout().errorKey'),'errorSheetLimit');
+});
+test('unlocked raster dimensions do not become the source aspect ratio', async () => {
+  const h=harness();h.run('state.sizeMode="finished";state.lockAspect=false;state.finishedWidth=100;state.finishedHeight=100;');
+  await h.select(imageFile());h.run('state.lockAspect=true;');
+  assert.equal(h.run('calculateLayout().targetHeight'),150);
+});
+test('references can contain PDF comments and dictionary strings are not scanned as references', () => {
+  const h=harness();
+  assert.equal(h.run('parseRef("7 % comment\\n 0 % gen\\n R").num'),7);
+  assert.equal(h.run('JSON.stringify(parseRefs("<< /X (5 0 R) /Y 7 % comment\\n 0 R >>"))'),'[{"num":7,"gen":0}]');
+});
+test('incremental xref update overrides old content and free entries are not resurrected', async () => {
+  const h=harness(),file=pdfFile(),original=Buffer.from(await file.arrayBuffer()).toString('latin1');
+  const oldXref=Number(/startxref\s+(\d+)/.exec(original)[1]);
+  const content='BT /F1 12 Tf 10 20 Td (UPDATED SOURCE) Tj ET\n';
+  const object=original.length, revision='5 0 obj\n<< /Length '+content.length+' >>\nstream\n'+content+'endstream\nendobj\n';
+  const xref=object+revision.length;
+  const updated=original+revision+'xref\n5 1\n'+String(object).padStart(10,'0')+' 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R /Prev '+oldXref+' >>\nstartxref\n'+xref+'\n%%EOF\n';
+  const bytes=Buffer.from(updated,'latin1');
+  await h.select({...file,size:bytes.length,arrayBuffer:async()=>Uint8Array.from(bytes).buffer});
+  await h.export();assert.equal(h.errors.length,0);assert.match(h.downloads[0].bytes.toString(),/UPDATED SOURCE/);assert(!h.downloads[0].bytes.includes(Buffer.from('ALPHA SOURCE')));
+  const invalid=Buffer.from(original+'xref\n5 1\n0000000000 00001 f \ntrailer\n<< /Size 6 /Root 1 0 R /Prev '+oldXref+' >>\nstartxref\n'+original.length+'\n%%EOF\n','latin1');
+  await h.select({...file,size:invalid.length,arrayBuffer:async()=>Uint8Array.from(invalid).buffer});
+  assert.equal(h.run('pdfSource'),null);assert.equal(h.node('#exportPdfButton').disabled,true);
+});
+test('Flate xref streams and compressed page objects are read through active indexes', async () => {
+  const h=harness(), zlib=require('node:zlib');
+  const pieces=[Buffer.from('%PDF-1.5\n')], offsets=new Map();
+  const add=(n,body)=>{offsets.set(n,pieces.reduce((sum,b)=>sum+b.length,0));pieces.push(Buffer.from(n+' 0 obj\n'),body,Buffer.from('\nendobj\n'));};
+  const c='BT /F1 12 Tf 10 20 Td (COMPRESSED PAGE) Tj ET\n';
+  add(4,Buffer.from('<< /Length '+c.length+' >>\nstream\n'+c+'endstream'));
+  add(5,Buffer.from('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'));
+  const items=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count 1 /Kids [3 0 R] >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 150] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>'];
+  let body='',header='';for(let i=0;i<items.length;i++){header+=(i+1)+' '+body.length+' ';body+=items[i]+' ';}
+  const packed=zlib.deflateSync(Buffer.from(header+body));
+  add(6,Buffer.concat([Buffer.from('<< /Type /ObjStm /N 3 /First '+header.length+' /Filter /FlateDecode /Length '+packed.length+' >>\nstream\n'),packed,Buffer.from('\nendstream')]));
+  const xrefOffset=pieces.reduce((sum,b)=>sum+b.length,0), table=Buffer.alloc(8*7);
+  for(let n=0;n<8;n++){const p=n*7, type=n===0?0:n<=3?2:1,a=n===0?0:n<=3?6:n===7?xrefOffset:offsets.get(n),b=n===0?65535:n<=3?n-1:0;table[p]=type;table.writeUInt32BE(a,p+1);table.writeUInt16BE(b,p+5);}
+  const xpacked=zlib.deflateSync(table);add(7,Buffer.concat([Buffer.from('<< /Type /XRef /Size 8 /Root 1 0 R /W [1 4 2] /Filter /FlateDecode /Length '+xpacked.length+' >>\nstream\n'),xpacked,Buffer.from('\nendstream')]));
+  pieces.push(Buffer.from('startxref\n'+xrefOffset+'\n%%EOF\n'));
+  const bytes=Buffer.concat(pieces);await h.select({name:'compressed.pdf',type:'application/pdf',size:bytes.length,arrayBuffer:async()=>Uint8Array.from(bytes).buffer});
+  assert.equal(h.run('pdfSource?.pages.length'),1);await h.export();assert.equal(h.errors.length,0);assert.match(h.downloads[0].bytes.toString(),/COMPRESSED PAGE/);
+});
+
+test('mobile fallback opens the unrestricted file picker and can select the same file again', async () => {
+  const h=harness(); let clicks=0; h.node('#fileFallbackInput').click=()=>clicks++;
+  await h.emit('#fileFallbackButton','click'); assert.equal(clicks,1);
+  const file=pdfFile('mobile.pdf');
+  for(let i=0;i<2;i++) {
+    const target={files:[file],value:'mobile.pdf'};
+    await h.emit('#fileFallbackInput','change',{target});
+    assert.equal(target.value,''); assert.equal(h.run('selectedFile.name'),'mobile.pdf');
+    assert.equal(h.run('pdfSource.pages.length'),1);
+  }
+});
+
+test('compact controls, disclosure, preview estimate and export totals have unique IDs', () => {
+ for(const id of ['sourceDetails','sourceOverview','sourcePpi','previewEmptyNote','summaryOutput','assemblyMapDisclosure','exportFilenameDetails','exportFilenameSummary','mobileActionReason']) {
+  assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
+ }
+ assert.match(html,/<details[^>]+id="sourceDetails"[^>]*>/);
+ assert.match(html,/<details[^>]+id="assemblyMapDisclosure"[^>]*>/);
+ assert.match(html,/<details[^>]+id="exportFilenameDetails"[^>]*>/);
+ assert.doesNotMatch(html,/<p[^>]+class="export-copy"/);
+ assert.match(html,/<h3 data-i18n="helpStepSave">/);
+});
+test('filename summary follows sanitized input and export name',async()=>{
+ const h=harness();await h.select(pdfFile('poster.pdf'));
+ assert.equal(h.node('#exportFilenameSummary').textContent,'poster-tiled.pdf');
+ h.node('#exportFilename').value='a/b.pdf';h.run('updateExportState()');
+ assert.equal(h.node('#exportFilenameSummary').textContent,'a-b.pdf');
+ await h.export();assert.equal(h.downloads[0].filename,'a-b.pdf');
+});
+
+
+test('assembly guides stay inside the printable area and follow calibrated seams', () => {
+  const h=harness(), layout={margin:6, nominalPrintableWidth:198, nominalPrintableHeight:285, cols:2, rows:2, overlap:10, correctionX:1.04, correctionY:.99};
+  h.context.guideLayout=layout;
+  const guides=h.run('assemblyGuideSegments(0,0,guideLayout)');
+  assert.equal(guides.trim.length,2);
+  assert.equal(guides.registration.length,8);
+  assert.ok(Math.abs(guides.trim[0][0]-(6+198-10.4))<1e-8);
+  assert.ok(Math.abs(guides.trim[1][1]-(6+285-9.9))<1e-8);
+  for(const [x1,y1,x2,y2] of [...guides.trim,...guides.registration]){
+    assert.ok([x1,x2].every(x=>x>=6.5&&x<=203.5));
+    assert.ok([y1,y2].every(y=>y>=6.5&&y<=290.5));
+  }
+  assert.equal(h.run('assemblyGuideSegments(1,1,guideLayout)').trim.length,0);
+  layout.overlap=1;
+  const edge=h.run('assemblyGuideSegments(0,0,guideLayout)');
+  assert.equal(edge.trim.length,2);
+  assert.equal(edge.registration.length,0);
 });
