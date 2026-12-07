@@ -68,7 +68,7 @@ function harness() {
     return next ? tail.slice(0, next.index) : tail;
   };
   run(html.slice(html.indexOf('      const paperPresets'), html.indexOf('      let language')));
-  for (const name of ['safeNumber','clamp','getPaperSize','getActivePdfPage','currentSourceDimensions','getCalibrationFactors','calculateLayoutForDimensions','calculateLayout','calculateLayoutForPdfPage','getSelectedPdfPageIndexes','buildPdfExportPlan','pdfPageId','tileId','sanitizeFilenameBase','setDefaultExportFilename','resetExportProgress','setExportProgress','updateExportState','isSupportedFile','applyParsedSourceSize','isSvgFile','parsePngMetadata','parseJpegMetadata','parseCssLengthMm','parseImageSource','tileOverlayCommands','setNumericState','deflateBytes','rasterizeSource','binaryObject','buildTiledImagePdf','assemblyMapPdfCommands','pdfEscapeText','selectFile','removeFile']) run(extract(name));
+  for (const name of ['safeNumber','clamp','getPaperSize','getActivePdfPage','currentSourceDimensions','getCalibrationFactors','calculateLayoutForDimensions','calculateLayout','calculateLayoutForPdfPage','getSelectedPdfPageIndexes','buildPdfExportPlan','pdfPageId','tileId','sanitizeFilenameBase','setDefaultExportFilename','resetExportProgress','setExportProgress','updateExportState','isSupportedFile','applyParsedSourceSize','isSvgFile','parsePngMetadata','parseJpegMetadata','parseCssLengthMm','parseImageSource','assemblyGuideSegments','tileOverlayCommands','setNumericState','deflateBytes','rasterizeSource','binaryObject','buildTiledImagePdf','assemblyMapPdfCommands','pdfEscapeText','selectFile','removeFile']) run(extract(name));
   // Lifecycle helpers, when present, are exercised through the actual handlers.
   for (const name of ['invalidateExport','ownsExport','parsePdfPageRange','clearPdfPageRange','syncPdfPageControls','applyPdfPageRange']) if (html.includes(`function ${name}(`)) run(extract(name));
   run(html.slice(html.indexOf('      function isPdfFile'), html.indexOf('      function buildCalibrationPdf')));
@@ -572,4 +572,24 @@ test('filename summary follows sanitized input and export name',async()=>{
  h.node('#exportFilename').value='a/b.pdf';h.run('updateExportState()');
  assert.equal(h.node('#exportFilenameSummary').textContent,'a-b.pdf');
  await h.export();assert.equal(h.downloads[0].filename,'a-b.pdf');
+});
+
+
+test('assembly guides stay inside the printable area and follow calibrated seams', () => {
+  const h=harness(), layout={margin:6, nominalPrintableWidth:198, nominalPrintableHeight:285, cols:2, rows:2, overlap:10, correctionX:1.04, correctionY:.99};
+  h.context.guideLayout=layout;
+  const guides=h.run('assemblyGuideSegments(0,0,guideLayout)');
+  assert.equal(guides.trim.length,2);
+  assert.equal(guides.registration.length,8);
+  assert.ok(Math.abs(guides.trim[0][0]-(6+198-10.4))<1e-8);
+  assert.ok(Math.abs(guides.trim[1][1]-(6+285-9.9))<1e-8);
+  for(const [x1,y1,x2,y2] of [...guides.trim,...guides.registration]){
+    assert.ok([x1,x2].every(x=>x>=6.5&&x<=203.5));
+    assert.ok([y1,y2].every(y=>y>=6.5&&y<=290.5));
+  }
+  assert.equal(h.run('assemblyGuideSegments(1,1,guideLayout)').trim.length,0);
+  layout.overlap=1;
+  const edge=h.run('assemblyGuideSegments(0,0,guideLayout)');
+  assert.equal(edge.trim.length,2);
+  assert.equal(edge.registration.length,0);
 });

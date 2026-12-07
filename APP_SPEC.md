@@ -114,7 +114,7 @@ When calibration is enabled:
 - source transforms are scaled independently by X/Y correction factors;
 - tile offsets use the same corrected coordinate scale;
 - tile coverage in the layout is reduced/increased to match the corrected transform;
-- overlays use corrected overlap coordinates.
+- overlays use corrected overlap coordinates. Trim endpoints and registration marks stay inside the printable area; a cross is shortened or omitted near the edge without moving the seam.
 
 Current limitations remain:
 

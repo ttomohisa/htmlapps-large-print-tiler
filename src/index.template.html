@@ -1389,7 +1389,7 @@ SOFTWARE.</pre>
           summaryFinished: '完成サイズ', summaryPaper: '用紙', summaryGrid: '分割', summarySheets: '必要枚数', summarySheetsSub: '余白・重なりを考慮', summarySheetsMulti: '{page} · 選択 {selected} / {total}ページ · タイル合計 {count}枚', printable: '印刷可能', printableCalibrated: '補正後の実効範囲', rowsCols: '{cols}列 × {rows}行', sheetsCount: '{count}枚', overlapValue: '重なり {value} mm', legendTile: '用紙範囲', legendOverlap: '重なり', legendTrim: '切り取り位置',
           modeSummaryOriginal: '元サイズ', modeSummaryFinished: '指定サイズ', modeSummarySheets: '枚数から算出', calcNote: '分割数は、印刷可能範囲から重なりを引いた幅・高さを基準に計算します。', exportBody: 'PDF内のベクター要素は維持し、PNG・JPEG・WebPは画像として埋め込みます。SVGは画像化します。複数ページPDFでは選んだページだけを元の順番で出力します。', exportFilename: '保存ファイル名', exportPdf: '分割PDFを保存', exportReady: '分割して保存できます。', exportNeedPdf: '対応ファイルを選ぶと分割PDFを保存できます。', exportNeedPages: '出力するPDFページを1ページ以上選択してください。', exportWorking: '分割PDFを生成しています…', exportProgress: '{done} / {total} ページを準備', cancelExport: '生成をキャンセル', exportCancelling: '生成をキャンセルしています…', exportCancelled: 'PDF生成をキャンセルしました。', exportDone: '{count}ページの分割PDFを保存しました。', imageReading: '画像を読み取っています…', imageReadDone: '画像情報を読み取りました。', imageReadError: 'この画像を読み取れませんでした。別のファイルで試してください。', imageNoPhysical: 'この画像には印刷サイズの情報がありません。完成サイズを指定してください。', imagePhysicalMetadata: '埋め込み解像度から算出', imagePhysicalCss: 'CSS 96 px/in 基準', imagePhysicalUnknown: '情報なし', imageOutputRaster: '元ピクセルを維持', imageOutputSvgRaster: 'SVGを画像化', ppiHigh: '高精細', ppiPrint: '印刷向け', ppiPoster: '大型掲示向け', ppiLow: '粗く見える可能性', ppiVector: 'ベクター入力', pdfReading: 'PDFを読み取っています…', pdfReadDone: 'PDFの{count}ページを読み取りました。', pdfReadError: 'このPDFは現在の読み取り方式では解析できませんでした。別のPDFで試してください。', pdfEncrypted: '暗号化・パスワード保護されたPDFにはこのバージョンでは対応していません。', pdfUnsupportedContents: 'このPDFのページ内容は現在の分割出力方式では扱えません。', pdfExportError: '分割PDFを生成できませんでした。',
           errorSheetLimit: '出力は組み立て図を含め最大2,000ページです。完成サイズや重なりを減らしてください。', pdfTooLarge: '100 MiBを超えるPDFは分割してから読み込んでください。', imageTooLarge: '画像が大きすぎます。100 MiB以下、24メガピクセル以下、最大辺16,384px以下に縮小してください。', canvasError: '画像を描画できませんでした。画像を縮小するか、別のブラウザーで試してください。', pdfAnnotationWarning: 'PDFの注釈・入力済みフォーム・スタンプなどは印刷結果に含まれない場合があります。必要なら元のPDFをフラット化してください。', ppiSvg: '出力予定：約{ppi} PPI', helpOutputLimits: '出力は組み立て図を含め最大2,000ページです。PDFの注釈・フォーム・スタンプなどの表示内容は引き継ぎません。必要なら元PDFをフラット化してください。SVGは画像化され、解像度は完成寸法に応じて制限されます。', errorPositiveSize: '幅と高さは0より大きい値にしてください。', errorMargin: 'プリンター余白が大きすぎて印刷可能範囲がなくなっています。', errorOverlap: '重なりは印刷可能な幅・高さより小さくしてください。', errorSheets: '用紙枚数は1以上の整数にしてください。', warningManySheets: 'この設定では{count}枚必要です。入力値を確認してください。',
-          helpDialogs: "個別プレビューのズームはキーボードでも操作できます。背景をクリックするとプレビューを閉じられます。", helpPageRange: 'ページ範囲（例: 1-3, 5）を入力し「適用」またはEnterで出力ページの選択を置き換えます。重複はまとめ、元のページ順に出力します。入力だけでは選択は変わらず、不正な範囲も選択を変更しません。適用後、ファイル変更、リセット、元に戻す操作で入力欄を空にします。', helpBasicsTitle: '基本操作', helpStep1: 'PDFは各ページのCropBox / MediaBoxと回転を読み取り、出力するページを選択できます。画像はピクセル数と解像度情報、SVGはwidth / height / viewBoxを読み取ります。', helpStep2: '完成サイズの指定方法、用紙、向き、プリンター余白、重なりを設定します。', helpStep3: 'プレビューで分割位置と必要枚数を確認し、分割PDFを保存します。PDFは元の表示範囲だけがプレビューと出力に反映されます。ページIDが必要なら「貼り合わせ補助」でオンにします。', helpSourceLifecycle: '生成中はファイルの選択・削除とページの選択・切り替えを一時停止します。読み込み中に削除したファイルも「元に戻す」で再読み込みできます。', helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '選択したファイルと設定はブラウザー内で扱われ、このアプリから外部サーバーへ送信されません。設定値だけを端末内へ保存する場合があります。', helpNotesTitle: "注意事項",  helpNotePrint: '校正時も本番印刷時も、プリンタードライバーやPDFビューアー側の「ページに合わせる」等をOFFにし、100% / 実際のサイズで印刷してください。', helpNoteBrowser: '大きなファイル処理はブラウザーや端末のメモリ制限を受けます。ファイルの内容や端末の空きメモリによっては処理できない場合があります。', helpOffline: '配布用HTMLは単体で開ける構成を維持し、実行時の外部通信を行いません。',
+          helpDialogs: "個別プレビューのズームはキーボードでも操作できます。背景をクリックするとプレビューを閉じられます。", helpPageRange: 'ページ範囲（例: 1-3, 5）を入力し「適用」またはEnterで出力ページの選択を置き換えます。重複はまとめ、元のページ順に出力します。入力だけでは選択は変わらず、不正な範囲も選択を変更しません。適用後、ファイル変更、リセット、元に戻す操作で入力欄を空にします。', helpBasicsTitle: '基本操作', helpStep1: 'PDFは各ページのCropBox / MediaBoxと回転を読み取り、出力するページを選択できます。画像はピクセル数と解像度情報、SVGはwidth / height / viewBoxを読み取ります。', helpStep2: '完成サイズの指定方法、用紙、向き、プリンター余白、重なりを設定します。', helpStep3: 'プレビューで分割位置と必要枚数を確認し、分割PDFを保存します。PDFは元の表示範囲だけがプレビューと出力に反映されます。ページIDが必要なら「貼り合わせ補助」でオンにします。', helpSourceLifecycle: '生成中はファイルの選択・削除とページの選択・切り替えを一時停止します。読み込み中に削除したファイルも「元に戻す」で再読み込みできます。', helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '選択したファイルと設定はブラウザー内で扱われ、このアプリから外部サーバーへ送信されません。設定値だけを端末内へ保存する場合があります。', helpNotesTitle: "注意事項",  helpNotePrint: 'フチなし印刷は前提にしていません。端が切れるときは「プリンター余白」を広げてPDFを作り直します。印刷は「100% / 実際のサイズ」を選び、「ページに合わせる」はオフにしてください。', helpNoteBrowser: '大きなファイル処理はブラウザーや端末のメモリ制限を受けます。ファイルの内容や端末の空きメモリによっては処理できない場合があります。', helpOffline: '配布用HTMLは単体で開ける構成を維持し、実行時の外部通信を行いません。',
           buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文', thirdPartyTitle: '使用ライブラリ・ライセンス', pdfjsLicensePurpose: 'PDF.jsはPDFのプレビュー表示に使用しています。', fileFallback: 'ファイルから選択', confirmTitle: '確認', confirmAction: '実行する', cancel: 'キャンセル', resetTitle: '初期設定に戻しますか？', resetMessage: '選択したファイルを外し、寸法と用紙設定を初期状態へ戻します。', resetConfirm: '初期設定に戻す', resetDone: '初期設定に戻しました', fileSelected: 'ファイルを選択しました。', unsupportedFile: 'この形式は選択できません。PDF / PNG / JPEG / WebP / SVGを選んでください。', fileRemoved: 'ファイルを外しました', undo: '元に戻す', fileRestored: 'ファイルを戻しました', mobilePreview: 'プレビューを見る', mobileSave: 'PDF保存', mobileCancel: 'キャンセル', mobileSummary: '{count}枚 · {paper}', mobileProgress: '{done}/{total}ページ生成中'
         },
         en: {
@@ -1402,7 +1402,7 @@ SOFTWARE.</pre>
           summaryFinished: 'Finished size', summaryPaper: 'Paper', summaryGrid: 'Grid', summarySheets: 'Sheets needed', summarySheetsSub: 'Includes margins & overlap', summarySheetsMulti: '{page} · {selected} / {total} pages selected · {count} tile sheets total', printable: 'Printable', printableCalibrated: 'Effective after correction', rowsCols: '{cols} cols × {rows} rows', sheetsCount: '{count} sheets', overlapValue: '{value} mm overlap', legendTile: 'Sheet coverage', legendOverlap: 'Overlap', legendTrim: 'Trim position',
           modeSummaryOriginal: 'Source size', modeSummaryFinished: 'Explicit size', modeSummarySheets: 'Derived from sheets', calcNote: 'Tile count advances each next sheet by “printable area − overlap”.', exportBody: 'PDF page content retains its vector elements. PNG, JPEG and WebP are embedded as images; SVG is rasterized. Only selected PDF pages are exported, in source order.', exportFilename: 'Save filename', exportPdf: 'Save tiled PDF', exportReady: 'Ready to split and save.', exportNeedPdf: 'Choose a supported file to enable tiled PDF export.', exportNeedPages: 'Select at least one PDF page to export.', exportWorking: 'Generating tiled PDF…', exportProgress: 'Preparing page {done} / {total}', cancelExport: 'Cancel generation', exportCancelling: 'Cancelling generation…', exportCancelled: 'PDF generation cancelled.', exportDone: 'Saved a {count}-page tiled PDF.', imageReading: 'Reading image…', imageReadDone: 'Read image information.', imageReadError: 'This image could not be read. Try another file.', imageNoPhysical: 'This image has no physical-size metadata. Set the finished size explicitly.', imagePhysicalMetadata: 'From embedded resolution', imagePhysicalCss: 'CSS 96 px/in basis', imagePhysicalUnknown: 'Not available', imageOutputRaster: 'Source pixels preserved', imageOutputSvgRaster: 'SVG rasterized', ppiHigh: 'High detail', ppiPrint: 'Print-ready', ppiPoster: 'Large-display range', ppiLow: 'May look coarse', ppiVector: 'Vector source', pdfReading: 'Reading PDF…', pdfReadDone: 'Read {count} PDF pages.', pdfReadError: 'This PDF could not be parsed by the current reader. Try another PDF.', pdfEncrypted: 'Encrypted or password-protected PDFs are not supported in this version.', pdfUnsupportedContents: 'This page content cannot be handled by the current tile-export method.', pdfExportError: 'Could not generate the tiled PDF.',
           errorSheetLimit: 'Output is limited to 2,000 pages including assembly maps. Reduce the finished size or overlap.', pdfTooLarge: 'Split PDFs over 100 MiB before opening them.', imageTooLarge: 'Resize the image to at most 100 MiB, 24 megapixels and 16,384 pixels per side.', canvasError: 'The image could not be drawn. Reduce its size or try another browser.', pdfAnnotationWarning: 'PDF annotations, filled forms and stamps may be missing from the printed output. Flatten the source PDF first if needed.', ppiSvg: 'Estimated output: about {ppi} PPI', helpOutputLimits: 'Output is limited to 2,000 pages including assembly maps. PDF annotation, form and stamp appearances are not carried over; flatten the source PDF first if needed. SVG is rasterized at a resolution limited by the finished size.', errorPositiveSize: 'Width and height must be greater than zero.', errorMargin: 'The printer margin leaves no printable area.', errorOverlap: 'Overlap must be smaller than both printable dimensions.', errorSheets: 'Sheet counts must be integers of 1 or more.', warningManySheets: 'This setup needs {count} sheets. Check the input values.',
-          helpDialogs: "Use the keyboard to adjust sheet-preview zoom. Click outside the preview to close it.", helpPageRange: 'Enter a page range (for example, 1-3, 5) and choose Apply or press Enter to replace the output selection. Duplicates export once in source order. Typing or an invalid range leaves the selection unchanged. Applying a range, changing the source, Reset, and Undo clear the draft.', helpBasicsTitle: 'Basics', helpStep1: 'PDF reads CropBox / MediaBox and rotation for each page, and lets you choose which pages to export. Images read pixel/resolution metadata; SVG reads width / height / viewBox.', helpStep2: 'Choose the sizing mode, paper, orientation, printer margin, and overlap.', helpStep3: 'Check the tile positions and sheet count in the preview, then save the tiled PDF. The preview and output show only the visible area of the source PDF. If you need page IDs, turn them on under Assembly aids.', helpSourceLifecycle: 'File selection/removal and page selection/preview controls pause during export. Undo re-reads a file that was removed before loading finished.', helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'Selected files and settings are handled in the browser and are not sent to an external server by this app. Only setting values may be stored locally.', helpNotesTitle: "Notes",  helpNotePrint: 'For both calibration and final printing, disable “Fit to page” or similar scaling and print at 100% / Actual size.', helpNoteBrowser: 'Large-file processing is subject to browser/device memory limits. Some files may not complete depending on their contents and the memory available on the device.', helpOffline: 'The distributed HTML remains directly openable and performs no runtime external network request.',
+          helpDialogs: "Use the keyboard to adjust sheet-preview zoom. Click outside the preview to close it.", helpPageRange: 'Enter a page range (for example, 1-3, 5) and choose Apply or press Enter to replace the output selection. Duplicates export once in source order. Typing or an invalid range leaves the selection unchanged. Applying a range, changing the source, Reset, and Undo clear the draft.', helpBasicsTitle: 'Basics', helpStep1: 'PDF reads CropBox / MediaBox and rotation for each page, and lets you choose which pages to export. Images read pixel/resolution metadata; SVG reads width / height / viewBox.', helpStep2: 'Choose the sizing mode, paper, orientation, printer margin, and overlap.', helpStep3: 'Check the tile positions and sheet count in the preview, then save the tiled PDF. The preview and output show only the visible area of the source PDF. If you need page IDs, turn them on under Assembly aids.', helpSourceLifecycle: 'File selection/removal and page selection/preview controls pause during export. Undo re-reads a file that was removed before loading finished.', helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'Selected files and settings are handled in the browser and are not sent to an external server by this app. Only setting values may be stored locally.', helpNotesTitle: "Notes",  helpNotePrint: 'Borderless printing is not required. If your printer clips the edges, increase Printer margin and export again. Print at 100% / Actual size and turn off “Fit to page”.', helpNoteBrowser: 'Large-file processing is subject to browser/device memory limits. Some files may not complete depending on their contents and the memory available on the device.', helpOffline: 'The distributed HTML remains directly openable and performs no runtime external network request.',
           buildInfo: 'About this app', appVersion: 'Version', appLicense: 'License', builtAt: 'Built at', licenseTextTitle: 'Full license text', thirdPartyTitle: 'Third-party library & license', pdfjsLicensePurpose: 'PDF.js is used for PDF previews.', fileFallback: 'Choose from files', confirmTitle: 'Confirm', confirmAction: 'Continue', cancel: 'Cancel', resetTitle: 'Reset settings?', resetMessage: 'Remove the selected file and restore the default document, paper, margin, and overlap values.', resetConfirm: 'Reset', resetDone: 'Settings reset', fileSelected: 'File selected.', unsupportedFile: 'Unsupported file type. Choose PDF, PNG, JPEG, WebP, or SVG.', fileRemoved: 'File removed', undo: 'Undo', fileRestored: 'File restored', mobilePreview: 'View preview', mobileSave: 'Save PDF', mobileCancel: 'Cancel', mobileSummary: '{count} sheets · {paper}', mobileProgress: 'Generating {done}/{total}'
         }
       };
@@ -2027,15 +2027,13 @@ SOFTWARE.</pre>
           if(col<layout.cols-1) svg.append(svgElement('rect',{x:margin+pw-overlapX,y:margin,width:overlapX,height:ph,fill:'#16624f','fill-opacity':.10}));
           if(row<layout.rows-1) svg.append(svgElement('rect',{x:margin,y:margin+ph-overlapY,width:pw,height:overlapY,fill:'#16624f','fill-opacity':.10}));
         }
-        if(state.showTrimLines && layout.overlap>0){
-          if(col<layout.cols-1) svg.append(svgElement('line',{x1:margin+pw-overlapX,y1:margin,x2:margin+pw-overlapX,y2:margin+ph,stroke:'#16624f','stroke-width':.65,'stroke-dasharray':'2.3 1.6'}));
-          if(row<layout.rows-1) svg.append(svgElement('line',{x1:margin,y1:margin+ph-overlapY,x2:margin+pw,y2:margin+ph-overlapY,stroke:'#16624f','stroke-width':.65,'stroke-dasharray':'2.3 1.6'}));
-        }
-        if(state.showRegistrationMarks && layout.overlap>0){
-          const arm=2.2;
-          if(col<layout.cols-1){ const x=margin+pw-overlapX; for(const y of [margin+7,margin+ph-7]){svg.append(svgElement('line',{x1:x-arm,y1:y,x2:x+arm,y2:y,stroke:'#16624f','stroke-width':.55}));svg.append(svgElement('line',{x1:x,y1:y-arm,x2:x,y2:y+arm,stroke:'#16624f','stroke-width':.55}));}}
-          if(row<layout.rows-1){ const y=margin+ph-overlapY; for(const x of [margin+7,margin+pw-7]){svg.append(svgElement('line',{x1:x-arm,y1:y,x2:x+arm,y2:y,stroke:'#16624f','stroke-width':.55}));svg.append(svgElement('line',{x1:x,y1:y-arm,x2:x,y2:y+arm,stroke:'#16624f','stroke-width':.55}));}}
-        }
+        const guides = assemblyGuideSegments(row, col, layout);
+        const drawGuide = ([x1, y1, x2, y2], dashed) => svg.append(svgElement('line', {
+          x1, y1, x2, y2, stroke: '#16624f', 'stroke-width': .23,
+          ...(dashed ? { 'stroke-dasharray': '1.06 .71' } : {})
+        }));
+        if (state.showTrimLines) guides.trim.forEach(line => drawGuide(line, true));
+        if (state.showRegistrationMarks) guides.registration.forEach(line => drawGuide(line, false));
         if(state.showTileLabels){
           svg.append(svgElement('rect',{x:margin+2,y:margin+2,width:Math.max(25,id.length*2.8+6),height:8,rx:1.4,fill:'#fff','fill-opacity':.94,stroke:'#16624f','stroke-opacity':.25,'stroke-width':.3}));
           svg.append(svgElement('text',{x:margin+5,y:margin+7.5,fill:'#16624f','font-size':3.3,'font-weight':800,'font-family':'system-ui, sans-serif'},id));
@@ -2341,43 +2339,37 @@ stream
         }
         return out;
       }
+      function assemblyGuideSegments(row, col, layout) {
+        const trim = [], registration = [];
+        if (layout.overlap <= 0) return { trim, registration };
+        const m = layout.margin, w = layout.nominalPrintableWidth, h = layout.nominalPrintableHeight;
+        const seamInset = .5, endInset = 2, markInset = 7;
+        function addSeam(vertical, seam, crossSpan, lineSpan) {
+          if (seam < seamInset || seam > crossSpan - seamInset || lineSpan <= endInset * 2) return;
+          const point = (cross, along) => vertical ? [m + cross, m + along] : [m + along, m + cross];
+          const add = (out, c1, a1, c2, a2) => out.push([...point(c1, a1), ...point(c2, a2)]);
+          add(trim, seam, endInset, seam, lineSpan - endInset);
+          // Do not move the seam to make an edge mark fit: shorten it or leave it out.
+          const arm = Math.min(2.2, seam - seamInset, crossSpan - seamInset - seam);
+          if (arm < .75 || lineSpan < markInset * 2 + 2) return;
+          for (const along of [markInset, lineSpan - markInset]) {
+            add(registration, seam - arm, along, seam + arm, along);
+            add(registration, seam, along - arm, seam, along + arm);
+          }
+        }
+        if (col < layout.cols - 1) addSeam(true, w - layout.overlap * layout.correctionX, w, h);
+        if (row < layout.rows - 1) addSeam(false, h - layout.overlap * layout.correctionY, h, w);
+        return { trim, registration };
+      }
+
       function tileOverlayCommands(row, col, layout, marginPt, printableW, printableH) {
-        const overlapPtX = layout.overlap * layout.correctionX * PDF_POINTS_PER_MM;
-        const overlapPtY = layout.overlap * layout.correctionY * PDF_POINTS_PER_MM;
         const mm = PDF_POINTS_PER_MM;
+        const paperHeight = marginPt * 2 + printableH;
         let out = 'q\n0.086 0.384 0.31 RG 0.086 0.384 0.31 rg\n';
-        const hasRightTrim = layout.overlap > 0 && col < layout.cols - 1;
-        const hasBottomTrim = layout.overlap > 0 && row < layout.rows - 1;
-        if (state.showTrimLines && (hasRightTrim || hasBottomTrim)) {
-          out += '[3 2] 0 d 0.65 w\n';
-          if (hasRightTrim) {
-            const x = marginPt + printableW - overlapPtX;
-            out += `${pdfNumber(x)} ${pdfNumber(marginPt)} m ${pdfNumber(x)} ${pdfNumber(marginPt + printableH)} l S\n`;
-          }
-          if (hasBottomTrim) {
-            const y = marginPt + overlapPtY;
-            out += `${pdfNumber(marginPt)} ${pdfNumber(y)} m ${pdfNumber(marginPt + printableW)} ${pdfNumber(y)} l S\n`;
-          }
-          out += '[] 0 d\n';
-        }
-        if (state.showRegistrationMarks && (hasRightTrim || hasBottomTrim)) {
-          out += '0.65 w\n';
-          const arm = 2.2 * mm;
-          if (hasRightTrim) {
-            const x = marginPt + printableW - overlapPtX;
-            for (const y of [marginPt + 7 * mm, marginPt + printableH - 7 * mm]) {
-              out += `${pdfNumber(x - arm)} ${pdfNumber(y)} m ${pdfNumber(x + arm)} ${pdfNumber(y)} l S\n`;
-              out += `${pdfNumber(x)} ${pdfNumber(y - arm)} m ${pdfNumber(x)} ${pdfNumber(y + arm)} l S\n`;
-            }
-          }
-          if (hasBottomTrim) {
-            const y = marginPt + overlapPtY;
-            for (const x of [marginPt + 7 * mm, marginPt + printableW - 7 * mm]) {
-              out += `${pdfNumber(x - arm)} ${pdfNumber(y)} m ${pdfNumber(x + arm)} ${pdfNumber(y)} l S\n`;
-              out += `${pdfNumber(x)} ${pdfNumber(y - arm)} m ${pdfNumber(x)} ${pdfNumber(y + arm)} l S\n`;
-            }
-          }
-        }
+        const guides = assemblyGuideSegments(row, col, layout);
+        const line = ([x1, y1, x2, y2]) => `${pdfNumber(x1 * mm)} ${pdfNumber(paperHeight - y1 * mm)} m ${pdfNumber(x2 * mm)} ${pdfNumber(paperHeight - y2 * mm)} l S\n`;
+        if (state.showTrimLines && guides.trim.length) out += '[3 2] 0 d 0.65 w\n' + guides.trim.map(line).join('') + '[] 0 d\n';
+        if (state.showRegistrationMarks && guides.registration.length) out += '0.65 w\n' + guides.registration.map(line).join('');
         if (state.showTileLabels) {
           const label = tileId(row, col, layout);
           const pixel = .52 * mm;
@@ -2385,8 +2377,10 @@ stream
           const labelH = 5 * pixel;
           const padX = 1.4 * mm, padY = 1.1 * mm;
           const boxW = labelW + padX * 2, boxH = labelH + padY * 2;
-          const x = marginPt + 1.4 * mm;
-          const y = marginPt + printableH - boxH - 1.4 * mm;
+          const inset = 3 * mm;
+          if (boxW + 2 * inset > printableW || boxH + 2 * inset > printableH) return out + 'Q\n';
+          const x = marginPt + inset;
+          const y = marginPt + printableH - boxH - inset;
           out += `1 1 1 rg ${pdfNumber(x)} ${pdfNumber(y)} ${pdfNumber(boxW)} ${pdfNumber(boxH)} re f\n`;
           out += `0.086 0.384 0.31 rg\n${bitmapLabelCommands(label, x + padX, y + padY, pixel)}`;
         }

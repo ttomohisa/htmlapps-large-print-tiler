@@ -99,7 +99,7 @@ For example, if a 100 mm reference prints as 98 mm, the correction is `100 / 98 
 
 Print the generated PDF at **100% / Actual size**. Disable options such as **Fit**, **Fit to page**, **Shrink oversized pages**, or other automatic scaling if physical dimensions matter.
 
-The overlap, trim lines, registration marks, and page IDs are intended to help align adjacent sheets after printing.
+The overlap, trim lines, registration marks, and page IDs help align adjacent sheets. Borderless printing is not required. If the printer clips an edge, increase Printer margin and export again. When overlap is very narrow, registration marks shrink or disappear without moving the seam.
 
 ## Publish with GitHub Pages
 
