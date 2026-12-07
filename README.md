@@ -16,7 +16,7 @@ GitHub Pages only delivers the initial HTML. After the app loads, source-file pa
 
 [![Large Print Tiler screenshot](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-large-print-tiler/)
 
-The header uses EN to switch to English and JA to switch to Japanese. It shows the app version as `vMAJOR.MINOR.PATCH`; the privacy badge reads “Fully local processing” / “完全ローカル処理”.
+Find the version and licenses under **How to use & notes → About this app**.
 
 ## Features
 
@@ -42,11 +42,11 @@ Open the [GitHub Pages demo](https://ttomohisa.github.io/htmlapps-large-print-ti
 
 ### Use the downloaded HTML
 
-1. Download [`dist/index.html`](https://github.com/ttomohisa/htmlapps-large-print-tiler/blob/main/dist/index.html) from this repository or from a release archive.
+1. Open [GitHub Releases](https://github.com/ttomohisa/htmlapps-large-print-tiler/releases/latest) and download the regular HTML from **Assets**. You can also [download the single HTML from this repository](https://raw.githubusercontent.com/ttomohisa/htmlapps-large-print-tiler/main/large-print-tiler.html) (save the link as an `.html` file).
 2. Open it in a current Chromium-based browser, Firefox, or Safari.
 3. Choose a PDF, PNG, JPEG, WebP, or SVG file and create the tiled PDF locally.
 
-`dist/index.self-extract.html` is also included as an alternate self-extracting single-file distribution.
+The release also offers a self-extracting HTML if you want a smaller file.
 
 ### Build the fully embedded HTML (advanced)
 
@@ -63,7 +63,7 @@ Python and Node.js are not required for the normal build. The builder uses Windo
 Open **Output pages** when you want to print only part of a PDF. On a phone, use the bottom bar to preview or save, and **Back to paper settings** to adjust the paper or margins.
 
 1. Choose a PDF, PNG, JPEG, WebP, or SVG file. Multi-page PDFs let you choose which source pages will be included.
-2. Select **Source size**, **Finished size**, or **Sheet count** as the sizing mode.
+2. Select **Original**, **Set size**, or **Sheet count** as the sizing mode.
 3. Choose the paper size, orientation, printer margin, and overlap.
 4. Check the live tiling preview. Toggle trim lines and registration marks as needed. Page IDs are off by default.
 5. For raster images, review the effective PPI shown for the selected finished size.
@@ -80,11 +80,11 @@ Use the checkboxes or enter a range such as `1-3, 5` and choose **Apply** (or pr
 
 The range field is an editable draft, independent of the preview page. It clears after a successful Apply, source change/removal, Reset, or Undo. Selecting a page name only changes the preview, including when that page is excluded.
 
-Source-size mode uses each PDF page's own physical dimensions. Finished-size, sheet-count, paper, overlap, and printer-calibration settings are shared across the selected pages.
+**Original** uses each PDF page's own physical dimensions. Paper, overlap and printer calibration are shared across the selected pages. In **Set size**, locking the aspect ratio uses the specified width and preserves each page’s own proportions.
 
 ### Image and SVG sizing
 
-For PNG/JPEG files with supported print-resolution metadata, the app can derive the physical source size. Files without usable physical-size metadata are not silently assigned a print DPI; use **Finished size** instead.
+For PNG/JPEG files with supported print-resolution metadata, the app can derive the physical source size. Files without usable physical-size metadata are not silently assigned a print DPI; use **Set size** instead.
 
 SVG physical units are read directly. SVG `px` values use the CSS reference conversion of **96 px/in**. SVG is currently rasterized when it is written into the tiled PDF.
 
@@ -165,18 +165,15 @@ The generated app is designed for **fully local processing** after the HTML is l
 - The app does not use analytics, telemetry, external fonts, or an external processing API.
 - Only local settings such as layout/calibration choices may be stored in browser storage.
 
-The GitHub Pages version requires the initial HTML request. For operation with the network completely disconnected, open the generated `dist/index.html` or `dist/index.self-extract.html` locally.
+The GitHub Pages version requires the initial HTML request. For operation with the network completely disconnected, open a downloaded HTML file locally.
 
 ## Limitations
 
-- Encrypted or password-protected PDFs are not supported.
-- PDF annotation, form and stamp appearances are not copied into the tiled output. Links and other interactive features are not preserved.
-- SVG input is rasterized when exported to the tiled PDF.
-- Raster images without supported physical-size metadata require an explicit finished size.
-- Very large PDFs or high-resolution images can exceed browser/device memory or canvas limits.
-- Raster images above the app's supported pixel-area limit may be rejected instead of risking an unstable browser session.
-- Printer drivers and PDF viewers can still apply their own scaling. Use the calibration feature when physical dimensions must be accurate, and print the final PDF at 100% / Actual size.
-- The generated PDF is intended for tiling and assembly; document-level PDF features such as original annotations or interactive form behavior are outside the current scope.
+- PDFs must be unencrypted, no more than 100 MiB and 2,000 source pages. Some PDF structures are not supported. Only the visible part of each page is carried into the printable area.
+- PDF annotations, filled fields, stamps and links are not preserved. Flatten annotations or forms into the source page before importing if you need them to print.
+- Images must be no more than 100 MiB. Raster images are limited to 24 megapixels and 16,384 pixels per side; browser or device memory may impose a lower limit. JPEG density is read from JFIF or EXIF, taking EXIF orientation into account.
+- SVG is rasterized for export at a target of 150 PPI, subject to an 8,192-pixel side limit and 24-megapixel cap. The app shows the estimated output PPI.
+- Output is limited to 2,000 pages including assembly maps. If you hit the limit, select fewer source pages or reduce the finished size or overlap.
 
 ## Dependencies
 
@@ -195,11 +192,3 @@ Bug reports and feature proposals are welcome through GitHub Issues. See [CONTRI
 Copyright © 2026 ttomohisa
 
 Licensed under the [MIT License](LICENSE).
-
-
-### Output safety (v1.0.4)
-
-- Output is limited to 2,000 pages including assembly maps. Reduce overlap or finished size, or select fewer source pages if the limit is reached.
-- PDF input is limited to 100 MiB and 2,000 source pages. The reader follows active xref entries and rejects unsupported structures rather than recovering from obsolete objects. Both the printable rectangle and the original page's visible area are clipped. Annotations, filled form appearances and stamps are not carried over; flatten these into the source page content first if needed.
-- With aspect lock enabled, each page uses the specified finished width and its own source aspect ratio. With the lock off, the specified width and height are applied directly.
-- JPEG density can be read from JFIF or EXIF; EXIF orientation is considered. Image files are limited to 100 MiB. Raster images are limited to 24 megapixels and 16,384 pixels per side; device memory can impose a lower limit. SVG is rasterized at a target of 150 PPI, limited to 8,192 pixels per side and 24 megapixels; the estimated output PPI is shown.
