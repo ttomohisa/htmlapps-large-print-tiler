@@ -262,6 +262,11 @@ async function main() {
         if (file === 'dist/index.html' && [320,360,390,1360].includes(width)) await page.screenshot({path:path.join(results, `${language}-${width}-main.png`)});
         await page.locator('#helpButton').click();
         const visibleHelpText = await page.locator('#helpDialog').innerText();
+        assert.equal(await page.locator('#helpDialog .help-steps > li').count(), 3);
+        assert.equal(await page.locator('#helpDialog .help-pc').isVisible(), width > 930);
+        assert.equal(await page.locator('#helpDialog .help-phone').isVisible(), width <= 930);
+        assert.match(await page.locator('#helpPrintHeading').innerText(), /100%/);
+        assert.doesNotMatch(visibleHelpText, /CropBox|MediaBox|viewBox/);
         assert.doesNotMatch(visibleHelpText, /(?:EN\s*\/\s*JA|JA\s*[\/／]\s*EN|ヘッダーのEN|Use EN in the header)/, label + ': redundant language instructions removed');
 
             const body = page.locator('#helpDialog .dialog-body');

@@ -564,7 +564,7 @@ test('compact controls, disclosure, preview estimate and export totals have uniq
  assert.match(html,/<details[^>]+id="assemblyMapDisclosure"[^>]*>/);
  assert.match(html,/<details[^>]+id="exportFilenameDetails"[^>]*>/);
  assert.doesNotMatch(html,/<p[^>]+class="export-copy"/);
- assert.match(html,/<p data-i18n="exportBody">/);
+ assert.match(html,/<h3 data-i18n="helpStepSave">/);
 });
 test('filename summary follows sanitized input and export name',async()=>{
  const h=harness();await h.select(pdfFile('poster.pdf'));
