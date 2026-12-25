@@ -2,6 +2,9 @@
 
 ## [1.0.4] - Unreleased
 
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+
 ### Print and preview
 
 - Fix PDF preview and export clipping, including rotated pages and indirect page boxes. Follow active PDF references and reject PDFs with unsupported structures.

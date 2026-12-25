@@ -899,6 +899,42 @@
     @media (max-width: 680px), (pointer: coarse) {
       [data-bk-actions] { column-gap: 8px; }
     }
+
+    /* Browser Kitty • application information, offline in this file */
+    [data-bk-footer],[data-bk-about]{--bk-rule:var(--line,#d8e0dc);--bk-accent:var(--accent,#096652);--bk-sub:var(--muted,#52635f)}
+    html[lang^="en"] [data-bk-ja],html:not([lang^="en"]) [data-bk-en]{display:none!important}
+    [data-bk-footer]{display:block;margin:24px auto 0;padding-top:0;color:var(--bk-sub);background:transparent;border:0;font-size:12px;font-weight:400;line-height:1.55;text-align:left}
+    [data-bk-footer] .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:auto;padding:8px 0 16px;border-top:1px solid var(--bk-rule)}
+    [data-bk-footer] .footer-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+    [data-bk-footer] a.footer-link{display:inline-flex;align-items:center;gap:8px;min-height:36px;color:inherit;font-weight:500;text-decoration:none}
+    [data-bk-footer] .footer-link svg{width:16px;height:16px}
+    [data-bk-footer] a:hover,[data-bk-about] a:hover{text-decoration:underline}
+    [data-bk-panel="help"] [data-bk-about]{display:block;min-width:0;max-width:100%;margin:24px 0 0;padding:0;border:0;border-block:1px solid var(--bk-rule);border-radius:0;background:transparent;overflow-wrap:anywhere;text-align:left;line-height:1.6;font-size:14px}
+    [data-bk-about] summary,[data-bk-about] button[data-bk-copy]{min-height:44px;padding:8px 0;box-sizing:border-box;color:var(--bk-accent);cursor:pointer;font-size:13px;font-weight:600;line-height:1.6}
+    [data-bk-about]>summary{display:flex;align-items:center;gap:8px;min-height:48px;font-size:14px;list-style:none}
+    [data-bk-about]>summary::-webkit-details-marker{display:none}
+    [data-bk-about]>summary .about-icon{flex:none;width:20px;height:20px}
+    [data-bk-about]>summary .about-chevron{flex:none;width:18px;height:18px;margin-left:auto}
+    [data-bk-about][open]>summary .about-chevron{transform:rotate(180deg)}
+    [data-bk-about] details{padding:0;margin:0;border:0;border-top:1px solid var(--bk-rule);border-radius:0;background:transparent}
+    [data-bk-about] .bk-rights details{margin-left:8px}
+    [data-bk-about] .about-list{margin:0;padding:0}
+    [data-bk-about] .about-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 8px;padding:8px 0;border:0;border-top:1px solid var(--bk-rule)}
+    [data-bk-about] .about-row dt{font-size:12px;color:var(--bk-sub);font-weight:400}
+    [data-bk-about] .about-row dd{min-width:0;margin:0 0 0 auto;text-align:right;font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
+    [data-bk-about] .bk-credit,[data-bk-about] .bk-source{font-size:12px;line-height:1.65;color:var(--bk-sub);margin:8px 0;overflow-wrap:anywhere}
+    [data-bk-about] .bk-source a{display:block;color:var(--bk-accent);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;word-break:break-word}
+    [data-bk-about] pre,[data-bk-about] pre.license-text{display:block;max-width:100%;max-height:none;margin:0 0 16px;padding:0;overflow:visible;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.65;color:inherit;background:transparent;text-align:left}
+    [data-bk-about] .bk-actions{padding:0 0 8px}
+    [data-bk-about] button[data-bk-copy]{display:inline-flex;align-items:center;gap:8px;margin:0;background:none;box-shadow:none;border:0;text-align:left;width:auto}
+    [data-bk-about] [role=status]{display:block;color:var(--bk-sub);font-size:13px}
+    [data-bk-about] [data-bk-select]{box-sizing:border-box;width:100%;font-size:14px;line-height:1.5;resize:vertical;padding:8px}
+    [data-bk-about] [hidden],[data-bk-footer] [hidden]{display:none!important}
+    [data-bk-about] :focus-visible,[data-bk-footer] a:focus-visible{outline:2px solid var(--bk-accent);outline-offset:-2px}
+    @media(max-width:820px){[data-bk-footer]{display:none!important}}
+    [data-bk-panel="help"] .dialog-body,[data-bk-panel="help"] .help-body{flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+    [data-bk-panel="help"] [data-bk-about] pre{tab-size:2}
+    @media(max-width:820px){.local-badge,.local-processing-badge,.app-overview .privacy-chip,#localBadge,[data-i18n=localBadge]{display:none!important}}
   </style>
 </head>
 <body>
@@ -1143,7 +1179,7 @@
     <!-- APP:END -->
   </main>
 
-  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">v1.0.4</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-large-print-tiler" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
+  <footer data-bk-footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">v1.0.4</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-large-print-tiler" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
 
   <div class="mobile-action-bar" id="mobileActionBar" data-visible="false" aria-hidden="true">
     <p class="mobile-action-reason" id="mobileActionReason" role="status" hidden style="margin:0"></p>
@@ -1182,7 +1218,7 @@
         <p data-i18n="helpPdfNotes">PDFの注釈やフォームへの入力、スタンプは出力されません。必要なら、元のPDFで内容をページに焼き込んでから読み込んでください。</p>
         <p data-i18n="helpPrivacyBody">ファイルはこのアプリから外部に送信されません。</p>
       </div>
-        <details class="build-details">
+        <details data-bk-about class="build-details">
           <summary>
             <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
             <span data-i18n="buildInfo">アプリ情報</span>
@@ -1190,10 +1226,10 @@
           </summary>
           <dl class="about-list">
             <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
-            <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+            <div class="about-row"><dt data-i18n="appLicense">本体ライセンス</dt><dd>MIT License</dd></div>
             <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd id="builtAt">—</dd></div>
           </dl>
-          <details class="license-details">
+          <details data-bk-license class="license-details">
             <summary data-i18n="licenseTextTitle">ライセンス全文</summary>
             <pre class="license-text" id="appLicenseText">MIT License
 
@@ -1398,7 +1434,23 @@ SOFTWARE.</pre>
 
    END OF TERMS AND CONDITIONS</pre>
           </details>
+        <div data-bk-info data-name="<!--BK:NAME-->" data-version="<!--BK:VERSION-->" data-built="<!--BK:TIME-->" data-revision="<!--BK:REV-->" data-variant="<!--BK:VARIANT-->">
+          <p class="bk-credit"><!--BK:CREDIT--></p>
+          <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><!--BK:SOURCELINK--></div>
+          <div class="bk-actions">
+            <button type="button" data-bk-copy>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
+              <span data-bk-ja>バージョン情報をコピー</span><span data-bk-en>Copy version info</span>
+            </button>
+            <span role="status" aria-live="polite"></span>
+            <textarea data-bk-select hidden readonly rows="4" aria-label="Version info"></textarea>
+          </div>
+        </div>
+        <details class="bk-rights" data-bk-notices>
+          <summary><span data-bk-ja>同梱ソフトウェアの原文と帰属表示</span><span data-bk-en>Bundled licenses and credits</span></summary>
+          <!--BK:NOTICES-->
         </details>
+      </details>
       <!-- APP:HELP:END -->
     </div>
   </dialog>
@@ -1496,7 +1548,7 @@ SOFTWARE.</pre>
           modeSummaryOriginal: '元サイズ', modeSummaryFinished: '指定サイズ', modeSummarySheets: '枚数から算出', exportFilename: '保存ファイル名', exportPdf: '分割PDFを保存', exportReady: '分割して保存できます。', exportNeedPdf: '対応ファイルを選ぶと分割PDFを保存できます。', exportNeedPages: '出力するPDFページを1ページ以上選択してください。', exportWorking: '分割PDFを生成しています…', exportProgress: '{done} / {total} ページを準備', cancelExport: '生成をキャンセル', exportCancelling: '生成をキャンセルしています…', exportCancelled: 'PDF生成をキャンセルしました。', exportDone: '{count}ページの分割PDFを保存しました。', imageReading: '画像を読み取っています…', imageReadDone: '画像情報を読み取りました。', imageReadError: 'この画像を読み取れませんでした。別のファイルで試してください。', imageNoPhysical: 'この画像には印刷サイズの情報がありません。完成サイズを指定してください。', imagePhysicalMetadata: '埋め込み解像度から算出', imagePhysicalCss: 'CSS 96 px/in 基準', imagePhysicalUnknown: '情報なし', imageOutputRaster: '元ピクセルを維持', imageOutputSvgRaster: 'SVGを画像化', ppiHigh: '高精細', ppiPrint: '印刷向け', ppiPoster: '大型掲示向け', ppiLow: '粗く見える可能性', ppiVector: 'ベクター入力', pdfReading: 'PDFを読み取っています…', pdfReadDone: 'PDFの{count}ページを読み取りました。', pdfReadError: 'このPDFは現在の読み取り方式では解析できませんでした。別のPDFで試してください。', pdfEncrypted: '暗号化・パスワード保護されたPDFにはこのバージョンでは対応していません。', pdfUnsupportedContents: 'このPDFのページ内容は現在の分割出力方式では扱えません。', pdfExportError: '分割PDFを生成できませんでした。',
           errorSheetLimit: '出力は組み立て図を含め最大2,000ページです。完成サイズや重なりを減らしてください。', pdfTooLarge: '100 MiBを超えるPDFは分割してから読み込んでください。', imageTooLarge: '画像が大きすぎます。100 MiB以下、24メガピクセル以下、最大辺16,384px以下に縮小してください。', canvasError: '画像を描画できませんでした。画像を縮小するか、別のブラウザーで試してください。', pdfAnnotationWarning: 'PDFの注釈・入力済みフォーム・スタンプなどは印刷結果に含まれない場合があります。必要なら元のPDFをフラット化してください。', ppiSvg: '出力予定：約{ppi} PPI', errorPositiveSize: '幅と高さは0より大きい値にしてください。', errorMargin: 'プリンター余白が大きすぎて印刷可能範囲がなくなっています。', errorOverlap: '重なりは印刷可能な幅・高さより小さくしてください。', errorSheets: '用紙枚数は1以上の整数にしてください。', warningManySheets: 'この設定では{count}枚必要です。入力値を確認してください。',
           helpStepPick: "ファイルを選ぶ", helpPageRange: "PDFの一部だけを印刷する場合は「出力ページ」を開き、ページを選びます。「1-3, 5」のように範囲でも指定できます。", helpStepSettings: "サイズと用紙を決める", helpSizeBody: "元の大きさで印刷するなら「原寸」を選びます。大きさを変える場合は「サイズ指定」、使う紙の枚数から決める場合は「枚数指定」を選びます。", helpStepSave: "分割を確認して保存する", helpSaveDesktop: "右のプレビューで分割位置と必要枚数を確認し、「分割PDFを保存」を押します。", helpSaveMobile: "画面下の「プレビューを見る」で分割位置と必要枚数を確認し、「PDF保存」を押します。", helpPrintTitle: "印刷は「100%／実際のサイズ」", helpPrintScale: "印刷画面の「用紙に合わせる」はオフにします。", helpPrintMargin: "端が切れる場合は、アプリの「プリンター余白」を広げてPDFを作り直します。", helpPdfNotes: "PDFの注釈やフォームへの入力、スタンプは出力されません。必要なら、元のPDFで内容をページに焼き込んでから読み込んでください。", helpPrivacyBody: "ファイルはこのアプリから外部に送信されません。",
-          buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文', thirdPartyTitle: '使用ライブラリ・ライセンス', pdfjsLicensePurpose: 'PDF.jsはPDFのプレビュー表示に使用しています。', fileFallback: 'ファイルから選択', confirmTitle: '確認', confirmAction: '実行する', cancel: 'キャンセル', resetTitle: '初期設定に戻しますか？', resetMessage: '選択したファイルを外し、寸法と用紙設定を初期状態へ戻します。', resetConfirm: '初期設定に戻す', resetDone: '初期設定に戻しました', fileSelected: 'ファイルを選択しました。', unsupportedFile: 'この形式は選択できません。PDF / PNG / JPEG / WebP / SVGを選んでください。', fileRemoved: 'ファイルを外しました', undo: '元に戻す', fileRestored: 'ファイルを戻しました', backToPaper: '用紙設定に戻る', mobilePreview: 'プレビューを見る', mobileSave: 'PDF保存', mobileCancel: 'キャンセル', mobileSummary: '{count}枚 · {paper}', mobileProgress: '{done}/{total}ページ生成中'
+          buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: '本体ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文', thirdPartyTitle: '使用ライブラリ・ライセンス', pdfjsLicensePurpose: 'PDF.jsはPDFのプレビュー表示に使用しています。', fileFallback: 'ファイルから選択', confirmTitle: '確認', confirmAction: '実行する', cancel: 'キャンセル', resetTitle: '初期設定に戻しますか？', resetMessage: '選択したファイルを外し、寸法と用紙設定を初期状態へ戻します。', resetConfirm: '初期設定に戻す', resetDone: '初期設定に戻しました', fileSelected: 'ファイルを選択しました。', unsupportedFile: 'この形式は選択できません。PDF / PNG / JPEG / WebP / SVGを選んでください。', fileRemoved: 'ファイルを外しました', undo: '元に戻す', fileRestored: 'ファイルを戻しました', backToPaper: '用紙設定に戻る', mobilePreview: 'プレビューを見る', mobileSave: 'PDF保存', mobileCancel: 'キャンセル', mobileSummary: '{count}枚 · {paper}', mobileProgress: '{done}/{total}ページ生成中'
         },
         en: {
           brandMeta: 'Actual-size tiling · Print across sheets', helpTitle: 'How to use & notes', close: 'Close', lead: 'Split a PDF or image into sheets for printing on A4 or other paper sizes.', localBadge: 'Fully local processing',
@@ -1509,7 +1561,7 @@ SOFTWARE.</pre>
           modeSummaryOriginal: 'Source size', modeSummaryFinished: 'Explicit size', modeSummarySheets: 'Derived from sheets', exportFilename: 'Save filename', exportPdf: 'Save tiled PDF', exportReady: 'Ready to split and save.', exportNeedPdf: 'Choose a supported file to enable tiled PDF export.', exportNeedPages: 'Select at least one PDF page to export.', exportWorking: 'Generating tiled PDF…', exportProgress: 'Preparing page {done} / {total}', cancelExport: 'Cancel generation', exportCancelling: 'Cancelling generation…', exportCancelled: 'PDF generation cancelled.', exportDone: 'Saved a {count}-page tiled PDF.', imageReading: 'Reading image…', imageReadDone: 'Read image information.', imageReadError: 'This image could not be read. Try another file.', imageNoPhysical: 'This image has no physical-size metadata. Set the finished size explicitly.', imagePhysicalMetadata: 'From embedded resolution', imagePhysicalCss: 'CSS 96 px/in basis', imagePhysicalUnknown: 'Not available', imageOutputRaster: 'Source pixels preserved', imageOutputSvgRaster: 'SVG rasterized', ppiHigh: 'High detail', ppiPrint: 'Print-ready', ppiPoster: 'Large-display range', ppiLow: 'May look coarse', ppiVector: 'Vector source', pdfReading: 'Reading PDF…', pdfReadDone: 'Read {count} PDF pages.', pdfReadError: 'This PDF could not be parsed by the current reader. Try another PDF.', pdfEncrypted: 'Encrypted or password-protected PDFs are not supported in this version.', pdfUnsupportedContents: 'This page content cannot be handled by the current tile-export method.', pdfExportError: 'Could not generate the tiled PDF.',
           errorSheetLimit: 'Output is limited to 2,000 pages including assembly maps. Reduce the finished size or overlap.', pdfTooLarge: 'Split PDFs over 100 MiB before opening them.', imageTooLarge: 'Resize the image to at most 100 MiB, 24 megapixels and 16,384 pixels per side.', canvasError: 'The image could not be drawn. Reduce its size or try another browser.', pdfAnnotationWarning: 'PDF annotations, filled forms and stamps may be missing from the printed output. Flatten the source PDF first if needed.', ppiSvg: 'Estimated output: about {ppi} PPI', errorPositiveSize: 'Width and height must be greater than zero.', errorMargin: 'The printer margin leaves no printable area.', errorOverlap: 'Overlap must be smaller than both printable dimensions.', errorSheets: 'Sheet counts must be integers of 1 or more.', warningManySheets: 'This setup needs {count} sheets. Check the input values.',
           helpStepPick: "Choose a file", helpPageRange: "To print only part of a PDF, open Output pages and select the pages you want. You can also enter a range such as 1-3, 5.", helpStepSettings: "Set the size and paper", helpSizeBody: "Choose Original to keep the source size, Set size for specific dimensions, or Sheet count to work from the number of sheets you want to use.", helpStepSave: "Check the layout and save", helpSaveDesktop: "Check the split lines and sheet count in the preview on the right, then choose Save tiled PDF.", helpSaveMobile: "Tap View preview at the bottom to check the split lines and sheet count, then tap Save PDF.", helpPrintTitle: "Print at 100% / Actual size", helpPrintScale: "Turn off “Fit to page” in the print dialog.", helpPrintMargin: "If the edges are cut off, increase Printer margin in the app and save a new PDF.", helpPdfNotes: "PDF comments, filled form fields, and stamps are not included. If you need them, flatten the source PDF before opening it here.", helpPrivacyBody: "The app does not send your files anywhere.",
-          buildInfo: 'About this app', appVersion: 'Version', appLicense: 'License', builtAt: 'Built at', licenseTextTitle: 'Full license text', thirdPartyTitle: 'Third-party library & license', pdfjsLicensePurpose: 'PDF.js is used for PDF previews.', fileFallback: 'Choose from files', confirmTitle: 'Confirm', confirmAction: 'Continue', cancel: 'Cancel', resetTitle: 'Reset settings?', resetMessage: 'Remove the selected file and restore the default document, paper, margin, and overlap values.', resetConfirm: 'Reset', resetDone: 'Settings reset', fileSelected: 'File selected.', unsupportedFile: 'Unsupported file type. Choose PDF, PNG, JPEG, WebP, or SVG.', fileRemoved: 'File removed', undo: 'Undo', fileRestored: 'File restored', backToPaper: 'Back to paper settings', mobilePreview: 'View preview', mobileSave: 'Save PDF', mobileCancel: 'Cancel', mobileSummary: '{count} sheets · {paper}', mobileProgress: 'Generating {done}/{total}'
+          buildInfo: 'About this app', appVersion: 'Version', appLicense: 'App license', builtAt: 'Built at', licenseTextTitle: 'Full license text', thirdPartyTitle: 'Third-party library & license', pdfjsLicensePurpose: 'PDF.js is used for PDF previews.', fileFallback: 'Choose from files', confirmTitle: 'Confirm', confirmAction: 'Continue', cancel: 'Cancel', resetTitle: 'Reset settings?', resetMessage: 'Remove the selected file and restore the default document, paper, margin, and overlap values.', resetConfirm: 'Reset', resetDone: 'Settings reset', fileSelected: 'File selected.', unsupportedFile: 'Unsupported file type. Choose PDF, PNG, JPEG, WebP, or SVG.', fileRemoved: 'File removed', undo: 'Undo', fileRestored: 'File restored', backToPaper: 'Back to paper settings', mobilePreview: 'View preview', mobileSave: 'Save PDF', mobileCancel: 'Cancel', mobileSummary: '{count} sheets · {paper}', mobileProgress: 'Generating {done}/{total}'
         }
       };
 
@@ -3551,6 +3603,64 @@ Q
       });
 
       applyLanguage();
+    })();
+  </script>
+  <script data-bk-info-actions>
+    // Only public build metadata belongs on the clipboard.
+    (() => {
+      'use strict';
+      const panel = document.querySelector('[data-bk-panel="help"]');
+      const about = panel.querySelector('[data-bk-about]');
+      const info = about.querySelector('[data-bk-info]');
+      const copy = info.querySelector('[data-bk-copy]');
+      const status = info.querySelector('[role="status"]');
+      const selection = info.querySelector('[data-bk-select]');
+      let action = 0;
+      const japanese = () => document.documentElement.lang.startsWith('ja');
+      function clearFeedback() {
+        action++;
+        selection.hidden = true;
+        selection.value = '';
+        status.textContent = '';
+      }
+      function showBuildTime() {
+        const stamp = about.querySelector('#builtAt, #buildDate, #buildTime, #appBuildUtc, #buildMeta, [data-bk-time]');
+        if (stamp) stamp.textContent = info.dataset.built;
+      }
+      about.addEventListener('toggle', () => {
+        if (about.open) showBuildTime();
+        else clearFeedback();
+      });
+      about.querySelector('summary').addEventListener('click', showBuildTime);
+      function resetAbout() {
+        clearFeedback();
+        about.open = false;
+        about.querySelectorAll('details[open]').forEach(node => { node.open = false; });
+      }
+      panel.addEventListener('close', resetAbout);
+      if (panel.tagName === 'DIV') {
+        new MutationObserver(() => {
+          if (!panel.getClientRects().length) resetAbout();
+        }).observe(panel, {attributes:true, attributeFilter:['hidden','class','style','aria-hidden']});
+      }
+      copy.addEventListener('click', async () => {
+        clearFeedback();
+        const current = action;
+        const {name, version, built, variant, revision} = info.dataset;
+        const text = [name, 'v' + version, built, variant, revision].filter(Boolean).join(' / ');
+        try {
+          await navigator.clipboard.writeText(text);
+          if (action === current) status.textContent = japanese() ? 'コピーしました' : 'Copied';
+        } catch {
+          if (action !== current || !about.open) return;
+          status.textContent = japanese() ? '選択した文字を手動でコピーしてください。' : 'Copy the selected text manually.';
+          selection.setAttribute('aria-label', japanese() ? 'バージョン情報' : 'Version info');
+          selection.value = text;
+          selection.hidden = false;
+          selection.focus();
+          selection.select();
+        }
+      });
     })();
   </script>
 </body>

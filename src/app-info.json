@@ -1,0 +1,20 @@
+{
+  "license": "MIT License",
+  "licenseHeading": "MIT License",
+  "copyright": "Copyright (c) 2026 ttomohisa",
+  "repository": "",
+  "includeNotices": true,
+  "bundled": [
+    {
+      "name": "pdfjs-dist 6.3.289",
+      "file": "licenses/bundled/pdfjs-dist-LICENSE.txt",
+      "sha256": "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe"
+    }
+  ],
+  "sources": [
+    {
+      "component": "pdfjs-dist 6.3.289",
+      "sha256": "06f25e887adc6489f04c9fcb14198c77e4e5623a59a0bba5c4cea5838a4f1241"
+    }
+  ]
+}

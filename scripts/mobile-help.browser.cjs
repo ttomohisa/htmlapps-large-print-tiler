@@ -251,7 +251,7 @@ async function main() {
                 && [...range.getClientRects()].every(rect => rect.left >= box.left - 1 && rect.right <= box.right + 1 && rect.top >= box.top - 1 && rect.bottom <= box.bottom + 1);
             }), label + ': badge text fits');
             assert.equal(await page.locator('main #buildVersion').count(), 0, label);
-            assert.equal(await page.locator('footer').isVisible(), width > 930, label);
+            assert.equal(await page.locator('footer').isVisible(), page.viewportSize().width > 820, label);
             await prepareApp(page, width, label);
             assert.equal(await page.locator('#desktopExportButton').isVisible(), width > 930, label + ': desktop toolbar breakpoint');
             if (file === 'dist/index.html' && width === 1360) await auditDesktopWorkflow(page, label, language === 'ja');
@@ -285,6 +285,7 @@ async function main() {
             }
             await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
             const finalItem = page.locator('[data-i18n="thirdPartyTitle"]');
+            await finalItem.scrollIntoViewIfNeeded();
             const finalBox = await finalItem.boundingBox(), bodyBox = await body.boundingBox();
             console.log('GEOMETRY ' + label + ' ' + JSON.stringify({ finalBox, bodyBox, viewportHeight: height }));
             assert.ok(finalBox && bodyBox && finalBox.y >= 0 && finalBox.y + finalBox.height <= height && finalBox.y >= bodyBox.y - 1 && finalBox.y + finalBox.height <= bodyBox.y + bodyBox.height + 1, label + ': final Help item reachable');

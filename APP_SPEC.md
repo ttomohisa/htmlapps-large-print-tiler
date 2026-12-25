@@ -224,7 +224,7 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 
 ## Shared mobile footer and Help build information
 
-- Hide only the informational page footer at the existing mobile-workflow breakpoint (930px, including tablet widths where the existing Preview/Save bar is shown); preserve functional bottom navigation/actions and Help controls.
+- Preserve Preview/Save, bottom navigation and Help. Keep their existing 930px breakpoint independent of footer visibility.
 - The existing build-information disclosure is the final item inside the scrollable Help body, retaining its metadata IDs, population, and desktop/mobile availability.
 
 
@@ -241,7 +241,7 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 - The header has no version badge; retain the app name and language/help actions. The subtitle describes printing large artwork across sheets; the separate local-processing badge is unchanged.
 - Help starts with three steps and a plain actual-size printing section. Match the save guidance to the 930px workflow breakpoint and keep licenses under About this app.
 - The final disclosure in Help is About this app / アプリ情報, with version, MIT license, UTC build timestamp, full MIT text and separate PDF.js Apache 2.0 notices/license text. No runtime network dependency is added.
-- Desktop footer aligns to the header container, shows the version and MIT License on the left and the repository link on the right. Hide it at the existing 930px mobile-workflow breakpoint without affecting Preview/Save controls.
+- Desktop footer aligns to the header container, shows the version and MIT License on the left and the repository link on the right. Hide it at or below 820px without affecting Preview/Save controls.
 
 - The introduction contains a short description without a separate hero heading. Input is labeled PDF or image, with PNG/JPEG/WebP/SVG explicitly listed. The drop icon points down into a tray. On compact screens (up to 767px, or coarse pointer with height up to 600px), hide the local-processing badge and header tagline; retain the unrestricted file-picker action as a subdued, separate, 44px-high control inside the drop area. Hide desktop drag instructions there. Both file pickers are disabled during export.
 
@@ -258,3 +258,11 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 - Show selected-source tile totals and separate assembly map/PDF page counts; keep the active page dimensions/grid clear. Explicitly label no-source layout as an estimate, keep calculation functional, and prevent saving without a source. Collapse the map preview independently of its include checkbox; display the automatically assigned filename and allow editing by disclosure. Keep Help concise; document the calculation and vector/raster behavior in the README and this specification.
 - Group the assembly aids into three compact full-width rows with centered icons and end-aligned checkboxes; keep each entire row tappable.
 - Mobile save uses the same validity constraints as desktop and exposes the reason for a disabled export. Preserve export/cancellation, error reporting, local processing and existing offline distribution.
+
+## Offline application information
+
+- Keep the app title, language switch and Help in the header. Use the desktop footer for the version, the app license and the configured GitHub link. At 820 CSS pixels or less hide the informational footer, preserving controls and operational notices.
+- Finish Help with a collapsed **アプリ情報 / About this app** section. Show the same release version, a UTC build timestamp and the original license. Keep the source address readable offline. A repository link opens only at the user's request.
+- Copy only the public app name, version, build time, variant and source revision when available. If clipboard access fails, offer the same text for manual copying. Never read the clipboard or include file paths or user input in this operation.
+- Test both languages with a keyboard, a narrow viewport and a clean offline browser. Verify the last line of the license is reachable, Escape closes Help and keyboard focus returns to the trigger.
+- Keep `src/app-info.json` aligned with `LICENSE`, the repository configuration and the actual distributed components. The builder reads these files locally through `scripts/expand-app-info.ps1`. Review the original attribution, license, notice, applicable source and distribution terms before changing a component or its recorded digest. Bundled text hashes use UTF-8 without BOM, trimmed and with LF line endings.
