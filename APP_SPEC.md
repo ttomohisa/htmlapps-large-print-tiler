@@ -4,7 +4,7 @@
 
 - **Name:** Large Print Tiler
 - **Japanese name:** 大判分割印刷
-- **Version:** 1.0.4
+- **Version:** 1.0.6
 - **Repository:** `ttomohisa/htmlapps-large-print-tiler`
 - **Purpose:** Split large PDF/image/SVG content across ordinary paper while keeping intended physical size, printer margin, overlap, and image resolution explicit.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`.
@@ -270,3 +270,7 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 ## v1.0.5 — Interaction requirements
 
 Status messages stay clear of controls and allow clicks and taps through the message text.
+
+## v1.0.6 — Interaction requirements
+
+Keep the dimensions and PDF actions visible after reading an image. On narrow screens the short confirmation appears beside the app icon.
