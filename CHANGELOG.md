@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.6] - 2026-12-26
+
+- Keep the dimensions and PDF actions visible after reading an image. On narrow screens the short confirmation appears beside the app icon.
+
 ## [1.0.5] - 2026-12-26
 
 - Status messages stay clear of controls and allow clicks and taps through the message text.

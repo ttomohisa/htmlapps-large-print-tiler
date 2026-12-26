@@ -200,3 +200,9 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.0.5
 
 Status messages stay clear of controls and allow clicks and taps through the message text.
+
+## v1.0.6
+
+Keep the dimensions and PDF actions visible after reading an image. On narrow screens the short confirmation appears beside the app icon.
+
+After building, run `node scripts/verify-ux.cjs` with Playwright available to check these interactions in Japanese and English.

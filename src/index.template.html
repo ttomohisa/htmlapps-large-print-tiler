@@ -938,6 +938,19 @@
       .app-toast:not(.show){visibility:hidden}
     .app-toast.show button{pointer-events:auto}
     @media(max-width:980px){.app-toast{bottom:calc(90px + env(safe-area-inset-bottom))}}
+    /* Use the title slot for the short load confirmation without moving the workspace. */
+    @media (max-width: 980px) {
+      body:has(.app-toast.header-status.show) .app-header .brand-copy { opacity: 0; }
+      .app-toast.header-status {
+        top: 0; bottom: auto; left: 54px; right: 116px; width: auto; max-width: none;
+        min-height: var(--header-height); padding: 0; border: 0; border-radius: 0;
+        background: transparent; box-shadow: none; transform: none; transition: none;
+      }
+      .app-toast.header-status .app-toast-message { font-size: 13px; line-height: 1.32; text-wrap: balance; }
+    }
+    @media (min-width: 601px) and (max-width: 980px) {
+      .app-toast.header-status { left: 76px; right: 152px; }
+    }
   </style>
 </head>
 <body>
@@ -1182,7 +1195,7 @@
     <!-- APP:END -->
   </main>
 
-  <footer data-bk-footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">v1.0.5</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-large-print-tiler" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
+  <footer data-bk-footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">v1.0.6</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-large-print-tiler" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
 
   <div class="mobile-action-bar" id="mobileActionBar" data-visible="false" aria-hidden="true">
     <p class="mobile-action-reason" id="mobileActionReason" role="status" hidden style="margin:0"></p>
@@ -1809,7 +1822,7 @@ SOFTWARE.</pre>
       const AppToast = (() => {
         const root = $('#appToast'); const message = $('#appToastMessage'); const action = $('#appToastAction'); let timer = 0; let actionHandler = null;
         function dismiss() { clearTimeout(timer); timer = 0; root.classList.remove('show'); actionHandler = null; }
-        function show({ message: text = '', actionLabel = '', onAction = null, duration = 3200, tone = 'default' } = {}) { clearTimeout(timer); message.textContent = String(text); root.dataset.tone = tone; actionHandler = typeof onAction === 'function' ? onAction : null; action.textContent = actionLabel || ''; action.hidden = !actionHandler || !actionLabel; root.classList.add('show'); if (duration > 0) timer = window.setTimeout(dismiss, duration); return Object.freeze({ dismiss }); }
+        function show({ message: text = '', actionLabel = '', onAction = null, duration = 3200, tone = 'default', headerStatus = false } = {}) { clearTimeout(timer); message.textContent = String(text); root.dataset.tone = tone; root.classList.toggle('header-status', headerStatus && !actionLabel); actionHandler = typeof onAction === 'function' ? onAction : null; action.textContent = actionLabel || ''; action.hidden = !actionHandler || !actionLabel; root.classList.add('show'); if (duration > 0) timer = window.setTimeout(dismiss, duration); return Object.freeze({ dismiss }); }
         action.addEventListener('click', () => { const handler = actionHandler; dismiss(); if (handler) handler(); });
         return Object.freeze({ show, dismiss });
       })();
@@ -3379,7 +3392,7 @@ Q
         $('#sourceNote').textContent=translate('imageReading'); $('#exportStatus').textContent=translate('imageReading');
         try {
           const parsed=await parseImageSource(file,generation); if (!parsed || generation!==sourceGeneration) return; imageSource=parsed; sourceStatusKey=''; sourcePreviewUrl=URL.createObjectURL(file); applyParsedSourceSize(parsed);
-          update(); renderSelectedFile(); showToast(translate('imageReadDone'),{tone:'success'});
+          update(); renderSelectedFile(); showToast(translate('imageReadDone'),{tone:'success', headerStatus:true});
         } catch(error) {
           if (generation!==sourceGeneration) return; console.error(error); imageSource=null; clearSourcePreview(); const key=error?.message==='image-too-large'?'imageTooLarge':'imageReadError'; sourceStatusKey=key; renderSelectedFile(); renderDynamic(); $('#exportStatus').textContent=translate(key); showToast(translate(key),{tone:'warning',duration:6000});
         }
