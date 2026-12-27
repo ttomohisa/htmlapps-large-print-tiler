@@ -4,7 +4,7 @@
 
 - **Name:** Large Print Tiler
 - **Japanese name:** 大判分割印刷
-- **Version:** 1.0.6
+- **Version:** 1.0.7
 - **Repository:** `ttomohisa/htmlapps-large-print-tiler`
 - **Purpose:** Split large PDF/image/SVG content across ordinary paper while keeping intended physical size, printer margin, overlap, and image resolution explicit.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`.
@@ -274,3 +274,7 @@ Status messages stay clear of controls and allow clicks and taps through the mes
 ## v1.0.6 — Interaction requirements
 
 Keep the dimensions and PDF actions visible after reading an image. On narrow screens the short confirmation appears beside the app icon.
+
+## v1.0.7 — Interaction requirements
+
+The app name stays available as the main heading while you work. Assistive technology can identify each sheet in the tiled preview as a separate button.

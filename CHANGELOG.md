@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.7] - 2026-12-27
+
+- The app name stays available as the main heading while you work. Assistive technology can identify each sheet in the tiled preview as a separate button.
+
 ## [1.0.6] - 2026-12-26
 
 - Keep the dimensions and PDF actions visible after reading an image. On narrow screens the short confirmation appears beside the app icon.
