@@ -206,3 +206,7 @@ Status messages stay clear of controls and allow clicks and taps through the mes
 Keep the dimensions and PDF actions visible after reading an image. On narrow screens the short confirmation appears beside the app icon.
 
 After building, run `node scripts/verify-ux.cjs` with Playwright available to check these interactions in Japanese and English.
+
+## v1.0.7
+
+The app name stays available as the main heading while you work. Assistive technology can identify each sheet in the tiled preview as a separate button.
