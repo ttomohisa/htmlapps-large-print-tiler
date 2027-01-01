@@ -26,7 +26,9 @@ function pdfFile(name = 'alpha.pdf', text = 'ALPHA SOURCE', width = 100, height 
   const offsets = bodies.map((body, i) => { const offset = textPdf.length; textPdf += `${i + 1} 0 obj\n${body}\nendobj\n`; return offset; });
   const xref = textPdf.length;
   textPdf += `xref\n0 6\n0000000000 65535 f \n${offsets.map(offset => `${String(offset).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
-  const bytes = Buffer.from(textPdf);
+  return pdfInput(Buffer.from(textPdf), name);
+}
+function pdfInput(bytes, name = 'single.pdf') {
   return { name, type: 'application/pdf', size: bytes.length, arrayBuffer: async () => Uint8Array.from(bytes).buffer };
 }
 function imageFile(name = 'alpha.png') {
@@ -495,6 +497,39 @@ test('authoritative classic xref rejects missing or altered object offsets', asy
   assert.equal(h.run('pdfSource'),null);assert.equal(h.node('#exportPdfButton').disabled,true);
 });
 
+test('PDF comments and NUL padding after EOF preserve the page and its vector output', async () => {
+  const h = harness(), single = fs.readFileSync(path.join(__dirname, 'fixtures/single.pdf'));
+  for (const suffix of ['\n% extra trailer comment\n', '\0\0', '\r\n% first\r% second\n\0\t\f ']) {
+    await h.select(pdfInput(Buffer.concat([single, Buffer.from(suffix)])));
+    assert.equal(h.run('pdfSource?.pages.length'), 1, JSON.stringify(suffix));
+    assert.equal(h.node('#exportPdfButton').disabled, false);
+    await h.export();
+    assert.match(h.downloads.pop().bytes.toString('latin1'), /SINGLE VECTOR/);
+  }
+});
+
+test('missing or invalid final xrefs report a read error without exporting a stale revision', async () => {
+  const h = harness(), original = Buffer.from(await pdfFile().arrayBuffer()).toString();
+  for (const text of [original.split('startxref')[0], original + '5 0 obj\n', original + 'startxref\n0\n%%EOF\n']) {
+    await h.select(pdfInput(Buffer.from(text)));
+    assert.equal(h.node('#exportStatus').textContent, 'pdfReadError');
+    assert.equal(h.run('pdfSource'), null);
+    assert.equal(h.node('#exportPdfButton').disabled, true);
+  }
+});
+
+test('trailing whitespace and comments preserve encryption and page-content errors', async () => {
+  const h = harness(), original = Buffer.from(await pdfFile().arrayBuffer()).toString();
+  for (const [text, expected] of [
+    [original.replace('/Size 6', '/Size 6 /Encrypt 6 0 R'), 'pdfEncrypted'],
+    [original.replace('/Contents 5 0 R', '/Contents 4 0 R'), 'pdfUnsupportedContents']
+  ]) {
+    await h.select(pdfInput(Buffer.from(text + '\0% end\n')));
+    assert.equal(h.node('#exportStatus').textContent, expected);
+    assert.equal(h.node('#exportPdfButton').disabled, true);
+  }
+});
+
 test('assembly map counts toward the output limit on single sources', () => {
   const h=harness();h.run('state.sizeMode="sheets";state.sheetCols=40;state.sheetRows=50;state.includeAssemblyMap=false;');
   assert.equal(h.run('calculateLayout().count'),2000);
@@ -518,9 +553,15 @@ test('incremental xref update overrides old content and free entries are not res
   const object=original.length, revision='5 0 obj\n<< /Length '+content.length+' >>\nstream\n'+content+'endstream\nendobj\n';
   const xref=object+revision.length;
   const updated=original+revision+'xref\n5 1\n'+String(object).padStart(10,'0')+' 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R /Prev '+oldXref+' >>\nstartxref\n'+xref+'\n%%EOF\n';
-  const bytes=Buffer.from(updated,'latin1');
-  await h.select({...file,size:bytes.length,arrayBuffer:async()=>Uint8Array.from(bytes).buffer});
-  await h.export();assert.equal(h.errors.length,0);assert.match(h.downloads[0].bytes.toString(),/UPDATED SOURCE/);assert(!h.downloads[0].bytes.includes(Buffer.from('ALPHA SOURCE')));
+  for (const suffix of ['', '% extra comment\n\0']) {
+    await h.select(pdfInput(Buffer.from(updated + suffix, 'latin1')));
+    assert.equal(h.node('#exportPdfButton').disabled, false);
+    await h.export();
+    assert.equal(h.errors.length, 0);
+    const output = h.downloads.pop().bytes.toString();
+    assert.match(output, /UPDATED SOURCE/);
+    assert.doesNotMatch(output, /ALPHA SOURCE/);
+  }
   const invalid=Buffer.from(original+'xref\n5 1\n0000000000 00001 f \ntrailer\n<< /Size 6 /Root 1 0 R /Prev '+oldXref+' >>\nstartxref\n'+original.length+'\n%%EOF\n','latin1');
   await h.select({...file,size:invalid.length,arrayBuffer:async()=>Uint8Array.from(invalid).buffer});
   assert.equal(h.run('pdfSource'),null);assert.equal(h.node('#exportPdfButton').disabled,true);

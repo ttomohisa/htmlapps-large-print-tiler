@@ -4,7 +4,7 @@
 
 - **Name:** Large Print Tiler
 - **Japanese name:** 大判分割印刷
-- **Version:** 1.0.7
+- **Version:** 1.0.8
 - **Repository:** `ttomohisa/htmlapps-large-print-tiler`
 - **Purpose:** Split large PDF/image/SVG content across ordinary paper while keeping intended physical size, printer margin, overlap, and image resolution explicit.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`.
@@ -13,9 +13,9 @@
 
 This is not a poster-design editor. The core job is physical-size-aware tiling for print. Files are processed locally in the browser and are not uploaded by the app.
 
-## 3. v1.0.0 Stable release scope
+## 3. Stable release scope
 
-v1.0.0 is the initial stable release. No new processing subsystem is introduced beyond the v0.9.0 release candidate; the goal is to publish the behavior accumulated through v0.8.4 after the complete Browser Kitty release surface passed the final regression.
+The first stable release was v1.0.0. The following requirements apply to the current version in `app.config.json`.
 
 Stable-release requirements:
 
@@ -30,7 +30,7 @@ Stable-release requirements:
 - Sheet Preview must close with the close button, Escape, or a click on the backdrop; interactions inside the dialog must not close it.
 - Keep runtime external communication at zero with `connect-src 'none'` and embedded dependencies only.
 - Keep normal standalone and self-extract outputs behaviorally equivalent, with byte-for-byte restoration of `dist/index.html` from the self-extract payload.
-- Release documentation, favicon, screenshots, dependency manifests, and version labels must all identify v1.0.0 consistently.
+- Keep release documentation, manifests, and version labels consistent with the configured version. Use the current favicon and representative screenshots.
 
 ## 4. Calibration contract
 
@@ -158,7 +158,7 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 - Calibration and layout settings may use localStorage; file bytes are not persisted by the app.
 - Direct `file://` opening remains required.
 
-## 13. Non-goals for v1.0.0
+## 13. Non-goals
 
 - Automatic printer detection or reading printer-driver settings.
 - Correcting translation/skew/nonlinear paper-feed distortion; the current calibration model corrects X/Y scale only.
@@ -168,7 +168,7 @@ Effective raster PPI is based on the intended finished size. Printer calibration
 - Per-edge printer margins.
 - Known-size scaling from two image points.
 
-## 14. v1.0.0 acceptance criteria
+## 14. Stable release acceptance criteria
 
 - Main PDF preview contains a nonblank Canvas rendering of the active source PDF page.
 - Existing tile grid, overlap, trim lines, registration marks, page IDs, and size annotations remain visible above the rendered PDF page.
@@ -278,3 +278,9 @@ Keep the dimensions and PDF actions visible after reading an image. On narrow sc
 ## v1.0.7 — Interaction requirements
 
 The app name stays available as the main heading while you work. Assistive technology can identify each sheet in the tiled preview as a separate button.
+
+## v1.0.8 — Sheet preview and PDF input
+
+- Every valid grid has one named button per sheet on the active source page. Above 144 sheets the grid lines may be simplified, but click, tap, Enter and Space still open the corresponding sheet. Keep the sheet-count warning clear of the grid.
+- Show short PDF and image load confirmations beside the app icon up to 980 CSS pixels wide. In wider windows under 900 CSS pixels tall, use the center of the header. Keep the paper controls, assembly map, filename and mobile actions clear.
+- Accept PDF whitespace (including NUL padding) and comments after the final `%%EOF`. Reject incomplete revisions and invalid cross-references with a read error. Keep distinct messages for encrypted PDFs and unsupported page content.

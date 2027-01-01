@@ -164,6 +164,42 @@ async function verifyPdfSummary(page) {
  await page.locator('#removeFileButton').click();assert.ok(await page.locator('#dropZone .drop-formats').isVisible());assert.ok(await page.locator('#previewEmptyNote').isVisible());
 }
 
+async function verifyLargeSheetPreview(page, touch) {
+  await page.locator('#sourceFile').setInputFiles(path.join(__dirname, '../tests/fixtures/multipage.pdf'));
+  await page.waitForFunction(() => document.querySelector('#pdfSelectedPagesValue').textContent === '3 / 3');
+  await page.locator('label.mode-option:has([value="sheets"])').click();
+  const setCount = async (id, count) => {
+    const field = page.locator(id);
+    await field.fill(String(count));
+    await field.blur();
+  };
+  const grid = page.locator('#tilingPreview');
+  const buttons = grid.getByRole('button');
+  await setCount('#sheetRows', 12);
+  await setCount('#sheetCols', 12);
+  assert.equal(await buttons.count(), 144);
+  await setCount('#sheetCols', 13);
+  assert.equal(await buttons.count(), 156, 'every sheet remains selectable above 144');
+  assert.equal(await page.locator('#desktopExportButton').isEnabled(), true);
+  if (touch) await page.locator('#mobilePreviewButton').tap();
+
+  const checkSheet = async (id, number, key) => {
+    const button = grid.getByRole('button', { name: new RegExp('^' + id + ' ') });
+    if (key) await button.press(key);
+    else if (touch) await button.tap();
+    else await button.click();
+    await page.locator('#tilePreviewDialog[open]').waitFor();
+    assert.equal(await page.locator('#tilePreviewTitle').innerText(), id);
+    await page.locator('#tilePdfCanvas[data-render-state="ready"][data-rendered-page="' + number + '"]').waitFor();
+    await page.keyboard.press('Escape');
+  };
+  await checkSheet('P01-R12-C13', 156);
+  if (!touch) {
+    await checkSheet('P01-R01-C01', 1, 'Enter');
+    await checkSheet('P01-R02-C03', 16, 'Space');
+  }
+}
+
 async function verifyCropPreview(page) {
  await page.locator('#sourceFile').setInputFiles({name:'cropped.pdf',mimeType:'application/pdf',buffer:smallPdf(1,true)});
  // The previous PDF can leave a stale ready flag on the cleared canvas.
@@ -195,7 +231,7 @@ async function main() {
     for (const file of ['dist/index.html', 'dist/index.self-extract.html', 'large-print-tiler.html']) {
       for (const language of ['ja', 'en']) {
         for (const [width, height] of [[1360, 900], [931, 568], [930, 568], [360, 640], [390,844], [320, 568], [393, 252]]) {
-          const context = await browser.newContext({ viewport: { width, height }, locale: language, reducedMotion: 'reduce' });
+          const context = await browser.newContext({ viewport: { width, height }, locale: language, hasTouch: width === 390, reducedMotion: 'reduce' });
           const page = await context.newPage();
           const errors = [], requests = [];
           page.on('pageerror', error => errors.push(error.message));
@@ -325,6 +361,9 @@ async function main() {
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': backdrop');
             if(file!=='large-print-tiler.html' && language==='ja' && width===360) await smoke(page,results,file);
             if(file==='dist/index.html'&&language==='ja'&&width===360){await verifyPdfSummary(page);await verifyCropPreview(page);}
+            if (file !== 'large-print-tiler.html' && language === 'ja' && [390, 1360].includes(width)) {
+              await verifyLargeSheetPreview(page, width === 390);
+            }
             assert.deepEqual(errors, [], label + ': console errors');
             assert.deepEqual(requests, [], label + ': external runtime requests');
             console.log('PASS ' + label);
