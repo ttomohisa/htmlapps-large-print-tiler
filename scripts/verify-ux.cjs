@@ -82,6 +82,11 @@ async function run() {
           }).then(data => ({ name: 'test.png', mimeType: 'image/png', buffer: Buffer.from(data, 'base64') }))
           await get('#sourceFile').setInputFiles(file)
           await checkLoadNotice(page, width)
+          const titleOpacity = await get('.brand-copy').evaluate(el => {
+            window.AppToast.dismiss()
+            return getComputedStyle(el).opacity
+          })
+          assert.equal(titleOpacity, '1', 'Dismissing the notice should immediately restore the title')
           // Start the PDF in Original mode even after testing an image with no density metadata.
           await page.evaluate(() => localStorage.clear())
           await page.reload()

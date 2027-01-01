@@ -935,6 +935,8 @@
     @media(max-width:980px){.app-toast{bottom:calc(90px + env(safe-area-inset-bottom))}}
     /* Use the title slot for the short load confirmation without moving the workspace. */
     @media (max-width: 980px) {
+      /* Even the reduced-motion transition can paint the title over the notice for a frame. */
+      .app-header .brand-copy { transition: none; }
       body:has(.app-toast.header-status.show) .app-header .brand-copy { opacity: 0; }
       .app-toast.header-status {
         top: 0; bottom: auto; left: 54px; right: 116px; width: auto; max-width: none;
