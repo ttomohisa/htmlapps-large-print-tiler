@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.8] - 2027-01-01
+
+- Open any sheet in a grid of more than 144 tiles by clicking, tapping, or pressing Enter or Space. The sheet-count warning now appears below the preview.
+- Show the PDF load confirmation beside the app icon on narrow screens, keeping paper settings and PDF actions visible.
+- Read PDFs with trailing comments or NUL padding. Report incomplete or invalid cross-references as read errors.
+- Prevent local PDF preview errors when opening a file in WebKit or reloading during a redraw in Firefox.
+
 ## [1.0.7] - 2026-12-27
 
 - The app name stays available as the main heading while you work. Assistive technology can identify each sheet in the tiled preview as a separate button.
@@ -11,11 +18,10 @@
 ## [1.0.5] - 2026-12-26
 
 - Status messages stay clear of controls and allow clicks and taps through the message text.
-
-## [1.0.4] - Unreleased
-
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
 - Add a version-only copy action with a manual fallback when clipboard access is denied.
+
+## [1.0.4] - 2026-12-07
 
 ### Print and preview
 

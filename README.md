@@ -67,7 +67,7 @@ Open **Output pages** when you want to print only part of a PDF. On a phone, use
 3. Choose the paper size, orientation, printer margin, and overlap.
 4. Check the live tiling preview. Toggle trim lines and registration marks as needed. Page IDs are off by default.
 5. For raster images, review the effective PPI shown for the selected finished size.
-6. Select a tile to inspect the actual generated sheet preview. For PDFs, the sheet preview is rendered from the generated tiled PDF itself.
+6. Click or tap a tile, or focus it and press **Enter** or **Space**. For PDFs, the preview shows the corresponding page of the generated tiled PDF.
 7. Optionally add an assembly map, confirm the output filename, and save the tiled PDF. Generation progress is shown and can be cancelled.
 
 File selection/removal and page selection/preview controls pause during export. To change the source, cancel or wait for completion. Undo also re-reads a file removed while it was still loading.
@@ -210,3 +210,7 @@ After building, run `node scripts/verify-ux.cjs` with Playwright available to ch
 ## v1.0.7
 
 The app name stays available as the main heading while you work. Assistive technology can identify each sheet in the tiled preview as a separate button.
+
+## v1.0.8
+
+Every sheet remains selectable above 144 tiles. The sheet-count warning appears below the grid. On narrow screens, the PDF load confirmation appears beside the app icon so you can keep adjusting the margins and overlap. PDFs with comments or NUL padding after the end marker can now be opened.
