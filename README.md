@@ -213,4 +213,4 @@ The app name stays available as the main heading while you work. Assistive techn
 
 ## v1.0.8
 
-Every sheet remains selectable above 144 tiles. The sheet-count warning appears below the grid. On narrow screens, the PDF load confirmation appears beside the app icon so you can keep adjusting the margins and overlap. PDFs with comments or NUL padding after the end marker can now be opened.
+Every sheet remains selectable above 144 tiles. The sheet-count warning appears below the grid. On narrow screens and in short windows, the PDF load confirmation appears in the header so you can keep adjusting the margins and overlap. PDFs with comments or NUL padding after the end marker can now be opened.

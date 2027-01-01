@@ -282,5 +282,5 @@ The app name stays available as the main heading while you work. Assistive techn
 ## v1.0.8 — Sheet preview and PDF input
 
 - Every valid grid has one named button per sheet on the active source page. Above 144 sheets the grid lines may be simplified, but click, tap, Enter and Space still open the corresponding sheet. Keep the sheet-count warning clear of the grid.
-- On screens up to 980 CSS pixels wide, show the short PDF read confirmation beside the app icon, as for images. Keep the paper controls, assembly map, filename and mobile actions clear while scrolling.
+- Show short PDF and image load confirmations beside the app icon up to 980 CSS pixels wide. In wider windows under 900 CSS pixels tall, use the center of the header. Keep the paper controls, assembly map, filename and mobile actions clear.
 - Accept PDF whitespace (including NUL padding) and comments after the final `%%EOF`. Reject incomplete revisions and invalid cross-references with a read error. Keep distinct messages for encrypted PDFs and unsupported page content.

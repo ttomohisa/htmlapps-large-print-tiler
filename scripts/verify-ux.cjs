@@ -5,7 +5,7 @@ const { pathToFileURL } = require('node:url')
 const path = require('node:path')
 const { chromium, firefox, webkit } = require('playwright')
 const engine = process.argv[2] || 'chromium'
-const sizes = [[320, 640], [390, 844], [844, 390], [1360, 900]]
+const sizes = [[320, 640], [390, 844], [844, 390], [981, 870], [1024, 768], [1360, 900]]
 const entry = path.resolve(__dirname, '..', 'dist', 'index.html')
 
 async function checkLoadNotice(page, width, expectedControls = []) {
@@ -24,8 +24,9 @@ async function checkLoadNotice(page, width, expectedControls = []) {
       return !b.width || !b.height || b.top < header.bottom || b.bottom > bar.top
     })
     const collisions = []
-    for (const item of document.querySelectorAll('#sourceWidth,#sourceHeight,#fileName,#margin,#overlap,.assembly-map-toggle,#exportFilenameSummary,#mobilePreviewButton,#mobileExportButton,#languageButton,#helpButton')) {
+    for (const item of document.querySelectorAll('.brand-mark,.brand-copy,#sourceWidth,#sourceHeight,#fileName,#paperPreset,#margin,#overlap,.assembly-map-toggle,#exportFilenameSummary,#mobilePreviewButton,#mobileExportButton,#languageButton,#helpButton')) {
       if (item.disabled || !item.getClientRects().length) continue
+      if (getComputedStyle(item).opacity === '0') continue
       const b = item.getBoundingClientRect()
       if (b.width < 4 || b.height < 4 || b.bottom < 0 || b.top > innerHeight) continue
       const w = Math.min(b.right, t.right) - Math.max(b.left, t.left)
@@ -41,7 +42,7 @@ async function checkLoadNotice(page, width, expectedControls = []) {
   }, expectedControls)
   assert.deepEqual(result.collisions, [], 'A toast covers a control at ' + width + 'px')
   assert.deepEqual(result.covered, [], 'A control is behind the header or mobile action bar')
-  assert.equal(result.inHeader, width <= 980, 'Load notice placement at ' + width + 'px')
+  assert.equal(result.inHeader, width <= 980 || page.viewportSize().height < 900, 'Load notice placement at ' + width + 'px')
   assert(result.fits && result.text)
   assert.equal(result.hit, 'none')
 }
@@ -51,7 +52,7 @@ async function run() {
   try {
     for (const [width, height] of sizes) {
       for (const language of ['ja-JP', 'en-US']) {
-        const touch = width < 1000
+        const touch = width <= 980
         const context = await browser.newContext({
           viewport: { width, height }, hasTouch: touch, locale: language,
           isMobile: touch && engine !== 'firefox', reducedMotion: 'reduce',

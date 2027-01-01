@@ -3,7 +3,7 @@
 ## [1.0.8] - 2027-01-01
 
 - Open any sheet in a grid of more than 144 tiles by clicking, tapping, or pressing Enter or Space. The sheet-count warning now appears below the preview.
-- Show the PDF load confirmation beside the app icon on narrow screens, keeping paper settings and PDF actions visible.
+- Keep paper settings and PDF actions visible by showing short load confirmations in the header on narrow screens and short desktop windows.
 - Read PDFs with trailing comments or NUL padding. Report incomplete or invalid cross-references as read errors.
 - Prevent local PDF preview errors when opening a file in WebKit or reloading during a redraw in Firefox.
 

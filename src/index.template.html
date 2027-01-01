@@ -946,6 +946,13 @@
     @media (min-width: 601px) and (max-width: 980px) {
       .app-toast.header-status { left: 76px; right: 152px; }
     }
+    /* In short two-column windows the bottom notice can cover paper or filename controls. */
+    @media (min-width: 981px) and (max-height: 899px) {
+      .app-toast.header-status {
+        top: calc(var(--header-height) / 2); bottom: auto; width: max-content; max-width: 34vw;
+        transform: translate(-50%, -50%); transition-property: opacity;
+      }
+    }
   </style>
 </head>
 <body>
